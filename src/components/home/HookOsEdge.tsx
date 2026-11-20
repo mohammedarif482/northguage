@@ -6,7 +6,14 @@ import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import Fascinate from "../Fascinate";
 import { Counter, Fill, FitButton, GhostButton, Hi } from "../ui";
 
-/** Ad tiles drop into an orange funnel labelled FASCINATE; a winner drops out of the bottom. */
+/* Library tiles: a fixed pattern (no randomness, so server and browser render the same). */
+const LIB = Array.from({ length: 36 }, (_, i) => (i % 11 === 3 || i % 13 === 8 ? "#FF4B00" : i % 3 === 0 ? "#B7B2A7" : i % 5 === 0 ? "#FCF5CD" : "#4A4740"));
+const LETTERS = "FASCINATE".split("");
+
+/**
+ * The Hook OS funnel: library → hooks, angles, formats → FASCINATE → four variants → tested weekly.
+ * Layers narrow as they go down; letters light in sequence and a winning variant turns orange.
+ */
 function Funnel() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -14,53 +21,81 @@ function Funnel() {
     const el = ref.current;
     if (!el || prefersReducedMotion()) return;
     const { gsap } = getGsap();
-    const tiles = el.querySelectorAll<HTMLElement>("[data-drop]");
-    const winner = el.querySelector<HTMLElement>("[data-winner]");
-    const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.4, paused: true });
-    tiles.forEach((t, i) => {
-      tl.fromTo(
-        t,
-        { y: -40, x: 0, opacity: 0, scale: 1, rotation: (i - 2) * 9 },
-        { y: 130, x: () => -parseFloat(t.dataset.x ?? "0"), opacity: 1, scale: 0.35, rotation: 0, duration: 0.9, ease: "power2.in" },
-        i * 0.28
-      ).to(t, { opacity: 0, duration: 0.15 }, ">-0.1");
-    });
-    tl.fromTo(winner, { y: -30, scale: 0.4, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2)" }, ">-0.1").to(
-      winner,
-      { opacity: 0, duration: 0.3, delay: 1 }
+    const layers = el.querySelectorAll("[data-layer]");
+    const letters = el.querySelectorAll("[data-letter]");
+    const variants = el.querySelectorAll("[data-variant]");
+
+    const intro = gsap.fromTo(
+      layers,
+      { opacity: 0, scaleX: 0.7, y: -12 },
+      { opacity: 1, scaleX: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.12, paused: true }
     );
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? tl.play() : tl.pause()), { threshold: 0.2 });
+    const loop = gsap.timeline({ repeat: -1, repeatDelay: 0.6, paused: true });
+    loop
+      .to(letters, { color: "#FFFDF2", duration: 0.18, stagger: 0.14 })
+      .to(variants, { backgroundColor: "rgba(255,253,242,0.14)", duration: 0.2 }, "<")
+      .to(variants[2], { backgroundColor: "#FF4B00", scale: 1.12, duration: 0.35, ease: "back.out(2.5)" }, ">-0.1")
+      .to(letters, { color: "rgba(31,31,31,0.45)", duration: 0.4, delay: 1.1 })
+      .to(variants[2], { backgroundColor: "rgba(255,253,242,0.14)", scale: 1, duration: 0.3 }, "<");
+
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          intro.play();
+          loop.play();
+        } else loop.pause();
+      },
+      { threshold: 0.25 }
+    );
     io.observe(el);
     return () => {
       io.disconnect();
-      tl.kill();
+      intro.kill();
+      loop.kill();
     };
   }, []);
 
-  const xs = [-110, -55, 0, 55, 110];
-  const fills = ["#FFFDF2", "#B7B2A7", "#FFC83D", "#B9A6FF", "#FFFDF2"];
+  const layer = "mx-auto rounded-2xl origin-center";
   return (
-    <div ref={ref} className="relative w-full max-w-md mx-auto h-[360px]" aria-hidden="true">
-      {xs.map((x, i) => (
-        <div
-          key={i}
-          data-drop
-          data-x={x}
-          className="absolute top-6 w-12 h-16 rounded-lg shadow-lg"
-          style={{ background: fills[i], left: `calc(50% + ${x - 24}px)`, transform: `rotate(${(i - 2) * 9}deg)` }}
-        />
-      ))}
-      <svg viewBox="0 0 400 160" className="absolute left-0 right-0 top-[120px] w-full" preserveAspectRatio="xMidYMid meet">
-        <path d="M10 0 L390 0 L245 110 L245 160 L155 160 L155 110 Z" fill="#FF4B00" />
-        <text x="200" y="52" textAnchor="middle" fontWeight="800" fontSize="22" letterSpacing="6" fill="#1F1F1F" style={{ fontFamily: "var(--font-sans)" }}>
-          FASCINATE
-        </text>
-      </svg>
-      <div
-        data-winner
-        className="absolute bottom-0 left-1/2 -ml-8 w-16 h-20 rounded-xl bg-[#FF4B00] border-4 border-[#FFFDF2] shadow-[0_12px_30px_rgba(255,75,0,0.5)] flex items-center justify-center text-[10px] font-extrabold uppercase tracking-wider text-[#FFFDF2]"
-      >
-        Live
+    <div ref={ref} className="mt-10 w-full max-w-md mx-auto flex flex-col gap-2" aria-hidden="true">
+      {/* 1. Library */}
+      <div data-layer className={`${layer} w-full bg-[#FFFDF2]/[0.06] px-4 pt-4 pb-3`}>
+        <div className="grid grid-cols-12 gap-1.5">
+          {LIB.map((c, i) => (
+            <span key={i} className="aspect-[4/5] rounded-[3px]" style={{ background: c, opacity: c === "#4A4740" ? 0.9 : 1 }} />
+          ))}
+        </div>
+        <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#FFFDF2]/55">Ads we&rsquo;ve run and reverse-engineered</p>
+      </div>
+
+      {/* 2. Broken down */}
+      <div data-layer className={`${layer} w-[84%] bg-[#FFFDF2]/[0.09] px-3 py-3 flex justify-center gap-2`}>
+        {["Hooks", "Angles", "Formats"].map((t) => (
+          <span key={t} className="px-3 py-1 rounded-full border border-[#FFFDF2]/20 text-[11px] font-bold uppercase tracking-wider text-[#FFFDF2]/80">
+            {t}
+          </span>
+        ))}
+      </div>
+
+      {/* 3. FASCINATE */}
+      <div data-layer className={`${layer} w-[68%] bg-[#FF4B00] py-3.5 flex justify-center gap-[0.35em] font-display font-black text-xl sm:text-2xl`}>
+        {LETTERS.map((l, i) => (
+          <span key={i} data-letter style={{ color: "rgba(31,31,31,0.45)" }}>
+            {l}
+          </span>
+        ))}
+      </div>
+
+      {/* 4. One idea, four variants */}
+      <div data-layer className={`${layer} w-[50%] bg-[#FFFDF2]/[0.06] px-3 py-3 flex justify-center gap-2`}>
+        {[0, 1, 2, 3].map((i) => (
+          <span key={i} data-variant className="w-7 h-9 rounded-md" style={{ background: "rgba(255,253,242,0.14)" }} />
+        ))}
+      </div>
+
+      {/* 5. Tested */}
+      <div data-layer className={`${layer} w-[34%] bg-[#FFFDF2] text-[#1F1F1F] py-2.5 text-center text-[10px] font-extrabold uppercase tracking-[0.16em]`}>
+        Tested every week
       </div>
     </div>
   );
