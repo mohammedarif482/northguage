@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Dual } from "@/lib/content";
 import { track } from "@/lib/track";
 
@@ -190,18 +190,17 @@ export type Tick = string | { text: string; only: "india" | "global" };
 
 export function Ticks({ items, dark = false, className = "" }: { items: Tick[]; dark?: boolean; className?: string }) {
   return (
-    <ul className={`flex flex-wrap justify-center gap-x-5 gap-y-2 ${className}`}>
-      {items.map((t) => {
+    <ul className={`flex flex-wrap justify-center gap-x-0 gap-y-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] ${dark ? "text-[#FFFDF2]/70" : "text-[#1F1F1F]/65"} ${className}`}>
+      {items.map((t, i) => {
         const text = typeof t === "string" ? t : t.text;
         const only = typeof t === "string" ? "" : t.only === "india" ? "r-inr" : "r-usd";
         return (
-          <li
-            key={text}
-            className={`${only} inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold ${
-              dark ? "text-[#FFFDF2]/80" : "text-[#1F1F1F]/75"
-            }`}
-          >
-            <Check className="w-3.5 h-3.5 text-[#FF4B00] shrink-0" strokeWidth={3} />
+          <li key={text} className={`${only} inline-flex items-center`}>
+            {i > 0 && (
+              <span aria-hidden="true" className="mx-3 text-[#FF4B00]">
+                /
+              </span>
+            )}
             {text}
           </li>
         );

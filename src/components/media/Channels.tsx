@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { MB_CHANNEL_CASES, MB_RETENTION_CASE, SHOW_EMPTY_SLOTS } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import SwipeHint from "../SwipeHint";
-import { D, Fill, Hi, SectionHead } from "../ui";
+import { D, Fill, SectionHead } from "../ui";
 
 /* ---------------- Media buying with retention (animated loop) ---------------- */
 
@@ -50,7 +50,7 @@ export function RetentionLoop() {
             eyebrow="Media buying with retention"
             title={
               <>
-                Ads find the buyer. <Hi>Retention pays for them.</Hi>
+                Ads find the buyer. Retention pays for them.
               </>
             }
             size="md"
@@ -132,7 +132,7 @@ export function WeeklyRhythm() {
           eyebrow="Our process"
           title={
             <>
-              The same week, <Hi>every week.</Hi>
+              The same week, every week.
             </>
           }
           className="mb-12 sm:mb-16"
@@ -219,7 +219,7 @@ export function Channels() {
           eyebrow="Growth across channels"
           title={
             <>
-              Meta first. <Hi>Then everywhere it pays.</Hi>
+              Meta first. Then everywhere it pays.
             </>
           }
           body="Most D2C brands win or lose on Meta first, so that is where we start. Every channel after it is added one at a time, under one report."

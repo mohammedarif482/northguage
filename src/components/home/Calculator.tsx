@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { useRegion, type Region } from "@/lib/region";
 import { track } from "@/lib/track";
-import { FitButton, Hi, SectionHead } from "../ui";
+import { FitButton, SectionHead } from "../ui";
 
 const DEFAULTS: Record<Region, { aov: number; cogs: number; ship: number; fee: number; ret: number; spend: number; rev: number; spendChips: number[]; revChips: number[] }> = {
   in: { aov: 1600, cogs: 650, ship: 90, fee: 2, ret: 20, spend: 1000000, rev: 3000000, spendChips: [500000, 1000000, 2000000, 5000000], revChips: [1500000, 3000000, 6000000, 15000000] },
@@ -174,7 +174,7 @@ export default function Calculator() {
           eyebrow="Free tool"
           title={
             <>
-              Are your ads <Hi>actually making money?</Hi>
+              Are your ads actually making money?
             </>
           }
           body="Put in one hero product and your real monthly numbers. You get your break-even ROAS, your ROAS now, and what your ads leave in the bank each month."

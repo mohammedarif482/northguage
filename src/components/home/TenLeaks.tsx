@@ -101,15 +101,12 @@ export default function TenLeaks() {
     if (!list || prefersReducedMotion()) return;
     const { gsap } = getGsap();
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-leak]").forEach((el, i) => {
-        gsap.from(el, {
-          y: 60,
-          rotation: i % 2 ? 1.5 : -1.5,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 88%" },
-        });
+      // Rule lines draw across, then the row fades up: reads like a ledger being written.
+      gsap.utils.toArray<HTMLElement>("[data-leak]").forEach((el) => {
+        const rule = el.querySelector("[data-rule]");
+        const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 88%" } });
+        if (rule) tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, transformOrigin: "0 50%", duration: 0.7, ease: "power2.out" });
+        tl.from(el.querySelectorAll("[data-cell]"), { y: 16, opacity: 0, duration: 0.5, ease: "power2.out", stagger: 0.06 }, "-=0.35");
       });
     }, list);
     return () => ctx.revert();
@@ -117,14 +114,6 @@ export default function TenLeaks() {
 
   return (
     <section id="leaks" data-marker className="relative bg-[#1F1F1F] text-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute -top-6 left-1/2 -translate-x-1/2 font-display font-black uppercase leading-none text-[22vw] tracking-tighter text-transparent pointer-events-none select-none whitespace-nowrap"
-        style={{ WebkitTextStroke: "1.5px rgba(255,253,242,0.07)" }}
-      >
-        Leaking
-      </div>
-
       <div className="relative max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           dark
@@ -138,37 +127,35 @@ export default function TenLeaks() {
           className="mb-14 sm:mb-20"
         />
 
-        <div ref={listRef} className="space-y-14 sm:space-y-20">
+        {/* Ledger: column heads once, then rows on hairlines */}
+        <div className="hidden md:grid grid-cols-12 gap-8 pb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFFDF2]/45">
+          <span className="col-span-5">The complaint</span>
+          <span className="col-span-4">What&rsquo;s going on</span>
+          <span className="col-span-3 text-[#FF4B00]">Our written answer</span>
+        </div>
+
+        <div ref={listRef}>
           {BANDS.map((b) => (
-            <div key={b.band} className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
-              <div className="lg:col-span-3">
-                <div className="lg:sticky lg:top-32 flex items-center gap-3">
-                  <span className="w-6 h-[2px] bg-[#FF4B00]" />
-                  <h3 className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#FFFDF2]/70">{b.band}</h3>
-                </div>
-              </div>
-              <div className="lg:col-span-9 space-y-4">
-                {b.leaks.map((l) => (
-                  <article
-                    key={l.n}
-                    data-leak
-                    className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 rounded-[24px] bg-[#FFFDF2]/[0.04] border border-[#FFFDF2]/10 p-6 sm:p-8 hover:bg-[#FFFDF2]/[0.07] transition-colors"
-                  >
-                    <div className="md:col-span-5">
-                      <span className="font-serif italic text-2xl text-[#FF4B00] leading-none">{l.n}</span>
-                      <p className="mt-3 text-xl sm:text-2xl font-extrabold leading-snug">{l.quote}</p>
-                    </div>
-                    <div className="md:col-span-4">
-                      <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFFDF2]/45 mb-2">What&rsquo;s going on</div>
-                      <p className="text-sm sm:text-base text-[#FFFDF2]/75 leading-relaxed">{l.what}</p>
-                    </div>
-                    <div className="md:col-span-3 md:border-l md:border-[#FFFDF2]/10 md:pl-6">
-                      <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF4B00] mb-2">Our written answer</div>
-                      <p className="text-sm sm:text-base font-semibold leading-relaxed">{l.answer}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
+            <div key={b.band}>
+              <h3 className="pt-10 pb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#FFFDF2]/55 border-b border-[#FFFDF2]/25">
+                {b.band}
+              </h3>
+              {b.leaks.map((l) => (
+                <article key={l.n} data-leak className="relative grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-7 sm:py-8">
+                  <span data-rule aria-hidden="true" className="absolute left-0 right-0 bottom-0 h-px bg-[#FFFDF2]/10" />
+                  <div data-cell className="md:col-span-5 flex gap-4 sm:gap-6">
+                    <span className="font-serif italic text-2xl sm:text-3xl text-[#FF4B00] leading-none w-8 shrink-0">{l.n}</span>
+                    <p className="text-xl sm:text-2xl font-extrabold leading-snug">{l.quote}</p>
+                  </div>
+                  <p data-cell className="md:col-span-4 pl-12 sm:pl-14 md:pl-0 text-sm sm:text-base text-[#FFFDF2]/65 leading-relaxed">
+                    {l.what}
+                  </p>
+                  <p data-cell className="md:col-span-3 pl-12 sm:pl-14 md:pl-0 text-sm sm:text-base font-semibold leading-relaxed">
+                    <span className="md:hidden text-[#FF4B00]">Our answer: </span>
+                    {l.answer}
+                  </p>
+                </article>
+              ))}
             </div>
           ))}
         </div>

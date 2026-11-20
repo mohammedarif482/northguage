@@ -72,7 +72,7 @@ export default function MediaBuyingPage() {
         eyebrow="Free ad account audit"
         heading={
           <>
-            See what your ROAS <Hi>is hiding.</Hi>
+            See what your ROAS is hiding.
           </>
         }
         body="Give us read-only access for 48 hours. We match your ad platforms against Shopify and show you the real numbers on a 30-minute call."

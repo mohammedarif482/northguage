@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { MB_CASES } from "@/lib/content";
 import Placeholder from "../Placeholder";
-import { D, Fill, Hi, R, SectionHead } from "../ui";
+import { D, Fill, R, SectionHead } from "../ui";
 
 /* ---------------- Case studies (#cases) ---------------- */
 
@@ -26,7 +26,7 @@ export function CaseTabs() {
           eyebrow="Case studies"
           title={
             <>
-              Results, reported in full. <Hi>Including the difficult months.</Hi>
+              Results, reported in full. Including the difficult months.
             </>
           }
           className="mb-10 sm:mb-14"
@@ -63,7 +63,7 @@ export function CaseTabs() {
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
               <div className="lg:col-span-5">
-                <span className="ng-sticker bg-[#FF4B00] text-[#FFFDF2] -rotate-2">{c.tab}</span>
+                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF4B00]">{c.tab}</span>
                 <h3 className="mt-4 text-3xl font-extrabold">
                   <Fill text={c.client} />
                 </h3>
@@ -158,13 +158,13 @@ export function ReportTable() {
           eyebrow="The report behind every case"
           title={
             <>
-              One page. <Hi>The numbers that pay bills.</Hi>
+              One page. The numbers that pay bills.
             </>
           }
           body="This is the monthly report every client gets, and the format behind every case above. Numbers below are illustrative."
           className="mb-12"
         />
-        <div className="rounded-[28px] bg-[#FFFDF2] text-[#1F1F1F] p-5 sm:p-8 shadow-[0_30px_70px_-30px_rgba(31,31,31,0.45)] -rotate-[0.6deg]">
+        <div className="rounded-[28px] bg-[#FFFDF2] text-[#1F1F1F] p-5 sm:p-8 shadow-[0_30px_70px_-30px_rgba(31,31,31,0.35)]">
           <div className="flex items-center justify-between pb-4 hairline-b">
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#1F1F1F]/65">Monthly P&amp;L report · Sample month</span>
             <span className="ng-sticker bg-[#FCF5CD] text-[#1F1F1F] text-[10px]">Illustrative</span>

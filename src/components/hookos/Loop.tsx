@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { HOOK_OS_LOOP_CENTRE } from "@/lib/content";
 import Fascinate from "../Fascinate";
-import { Fill, Hi, SectionHead } from "../ui";
+import { Fill, SectionHead } from "../ui";
 
 /* ---------------- The problem ---------------- */
 
@@ -21,19 +21,16 @@ export function HookProblem() {
           eyebrow="The problem"
           title={
             <>
-              Ads got expensive. <Hi>Content got ignored.</Hi>
+              Ads got expensive. Content got ignored.
             </>
           }
           body="Meta CPMs are up 40 to 60% since 2023. The only lever left that you fully control is the creative. Most brands still split it across a social agency that counts likes and a performance agency that runs out of ads."
           className="mb-12 sm:mb-16"
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-          {cards.map((c, i) => (
-            <article
-              key={c.n}
-              className={`rounded-[24px] p-7 sm:p-8 ${i === 1 ? "bg-[#FF4B00]" : "bg-[#FFFDF2]/[0.05] border border-[#FFFDF2]/10"}`}
-            >
-              <span className="font-serif italic text-3xl leading-none">{c.n}</span>
+        <div className="grid grid-cols-1 md:grid-cols-3 border-t border-[#FFFDF2]/20">
+          {cards.map((c) => (
+            <article key={c.n} className="py-8 md:pr-8 md:[&:not(:first-child)]:pl-8 md:[&:not(:first-child)]:border-l border-b md:border-b-0 border-[#FFFDF2]/15">
+              <span className="font-serif italic text-3xl leading-none text-[#FF4B00]">{c.n}</span>
               <h3 className="mt-4 font-display font-black uppercase text-3xl tracking-tight leading-[0.95]">{c.t}</h3>
               <p className="mt-4 text-base leading-relaxed opacity-80">{c.b}</p>
             </article>
@@ -91,7 +88,7 @@ export function HookLoop() {
           eyebrow="How Hook OS runs"
           title={
             <>
-              A testing system, <Hi>not a content calendar.</Hi>
+              A testing system, not a content calendar.
             </>
           }
           body="One weekly loop. Every piece of content has a job, a hypothesis and a number to beat. Tap a station to see what happens there."

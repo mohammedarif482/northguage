@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { SCORECARD_LINES } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import { Fill, Hi, SectionHead } from "../ui";
+import { Fill, SectionHead } from "../ui";
 
 const metrics = [
   {
@@ -77,7 +77,7 @@ export function Scorecard() {
           eyebrow="How content gets judged"
           title={
             <>
-              No likes. No reach. <Hi>Just the money.</Hi>
+              No likes. No reach. Just the money.
             </>
           }
           body="Every variant gets a verdict within 72 hours. One metric on its own tells you nothing. The pattern between them tells you exactly what to fix."
@@ -172,7 +172,7 @@ export function InAtCost() {
           eyebrow="What's in, what's at cost"
           title={
             <>
-              What&rsquo;s in. <Hi>What&rsquo;s at cost.</Hi>
+              What&rsquo;s in. What&rsquo;s at cost.
             </>
           }
           body="Hidden creative cost is one of the top complaints about agencies. So here is the full list, before you ask."

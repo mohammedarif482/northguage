@@ -7,7 +7,7 @@ import { useModal } from "@/lib/useModal";
 import { track } from "@/lib/track";
 import Placeholder from "../Placeholder";
 import SwipeHint from "../SwipeHint";
-import { Fill, Hi, SectionHead } from "../ui";
+import { Fill, SectionHead } from "../ui";
 
 type T = (typeof TESTIMONIALS)[number];
 
@@ -111,7 +111,7 @@ export default function VideoTestimonials() {
           eyebrow="In their words"
           title={
             <>
-              Founders who <Hi>stopped guessing.</Hi>
+              Founders who stopped guessing.
             </>
           }
           body="No scripts. Just founders on what changed, and the number that proves it."

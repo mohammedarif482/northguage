@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import { MAIN_CASES } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import SwipeHint from "../SwipeHint";
-import { D, Fill, Hi, SectionHead } from "../ui";
+import { D, Fill, SectionHead } from "../ui";
 
-const stickers = ["bg-[#FF4B00] text-[#FFFDF2] -rotate-3", "bg-[#FFC83D] text-[#1F1F1F] rotate-2", "bg-[#B9A6FF] text-[#1F1F1F] -rotate-2"];
+const stickers = ["bg-[#FF4B00] text-[#FFFDF2] shadow-none", "bg-[#FFC83D] text-[#1F1F1F] shadow-none", "bg-[#B9A6FF] text-[#1F1F1F] shadow-none"];
 
 export default function ProofCases() {
   const gridRef = useRef<HTMLDivElement>(null);
@@ -32,7 +32,7 @@ export default function ProofCases() {
           eyebrow="Proof, in P&L format"
           title={
             <>
-              Results, reported in full. <Hi>Including the difficult months.</Hi>
+              Results, reported in full. Including the difficult months.
             </>
           }
           body="Every case shows the same five numbers over the same 12 months: spend, revenue, new customers, cost per new customer, and what went wrong on the way."

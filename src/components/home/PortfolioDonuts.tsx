@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { INDUSTRY, STAGE, STAGE_PREVIEW } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import { Hi, SectionHead } from "../ui";
+import { SectionHead } from "../ui";
 
 type Row = { label: string; note?: string; value: number | null; highlight?: boolean };
 
@@ -96,7 +96,7 @@ export default function PortfolioDonuts() {
           eyebrow="Our portfolio"
           title={
             <>
-              Who we grow, <Hi>and where they are now.</Hi>
+              Who we grow, and where they are now.
             </>
           }
           className="mb-12 sm:mb-16"

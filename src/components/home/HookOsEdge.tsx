@@ -105,13 +105,13 @@ export default function HookOsEdge() {
           <Fascinate dark line="Every ad we make is scored against all nine before it goes live." />
         </div>
 
-        <dl className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <dl className="mt-14 grid grid-cols-1 sm:grid-cols-3 border-t border-[#FFFDF2]/15">
           {[
             { v: HOOK_OS_PROOF.adsShipped, l: "ads shipped through Hook OS" },
             { v: HOOK_OS_PROOF.beatAveragePct, l: "of tested ads beat the account average" },
             { v: HOOK_OS_PROOF.daysBriefToLive, l: "days from brief to live" },
           ].map((s) => (
-            <div key={s.l} className="rounded-2xl border border-[#FFFDF2]/12 p-6">
+            <div key={s.l} className="pt-6 pb-2 sm:pr-6 sm:[&:not(:first-child)]:pl-6 sm:[&:not(:first-child)]:border-l border-[#FFFDF2]/15">
               <dd className="font-display font-black text-5xl text-[#FFFDF2] leading-none">
                 <Fill text={s.v} />
               </dd>

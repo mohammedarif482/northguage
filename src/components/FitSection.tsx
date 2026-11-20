@@ -125,7 +125,7 @@ export default function FitSection() {
               {["Beauty and personal care", "Health and nutrition", "Fashion"].map((p, i) => (
                 <li
                   key={p}
-                  className={`ng-sticker ${i === 0 ? "bg-[#FF4B00] text-[#FFFDF2] -rotate-2" : i === 1 ? "bg-[#1F1F1F] text-[#FFFDF2] rotate-1" : "bg-[#FCF5CD] text-[#1F1F1F] -rotate-1"}`}
+                  className={`ng-sticker shadow-none ${i === 0 ? "bg-[#FF4B00] text-[#FFFDF2]" : i === 1 ? "bg-[#1F1F1F] text-[#FFFDF2]" : "bg-[#FCF5CD] text-[#1F1F1F]"}`}
                 >
                   {p}
                 </li>

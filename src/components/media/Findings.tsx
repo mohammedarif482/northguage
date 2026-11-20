@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { MB_AUDIT_CASES, MB_PHASE_CASES } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import SwipeHint from "../SwipeHint";
-import { D, Hi, R, SectionHead } from "../ui";
+import { D, R, SectionHead } from "../ui";
 
 /* ---------------- What we find in the audit ---------------- */
 
@@ -57,7 +57,7 @@ export function AuditFindings() {
           eyebrow="What we find in the audit"
           title={
             <>
-              Platform ROAS is <Hi>your agency&rsquo;s favourite number.</Hi>
+              Platform ROAS is your agency&rsquo;s favourite number.
             </>
           }
           body="It shouldn't be yours. Three things make it lie, and they get worse the more you spend."
@@ -145,7 +145,7 @@ export function GrowthPlan() {
           eyebrow="The growth plan"
           title={
             <>
-              Four phases. <Hi>Each with a gate.</Hi>
+              Four phases. Each with a gate.
             </>
           }
           body="Nothing moves to the next phase until the last one has earned it. That is how spend grows without margin falling."
@@ -214,7 +214,7 @@ export function Structure() {
           eyebrow="Our structure"
           title={
             <>
-              Four layers. <Hi>Every account.</Hi>
+              Four layers. Every account.
             </>
           }
           body="Every account we run is built the same way, so new creative never fights old winners and existing buyers never get bought twice."

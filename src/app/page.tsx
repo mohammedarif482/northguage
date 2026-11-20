@@ -52,7 +52,7 @@ export default function Home() {
         eyebrow="Free P&L audit"
         heading={
           <>
-            Find the money <Hi>before you spend more.</Hi>
+            Find the money before you spend more.
           </>
         }
         body="A 30-minute working session on your real numbers. You leave with your true break-even and three fixes, even if we never work together."

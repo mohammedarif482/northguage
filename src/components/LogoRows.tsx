@@ -1,7 +1,7 @@
 "use client";
 
 import { LOGOS, STATS } from "@/lib/content";
-import { D, IsbBadge } from "./ui";
+import { D } from "./ui";
 
 function Cell({ name }: { name: string }) {
   const base = "shrink-0 h-20 sm:h-24 w-44 sm:w-52 mx-2 rounded-2xl flex items-center justify-center px-4";
@@ -38,7 +38,7 @@ export default function LogoRows({ stats = false }: { stats?: boolean }) {
         <h2 className="font-display font-black uppercase text-3xl sm:text-5xl tracking-tight leading-[0.92]">
           Brands we&rsquo;ve grown <span className="text-[#FF4B00]">since 2022</span>
         </h2>
-        <IsbBadge text="Backed by ISB · I-Venture Immersive" className="-rotate-2 self-start sm:self-auto" />
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1F1F1F]/60 sm:text-right">Backed by ISB · I-Venture Immersive</p>
       </div>
 
       <div

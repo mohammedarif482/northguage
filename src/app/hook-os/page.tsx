@@ -39,7 +39,7 @@ export default function HookOsPage() {
         lines={[{ text: "Every reel" }, { text: "is an ad test.", ink: "charcoal" }]}
         body="For D2C brands whose ads die by week three. Hook OS doesn't sell a posting calendar. It makes content that doubles as ad tests, built from 15,000+ winning ads, shipped every week and reported on hook rate and cost per purchase."
         extra={
-          <div className="inline-flex items-center gap-4 rounded-full bg-[#1F1F1F] text-[#FFFDF2] pl-6 pr-7 py-3 -rotate-1 shadow-[0_18px_40px_-20px_rgba(31,31,31,0.6)]">
+          <div className="inline-flex items-center gap-4 rounded-full bg-[#1F1F1F] text-[#FFFDF2] pl-6 pr-7 py-3 shadow-[0_18px_40px_-20px_rgba(31,31,31,0.6)]">
             <span className="font-display font-black text-4xl sm:text-5xl text-[#FF4B00] leading-none">
               <Counter to={15000} />
             </span>

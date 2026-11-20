@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import { Hi, SectionHead, SmartLink } from "../ui";
+import { SectionHead, SmartLink } from "../ui";
 
 const engines = [
   {
@@ -130,7 +130,7 @@ export default function TwoEngines() {
           eyebrow="Two engines, one team"
           title={
             <>
-              Start where <Hi>you&rsquo;re leaking.</Hi>
+              Start where you&rsquo;re leaking.
             </>
           }
           align="center"
@@ -153,10 +153,9 @@ export default function TwoEngines() {
                 <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF4B00]">{e.tag}</span>
                 <h3 className="mt-3 font-display font-black uppercase text-5xl sm:text-6xl tracking-tight leading-[0.88]">{e.name}</h3>
                 <p className="mt-5 text-base sm:text-lg font-medium text-[#1F1F1F]/75 leading-relaxed">{e.body}</p>
-                <ul className="mt-6 space-y-2.5">
+                <ul className="mt-6 border-t border-[#1F1F1F]/12">
                   {e.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5 text-sm sm:text-base font-bold">
-                      <Check className="w-4 h-4 text-[#FF4B00] mt-0.5 shrink-0" strokeWidth={3} />
+                    <li key={p} className="py-2.5 border-b border-[#1F1F1F]/12 text-sm sm:text-base font-bold">
                       {p}
                     </li>
                   ))}

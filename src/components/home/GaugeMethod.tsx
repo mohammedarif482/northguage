@@ -118,9 +118,6 @@ export default function GaugeMethod() {
             body="Most agencies run on people and spreadsheets. We run every account through four systems we built ourselves, so the work gets sharper with every client."
             className="mb-14 sm:mb-20"
           />
-          <span className="ng-sticker hidden md:inline-flex absolute right-[4%] top-4 rotate-6 bg-[#1F1F1F] text-[#FFFDF2]">
-            Audit OS · Hook OS · Eye of Soren · Revenue Engine
-          </span>
         </div>
 
         <div ref={deckRef} className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
@@ -132,7 +129,7 @@ export default function GaugeMethod() {
             >
               <div className="flex items-start justify-between gap-4 mb-4">
                 <span className="font-serif italic text-3xl leading-none">{s.num}</span>
-                <span className={`ng-sticker ${s.chip} -rotate-2`}>{s.system}</span>
+                <span className={`ng-sticker ${s.chip} shadow-none`}>{s.system}</span>
               </div>
               <h3 className="font-display font-black uppercase text-5xl sm:text-6xl tracking-tight leading-[0.85]">{s.move}</h3>
               <p className="mt-4 text-xl sm:text-2xl font-extrabold leading-snug">{s.headline}</p>

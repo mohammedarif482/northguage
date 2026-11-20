@@ -5,7 +5,7 @@ import { Check, Minus } from "lucide-react";
 import { CREATIVE_COUNT, HOOK_OS_WORK } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import Media from "../Media";
-import { Fill, FitButton, Hi, R, SectionHead } from "../ui";
+import { Fill, FitButton, R, SectionHead } from "../ui";
 
 /* ---------------- What ships every month ---------------- */
 
@@ -58,7 +58,7 @@ export function WhatShips() {
           eyebrow="What ships every month"
           title={
             <>
-              Volume you can <Hi>hold us to.</Hi>
+              Volume you can hold us to.
             </>
           }
           body="Fewer than 8 to 12 new variants a month throttles any account spending serious money. So the count is written into your contract."
@@ -76,7 +76,7 @@ export function WhatShips() {
               <span className={`text-[11px] font-bold uppercase tracking-[0.18em] ${p.featured ? "text-[#FF4B00]" : "text-[#1F1F1F]/60"}`}>{p.tag}</span>
               <h3 className="mt-2 font-display font-black uppercase text-4xl sm:text-5xl tracking-tight leading-[0.92]">{p.name}</h3>
               <div
-                className={`mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-dashed px-4 py-2.5 -rotate-1 font-extrabold text-sm ${
+                className={`mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-dashed px-4 py-2.5 font-extrabold text-sm ${
                   p.featured ? "border-[#FF4B00] text-[#FFFDF2]" : "border-[#1F1F1F]/40"
                 }`}
               >
@@ -139,7 +139,7 @@ export function WorkGrid() {
           eyebrow="The work"
           title={
             <>
-              Made by Hook OS. <Hi>Bought with real money.</Hi>
+              Made by Hook OS. Bought with real money.
             </>
           }
           body="Every ad here ran with real budget behind it. Each one started as a hypothesis and a number to beat."
@@ -200,7 +200,7 @@ export function Categories() {
           eyebrow="Built for your category"
           title={
             <>
-              Different categories <Hi>buy differently.</Hi>
+              Different categories buy differently.
             </>
           }
           body="A skincare brand and an apparel brand should never get the same creative plan. Here is where we start for each."
@@ -209,7 +209,7 @@ export function Categories() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {cats.map((c) => (
             <article key={c.name} className={`rounded-[28px] p-7 sm:p-9 flex flex-col ${c.bg}`}>
-              <span className="ng-sticker self-start bg-[#1F1F1F] text-[#FFFDF2] -rotate-2">{c.tag}</span>
+              <span className="self-start text-[11px] font-bold uppercase tracking-[0.18em] opacity-70">{c.tag}</span>
               <h3 className="mt-5 font-display font-black uppercase text-3xl sm:text-4xl tracking-tight leading-[0.92]">{c.name}</h3>
               <p className="mt-4 text-lg font-extrabold leading-snug">{c.line}</p>
               <ul className="mt-6 flex flex-wrap gap-2">
