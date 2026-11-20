@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { MB_CASES } from "@/lib/content";
 import Placeholder from "../Placeholder";
-import { Fill, Hi, R, SectionHead } from "../ui";
+import { D, Fill, Hi, R, SectionHead } from "../ui";
 
 /* ---------------- Case studies (#cases) ---------------- */
 
@@ -82,10 +82,10 @@ export function CaseTabs() {
                           {k}
                         </th>
                         <td className="py-3 text-right font-bold tabular-nums">
-                          <Fill text={before} />
+                          <D v={before} />
                         </td>
                         <td className="py-3 text-right font-extrabold text-[#FF4B00] tabular-nums">
-                          <Fill text={after} />
+                          <D v={after} />
                         </td>
                       </tr>
                     ))}

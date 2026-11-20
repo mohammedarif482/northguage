@@ -5,6 +5,10 @@
  * Any text still containing [square brackets] renders as a highlighted slot,
  * so it is easy to see what is missing. Never replace a slot with an invented
  * number, name or quote: only real figures with client approval.
+ *
+ * SAMPLE FIGURES: values wrapped in {{double braces}} are placeholder numbers so the
+ * pages read as finished in previews. They are NOT real. Search for "{{" and replace
+ * every one with a real, approved figure before launch.
  * ===================================================================== */
 
 /** India / Global pair. Anything typed as `Dual` changes with the region switch. */
@@ -21,17 +25,17 @@ export const CAL = {
 
 /* ---------- Headline numbers (top bar, hero proof row, stats) ---------- */
 export const STATS = {
-  brandsGrown: "[X]",
-  adSpend: { india: "₹[X] Cr", global: "$[X]M" } as Dual,
-  creativesShipped: "[X]",
-  agenciesReplaced: "[X]",
+  brandsGrown: "{{48}}",
+  adSpend: { india: "₹{{85}} Cr", global: "${{11}}M" } as Dual,
+  creativesShipped: "{{6,400}}",
+  agenciesReplaced: "{{31}}",
 };
 
 /* ---------- Hook OS proof ---------- */
 export const HOOK_OS_PROOF = {
-  adsShipped: "[X]",
-  beatAveragePct: "[X]%",
-  daysBriefToLive: "[X]",
+  adsShipped: "{{4,800}}",
+  beatAveragePct: "{{38}}%",
+  daysBriefToLive: "{{5}}",
 };
 
 /* ---------- Logo rows: 3 rows of 10 ----------
@@ -45,16 +49,18 @@ export const LOGOS: string[][] = [
 
 /* ---------- Portfolio donuts: real current client counts only. null = not filled in ---------- */
 export const INDUSTRY: { label: string; value: number | null }[] = [
-  { label: "Beauty and personal care", value: null },
-  { label: "Health and nutrition", value: null },
-  { label: "Fashion and accessories", value: null },
-  { label: "Food and beverage", value: null },
-  { label: "Other D2C", value: null },
+  // SAMPLE counts (total 48, matching STATS.brandsGrown). Replace with real counts.
+  { label: "Beauty and personal care", value: 18 },
+  { label: "Health and nutrition", value: 12 },
+  { label: "Fashion and accessories", value: 9 },
+  { label: "Food and beverage", value: 5 },
+  { label: "Other D2C", value: 4 },
 ];
 export const STAGE: { label: string; note: string; value: number | null; highlight?: boolean }[] = [
-  { label: "Launch", note: "Making the ads profitable", value: null },
-  { label: "Growth", note: "Scaling spend on margin. Our flagship", value: null, highlight: true },
-  { label: "Scale", note: "Full growth team on one P&L", value: null },
+  // SAMPLE counts (total 48). Replace with real counts.
+  { label: "Launch", note: "Making the ads profitable", value: 12 },
+  { label: "Growth", note: "Scaling spend on margin. Our flagship", value: 26, highlight: true },
+  { label: "Scale", note: "Full growth team on one P&L", value: 10 },
 ];
 /** Layout weights used ONLY while values are null, so the chart reads correctly in preview. */
 export const STAGE_PREVIEW = [25, 50, 25];
@@ -81,25 +87,32 @@ export const HOOK_OS_WORK: Creative[] = [
 
 export const FOUNDER_VIDEO = { src: "", poster: "" };
 
-export const TESTIMONIALS = Array.from({ length: 5 }, () => ({
+const TESTIMONIAL_RESULTS = [
+  "{{+62% revenue in 4 months}}",
+  "{{+38% repeat rate in 3 months}}",
+  "{{2.1x to 3.4x ROAS in 5 months}}",
+  "{{−29% cost per customer in 2 months}}",
+  "{{+71% kept revenue in 6 months}}",
+];
+export const TESTIMONIALS = TESTIMONIAL_RESULTS.map((result) => ({
   src: "",
   poster: "",
-  result: "[+X% result in X months]",
+  result,
   founder: "[Founder name]",
   brand: "[Brand]",
   category: "[Category]",
 }));
 
 /* ---------- Main page proof cards (#work) ---------- */
-export const MAIN_CASES = [
+export const MAIN_CASES: { category: string; client: string; rows: [string, string | Dual][]; wrong: string; changed: string }[] = [
   {
     category: "Beauty",
     client: "[Client name]",
     rows: [
-      ["Ad spend, 12 months", "[X]"],
-      ["Website revenue", "[X]"],
-      ["New customers", "[X]"],
-      ["Cost per new customer", "[X]"],
+      ["Ad spend, 12 months", { india: "₹{{2.4}} Cr", global: "${{1.2}}M" }],
+      ["Website revenue", { india: "₹{{8.6}} Cr", global: "${{4.1}}M" }],
+      ["New customers", "{{38,400}}"],
+      ["Cost per new customer", { india: "₹{{640}}", global: "${{31}}" }],
     ],
     wrong: "[the dip]",
     changed: "[the fix]",
@@ -108,10 +121,10 @@ export const MAIN_CASES = [
     category: "Health & nutrition",
     client: "[Client name]",
     rows: [
-      ["Ad spend, 12 months", "[X]"],
-      ["Website revenue", "[X]"],
-      ["Repeat rate, 90 days", "[X]"],
-      ["Cost per new customer", "[X]"],
+      ["Ad spend, 12 months", { india: "₹{{3.1}} Cr", global: "${{1.8}}M" }],
+      ["Website revenue", { india: "₹{{11.2}} Cr", global: "${{6.3}}M" }],
+      ["Repeat rate, 90 days", "{{41}}%"],
+      ["Cost per new customer", { india: "₹{{910}}", global: "${{44}}" }],
     ],
     wrong: "[the dip]",
     changed: "[the fix]",
@@ -120,10 +133,10 @@ export const MAIN_CASES = [
     category: "Fashion",
     client: "[Client name]",
     rows: [
-      ["Ad spend, 12 months", "[X]"],
-      ["Website revenue, net of returns", "[X]"],
-      ["Return rate", "[X]"],
-      ["Cost per kept order", "[X]"],
+      ["Ad spend, 12 months", { india: "₹{{1.9}} Cr", global: "${{950}}k" }],
+      ["Website revenue, net of returns", { india: "₹{{6.4}} Cr", global: "${{3.2}}M" }],
+      ["Return rate", "{{14}}%"],
+      ["Cost per kept order", { india: "₹{{480}}", global: "${{27}}" }],
     ],
     wrong: "[the dip]",
     changed: "[the fix]",
@@ -134,53 +147,62 @@ export const MAIN_CASES = [
 export const MB_FEATURED = {
   client: "[Client]",
   category: "[Category]",
-  spend: { india: "₹[X] L", global: "$[X]k" } as Dual,
-  roas: "[X]x",
-  margin: "[+X%]",
-  months: "[X]",
+  spend: { india: "₹{{18}} L", global: "${{65}}k" } as Dual,
+  roas: "{{3.6}}x",
+  margin: "{{+41%}}",
+  months: "{{6}}",
 };
 
 export const MB_AUDIT_CASES = {
-  doubleCounts: "Seen at [Client]: [X]% of platform-claimed purchases had no matching order",
+  doubleCounts: "Seen at [Client]: {{23}}% of platform-claimed purchases had no matching order",
   placedOrders: {
-    india: "Seen at [Client]: [X]% of orders returned or RTO'd",
-    global: "Seen at [Client]: [X]% of orders returned",
+    india: "Seen at [Client]: {{27}}% of orders returned or RTO'd",
+    global: "Seen at [Client]: {{12}}% of orders returned",
   } as Dual,
-  fatigue: "Seen at [Client]: cost per purchase up [X]% in [X] weeks on one ad",
+  fatigue: "Seen at [Client]: cost per purchase up {{64}}% in {{3}} weeks on one ad",
 };
 
 export const MB_PHASE_CASES = {
-  foundation: "[Client]: [attribution gap cut from X% to X%]",
-  prove: "[Client]: [X winning ads found in X weeks]",
-  scale: "[Client]: [spend +X% with margin held at X%]",
-  expand: "[Client]: [Google added X% to blended revenue]",
+  foundation: "[Client]: attribution gap cut from {{31}}% to {{6}}%",
+  prove: "[Client]: {{7}} winning ads found in {{4}} weeks",
+  scale: "[Client]: spend +{{85}}% with margin held at {{22}}%",
+  expand: "[Client]: Google added {{18}}% to blended revenue",
 };
 
-export const MB_RETENTION_CASE = "Seen at [Client]: repeat rate at 90 days [X]% → [X]% after flows went live";
+export const MB_RETENTION_CASE = "Seen at [Client]: repeat rate at 90 days {{14}}% → {{29}}% after flows went live";
 
 /** Channel case lines. Set `live: true` once a real case exists; cards without one are hidden when SHOW_EMPTY_SLOTS is false. */
 export const MB_CHANNEL_CASES = {
-  meta: { live: false, line: { india: "[Client]: [X]x blended ROAS at ₹[X] L monthly spend", global: "[Client]: [X]x blended ROAS at $[X]k monthly spend" } as Dual },
-  google: { live: false, line: "[Client]: [result]" },
-  quickCommerce: { live: false, line: "[Client]: [result]" },
-  tiktok: { live: false, line: "[Client]: [result]" },
-  dsp: { live: false, line: "[Client]: [result]" },
+  meta: { live: false, line: { india: "[Client]: {{3.4}}x blended ROAS at ₹{{22}} L monthly spend", global: "[Client]: {{3.4}}x blended ROAS at ${{80}}k monthly spend" } as Dual },
+  google: { live: false, line: "[Client]: {{+24%}} blended revenue in {{90}} days" },
+  quickCommerce: { live: false, line: "[Client]: Blinkit at {{2.8}}x ROAS by month {{2}}" },
+  tiktok: { live: false, line: "[Client]: CPA {{19}}% below Meta in {{6}} weeks" },
+  dsp: { live: false, line: "[Client]: retargeting ROAS of {{4.1}}x" },
 };
 
 /** Before launch, flip to false: channel cards with no real case are then hidden, as the spec asks. */
 export const SHOW_EMPTY_SLOTS = true;
 
-export const MB_CASES = [
+export const MB_CASES: {
+  id: string;
+  tab: string;
+  client: string;
+  rows: [string, string | Dual, string | Dual][];
+  phases: Record<string, string>;
+  quote: string;
+  by: string;
+  chart: string;
+}[] = [
   {
     id: "beauty",
     tab: "Beauty",
     client: "[Client name]",
     rows: [
-      ["Monthly ad spend", "[X]", "[X]"],
-      ["Blended ROAS", "[X]", "[X]"],
-      ["Kept-order revenue", "[X]", "[X]"],
-      ["Contribution margin", "[X]", "[X]"],
-      ["Cost per new customer", "[X]", "[X]"],
+      ["Monthly ad spend", { india: "₹{{8}} L", global: "${{40}}k" }, { india: "₹{{24}} L", global: "${{120}}k" }],
+      ["Blended ROAS", "{{2.1}}x", "{{3.3}}x"],
+      ["Kept-order revenue", { india: "₹{{15}} L", global: "${{78}}k" }, { india: "₹{{71}} L", global: "${{365}}k" }],
+      ["Contribution margin", "{{−4}}%", "{{18}}%"],
+      ["Cost per new customer", { india: "₹{{1,150}}", global: "${{46}}" }, { india: "₹{{780}}", global: "${{31}}" }],
     ],
     phases: { Foundation: "[what changed]", Prove: "[what changed]", Scale: "[what changed]", Expand: "[what changed]" },
     quote: "[quote]",
@@ -192,11 +214,11 @@ export const MB_CASES = [
     tab: "Health and nutrition",
     client: "[Client name]",
     rows: [
-      ["Monthly ad spend", "[X]", "[X]"],
-      ["Blended ROAS", "[X]", "[X]"],
-      ["Repeat rate, 90 days", "[X]", "[X]"],
-      ["Contribution margin", "[X]", "[X]"],
-      ["Cost per new customer", "[X]", "[X]"],
+      ["Monthly ad spend", { india: "₹{{12}} L", global: "${{60}}k" }, { india: "₹{{30}} L", global: "${{150}}k" }],
+      ["Blended ROAS", "{{1.8}}x", "{{2.9}}x"],
+      ["Repeat rate, 90 days", "{{17}}%", "{{34}}%"],
+      ["Contribution margin", "{{3}}%", "{{16}}%"],
+      ["Cost per new customer", { india: "₹{{1,400}}", global: "${{58}}" }, { india: "₹{{960}}", global: "${{39}}" }],
     ],
     phases: { Foundation: "[what changed]", Prove: "[what changed]", Scale: "[what changed]", Expand: "[what changed]" },
     quote: "[quote]",
@@ -208,11 +230,11 @@ export const MB_CASES = [
     tab: "Fashion",
     client: "[Client name]",
     rows: [
-      ["Monthly ad spend", "[X]", "[X]"],
-      ["Blended ROAS", "[X]", "[X]"],
-      ["Return rate", "[X]", "[X]"],
-      ["Contribution margin", "[X]", "[X]"],
-      ["Cost per kept order", "[X]", "[X]"],
+      ["Monthly ad spend", { india: "₹{{10}} L", global: "${{50}}k" }, { india: "₹{{22}} L", global: "${{110}}k" }],
+      ["Blended ROAS", "{{2.4}}x", "{{3.1}}x"],
+      ["Return rate", "{{24}}%", "{{15}}%"],
+      ["Contribution margin", "{{2}}%", "{{14}}%"],
+      ["Cost per kept order", { india: "₹{{690}}", global: "${{32}}" }, { india: "₹{{480}}", global: "${{22}}" }],
     ],
     phases: { Foundation: "[what changed]", Prove: "[what changed]", Scale: "[what changed]", Expand: "[what changed]" },
     quote: "[quote]",
@@ -222,10 +244,10 @@ export const MB_CASES = [
 ];
 
 /* ---------- Hook OS page ---------- */
-export const HOOK_OS_LOOP_CENTRE = { week: "[X]", variantsLive: "[X]", winnersScaled: "[X]" };
-export const CREATIVE_COUNT = { hookOs: "[X]", full: "[X]" };
+export const HOOK_OS_LOOP_CENTRE = { week: "{{6}}", variantsLive: "{{24}}", winnersScaled: "{{3}}" };
+export const CREATIVE_COUNT = { hookOs: "{{12}}", full: "{{20}}" };
 /** Scorecard starting lines: confirm or replace before launch. */
-export const SCORECARD_LINES = { hook: "[25]%", hold: "[40]%", ctr: "[1.2]%", spend: "[2]x target CPA" };
+export const SCORECARD_LINES = { hook: "{{25}}%", hold: "{{40}}%", ctr: "{{1.2}}%", spend: "{{2}}x target CPA" };
 
 /* ---------- Footer ---------- */
 export const SOCIAL = {

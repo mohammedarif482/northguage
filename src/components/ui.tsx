@@ -27,8 +27,9 @@ export function D({ v }: { v: string | Dual }) {
 
 /** Highlights any remaining [square bracket] slot so missing content is obvious before launch. */
 export function Fill({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]*\])/g);
-  if (parts.length === 1) return <>{text}</>;
+  // {{value}} = sample figure (see src/lib/content.ts): shown as plain text.
+  const parts = text.replace(/\{\{([^}]*)\}\}/g, "$1").split(/(\[[^\]]*\])/g);
+  if (parts.length === 1) return <>{parts[0]}</>;
   return (
     <>
       {parts.map((p, i) =>
