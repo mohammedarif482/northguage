@@ -203,15 +203,24 @@ export default function TenLeaks() {
       >
         <div
           ref={trackRef}
-          className="flex w-max py-4 pl-6 sm:pl-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] pr-6 sm:pr-10 will-change-transform"
+          className="group/track flex w-max py-4 pl-6 sm:pl-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] pr-6 sm:pr-10 will-change-transform"
         >
           {ALL.map((l) => {
             const t = TONE[l.band];
             return (
               <article
                 key={l.n}
-                className={`snap-start shrink-0 w-[80vw] sm:w-[360px] lg:w-[370px] mr-4 lg:mr-5 rounded-[28px] p-3 flex flex-col min-h-[400px] lg:min-h-0 lg:h-[min(400px,50vh)] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)]`}
-                style={{ background: t.card, color: t.ink }}
+                className={`group/card snap-start shrink-0 w-[80vw] sm:w-[360px] lg:w-[370px] mr-4 lg:mr-5 rounded-[28px] p-3 flex flex-col min-h-[400px] lg:min-h-0 lg:h-[min(400px,50vh)] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] transition-[transform,box-shadow,opacity] duration-300 ease-out lg:group-hover/track:opacity-60 lg:hover:!opacity-100 hover:-translate-y-2.5 hover:shadow-[0_40px_70px_-26px_rgba(0,0,0,0.85)]`}
+                style={
+                  {
+                    background: t.card,
+                    color: t.ink,
+                    // Answer panel colours on hover: cream on the orange cards, orange on the rest.
+                    "--hp": l.band === "Measurement" ? "#FFFDF2" : "#FF4B00",
+                    "--hp-ink": l.band === "Measurement" ? "#1F1F1F" : "#FFFDF2",
+                    "--hp-label": l.band === "Measurement" ? "#FF4B00" : "#1F1F1F",
+                  } as React.CSSProperties
+                }
               >
                 <div className="px-3 pt-2 flex items-center justify-between">
                   <span
@@ -220,15 +229,15 @@ export default function TenLeaks() {
                   >
                     {l.band}
                   </span>
-                  <span className="font-display font-black text-3xl leading-none opacity-90">{l.n}</span>
+                  <span className="font-display font-black text-3xl leading-none opacity-90 transition-transform duration-300 group-hover/card:-rotate-6 group-hover/card:scale-110">{l.n}</span>
                 </div>
                 <p className="px-3 mt-6 text-2xl sm:text-[1.7rem] font-extrabold leading-[1.15] tracking-tight">{l.quote}</p>
                 <p className="px-3 mt-4 text-sm leading-relaxed" style={{ color: t.muted }}>
                   {l.what}
                 </p>
                 {/* Answer panel inset at the bottom, same system as the testimonial cards */}
-                <div className="mt-auto rounded-[20px] bg-[#1F1F1F] text-[#FFFDF2] px-4 py-4">
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF4B00] mb-1.5">Our written answer</span>
+                <div className="mt-auto rounded-[20px] bg-[#1F1F1F] text-[#FFFDF2] px-4 py-4 transition-colors duration-300 group-hover/card:bg-[var(--hp)] group-hover/card:text-[var(--hp-ink)]">
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF4B00] mb-1.5 transition-colors duration-300 group-hover/card:text-[var(--hp-label)]">Our written answer</span>
                   <p className="text-sm sm:text-[15px] font-semibold leading-snug">{l.answer}</p>
                 </div>
               </article>
