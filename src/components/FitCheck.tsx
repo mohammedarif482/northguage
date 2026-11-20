@@ -128,20 +128,6 @@ export default function FitCheck({
               />
             )}
 
-            <ol className="mt-10 space-y-6">
-              {steps.map((s, i) => (
-                <li
-                  key={s.title}
-                  className={`flex items-start gap-4 pb-6 border-b last:border-b-0 ${orange ? "border-[#FFFDF2]/20" : "border-[#1F1F1F]/12"}`}
-                >
-                  <span className={`font-mono text-sm font-bold pt-0.5 ${orange ? "text-[#1F1F1F]" : "text-[#FF4B00]"}`}>0{i + 1}</span>
-                  <div>
-                    <h3 className="text-base font-bold mb-1">{s.title}</h3>
-                    <p className={`text-sm leading-relaxed ${orange ? "text-[#FFFDF2]/80" : "text-[#1F1F1F]/70"}`}>{s.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
           </div>
 
           {/* Right: Cal.com booking */}
@@ -192,6 +178,20 @@ export default function FitCheck({
             </p>
           </div>
         </div>
+
+        {/* Steps: one horizontal row under the booking area */}
+        <ol className={`mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-10 border-t ${orange ? "border-[#FFFDF2]/20" : "border-[#1F1F1F]/12"}`}>
+          {steps.map((s, i) => (
+            <li
+              key={s.title}
+              className={`rounded-[24px] p-6 sm:p-7 ${orange ? "bg-[#FFFDF2]/10" : "bg-[#FFFDF2]"}`}
+            >
+              <span className={`font-mono text-sm font-bold ${orange ? "text-[#1F1F1F]" : "text-[#FF4B00]"}`}>0{i + 1}</span>
+              <h3 className="mt-3 text-lg font-extrabold">{s.title}</h3>
+              <p className={`mt-2 text-sm leading-relaxed ${orange ? "text-[#FFFDF2]/80" : "text-[#1F1F1F]/70"}`}>{s.body}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
