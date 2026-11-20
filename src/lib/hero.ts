@@ -1,6 +1,7 @@
 "use client";
 
 import { getGsap, prefersReducedMotion } from "./motion";
+import { shellOf } from "./dom";
 
 /**
  * Hero entrance shared by every page. Elements carry `data-hero-anim` (hidden from first paint by CSS)
@@ -11,7 +12,7 @@ export function heroEntrance(root: HTMLElement) {
   if (prefersReducedMotion()) return () => {};
   const { gsap } = getGsap();
   const q = (s: string) => Array.from(root.querySelectorAll<HTMLElement>(s));
-  const header = document.querySelector<HTMLElement>("[data-header-row]");
+  const header = shellOf(root).querySelector<HTMLElement>("[data-header-row]");
   const lines = q("[data-hero-line]");
   const pops = q("[data-hero-pop]");
   const cards = q("[data-hero-card]");

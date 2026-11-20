@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { Hi } from "./ui";
 
 /** Creative count guarantee, with a rotating seal. Same on every page. */
 export default function Guarantee() {
+  const sealId = `seal-${useId().replace(/:/g, "")}`;
   const sealRef = useRef<SVGSVGElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -37,10 +38,10 @@ export default function Guarantee() {
           <div className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-[#FF4B00] shadow-[0_30px_60px_-20px_rgba(255,75,0,0.5)]">
             <svg ref={sealRef} viewBox="0 0 200 200" className="absolute inset-0 w-full h-full text-[#FFFDF2]" aria-hidden="true">
               <defs>
-                <path id="seal-circle" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />
+                <path id={sealId} d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />
               </defs>
               <text fontSize="14" fontWeight="800" fill="currentColor" style={{ fontFamily: "var(--font-sans)" }}>
-                <textPath href="#seal-circle" textLength="470" lengthAdjust="spacing">
+                <textPath href={`#${sealId}`} textLength="470" lengthAdjust="spacing">
                   CREATIVE COUNT GUARANTEE ✦ NO SMALL PRINT ✦
                 </textPath>
               </text>

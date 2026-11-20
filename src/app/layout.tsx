@@ -74,6 +74,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`global ${jakarta.variable} ${bricolage.variable} ${instrumentSerif.variable} scroll-smooth`}
     >
       <head>

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { findVisible } from "@/lib/dom";
 
 export default function SmoothScroll({
   children,
@@ -36,7 +37,7 @@ export default function SmoothScroll({
       if (!target) return;
       const href = target.getAttribute("href");
       if (href && href.startsWith("#") && href.length > 1) {
-        const targetElement = document.querySelector(href);
+        const targetElement = findVisible(href);
         if (targetElement) {
           e.preventDefault();
           lenis.scrollTo(targetElement as HTMLElement, {

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { isShown } from "@/lib/dom";
 
 export default function ScrollHookMarker() {
   const [progress, setProgress] = useState(0);
@@ -14,7 +15,7 @@ export default function ScrollHookMarker() {
     const handleScroll = () => {
       if (!markersSet) {
         markersSet = true;
-        setMarkers(Array.from(document.querySelectorAll<HTMLElement>("main section[data-marker]")).map((el) => el.id));
+        setMarkers(Array.from(document.querySelectorAll<HTMLElement>("main section[data-marker]")).filter(isShown).map((el) => el.id));
       }
       const scrollY = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -25,7 +26,7 @@ export default function ScrollHookMarker() {
       }
 
       // Active section: the anchored section crossing the 250px line
-      for (const el of Array.from(document.querySelectorAll<HTMLElement>("main section[data-marker]"))) {
+      for (const el of Array.from(document.querySelectorAll<HTMLElement>("main section[data-marker]")).filter(isShown)) {
         const rect = el.getBoundingClientRect();
         if (rect.top <= 250 && rect.bottom >= 250) {
           setActiveSection(el.id);

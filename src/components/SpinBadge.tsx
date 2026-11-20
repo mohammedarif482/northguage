@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 
 interface SpinBadgeProps {
@@ -13,6 +13,7 @@ interface SpinBadgeProps {
 
 /** Circular rotating sticker with the hook in the middle. Speeds up on hover. */
 export default function SpinBadge({ href, text, ariaLabel, className = "" }: SpinBadgeProps) {
+  const circleId = `spin-${useId().replace(/:/g, "")}`;
   const ringRef = useRef<SVGSVGElement>(null);
   const linkRef = useRef<HTMLAnchorElement>(null);
 
@@ -44,10 +45,10 @@ export default function SpinBadge({ href, text, ariaLabel, className = "" }: Spi
     >
       <svg ref={ringRef} viewBox="0 0 200 200" className="absolute inset-0 w-full h-full">
         <defs>
-          <path id="spin-badge-circle" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
+          <path id={circleId} d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
         </defs>
         <text fontSize="17" fontWeight="800" letterSpacing="2.6" fill="currentColor" style={{ fontFamily: "var(--font-sans)" }}>
-          <textPath href="#spin-badge-circle">{label}</textPath>
+          <textPath href={`#${circleId}`}>{label}</textPath>
         </text>
       </svg>
       <span

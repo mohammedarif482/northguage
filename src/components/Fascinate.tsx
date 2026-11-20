@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 export const FASCINATE = [
   { l: "F", name: "Famous face", d: "A face the viewer already trusts or recognises, in the first frame." },
@@ -18,6 +18,7 @@ export const FASCINATE = [
  * The nine FASCINATE tiles. Hover, focus or tap opens a tile; its meaning shows in the readout.
  */
 export default function Fascinate({ dark = false, line }: { dark?: boolean; line: string }) {
+  const readoutId = `fascinate-${useId().replace(/:/g, "")}`;
   const [active, setActive] = useState<number | null>(null);
   const cur = active === null ? null : FASCINATE[active];
 
@@ -31,7 +32,7 @@ export default function Fascinate({ dark = false, line }: { dark?: boolean; line
               key={f.name}
               type="button"
               aria-pressed={on}
-              aria-describedby="fascinate-readout"
+              aria-describedby={readoutId}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               onClick={() => setActive(on ? null : i)}
@@ -53,7 +54,7 @@ export default function Fascinate({ dark = false, line }: { dark?: boolean; line
       </div>
 
       <div
-        id="fascinate-readout"
+        id={readoutId}
         aria-live="polite"
         className={`mt-4 min-h-[76px] rounded-2xl px-5 sm:px-7 py-4 flex items-center gap-4 ${
           dark ? "bg-[#FFFDF2]/6 text-[#FFFDF2]" : "bg-[#1F1F1F] text-[#FFFDF2]"

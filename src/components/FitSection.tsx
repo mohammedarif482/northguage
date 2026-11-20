@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { Check, X } from "lucide-react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { FitButton, Hi, SectionHead } from "./ui";
@@ -82,6 +82,7 @@ const notIf = [
 ];
 
 export default function FitSection() {
+  const titleId = `gauge-${useId().replace(/:/g, "")}`;
   const needleRef = useRef<SVGGElement>(null);
   const dialRef = useRef<SVGSVGElement>(null);
 
@@ -138,8 +139,8 @@ export default function FitSection() {
           {/* Spend gauge: India and Global zones are separate groups, shown by region */}
           <div className="lg:col-span-6">
             <div className="relative rounded-[28px] bg-[#FCF5CD] p-6 sm:p-8 shadow-[0_24px_60px_-24px_rgba(31,31,31,0.3)]">
-              <svg ref={dialRef} viewBox="-95 0 590 250" className="w-full h-auto" role="img" aria-labelledby="gauge-title">
-                <title id="gauge-title">Monthly ad spend gauge: the needle sits in the orange Fit zone</title>
+              <svg ref={dialRef} viewBox="-95 0 590 250" className="w-full h-auto" role="img" aria-labelledby={titleId}>
+                <title id={titleId}>Monthly ad spend gauge: the needle sits in the orange Fit zone</title>
                 <ZoneGroup zones={GLOBAL} className="r-usd" />
                 <ZoneGroup zones={INDIA} className="r-inr" />
                 <g ref={needleRef} transform={`rotate(42 ${CX} ${CY})`}>

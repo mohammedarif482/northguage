@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { findVisible } from "@/lib/dom";
 import { MB_CASES } from "@/lib/content";
 import Placeholder from "../Placeholder";
 import { D, Fill, R, SectionHead } from "../ui";
@@ -16,7 +17,7 @@ export function CaseTabs() {
     e.preventDefault();
     const next = (active + (e.key === "ArrowRight" ? 1 : MB_CASES.length - 1)) % MB_CASES.length;
     setActive(next);
-    document.getElementById(`case-tab-${MB_CASES[next].id}`)?.focus();
+    findVisible(`#case-tab-${MB_CASES[next].id}`)?.focus();
   };
 
   return (
