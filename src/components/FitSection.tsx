@@ -12,7 +12,9 @@ const RAD = 150;
 
 function polar(deg: number, r = RAD) {
   const a = (deg * Math.PI) / 180;
-  return [CX + r * Math.cos(a), CY - r * Math.sin(a)] as const;
+  // Rounded so server and browser print identical coordinates (avoids a hydration mismatch).
+  const round = (n: number) => Math.round(n * 100) / 100;
+  return [round(CX + r * Math.cos(a)), round(CY - r * Math.sin(a))] as const;
 }
 function arc(from: number, to: number) {
   const [x1, y1] = polar(from);

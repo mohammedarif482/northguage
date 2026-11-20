@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import { Hi, R, SectionHead } from "../ui";
+import SwipeHint from "../SwipeHint";
+import { Hi, R } from "../ui";
 
 type Leak = { n: string; quote: ReactNode; what: string; answer: ReactNode };
 
@@ -93,70 +94,125 @@ const BANDS: { band: string; leaks: Leak[] }[] = [
   },
 ];
 
+const ALL = BANDS.flatMap((b) => b.leaks.map((l, i) => ({ ...l, band: b.band, first: i === 0 })));
+
 export default function TenLeaks() {
-  const listRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const list = listRef.current;
-    if (!list || prefersReducedMotion()) return;
+    const section = sectionRef.current;
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    const fill = fillRef.current;
+    if (!section || !viewport || !track || !fill || prefersReducedMotion()) return;
     const { gsap } = getGsap();
-    const ctx = gsap.context(() => {
-      // Rule lines draw across, then the row fades up: reads like a ledger being written.
-      gsap.utils.toArray<HTMLElement>("[data-leak]").forEach((el) => {
-        const rule = el.querySelector("[data-rule]");
-        const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 88%" } });
-        if (rule) tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, transformOrigin: "0 50%", duration: 0.7, ease: "power2.out" });
-        tl.from(el.querySelectorAll("[data-cell]"), { y: 16, opacity: 0, duration: 0.5, ease: "power2.out", stagger: 0.06 }, "-=0.35");
+    const mm = gsap.matchMedia();
+
+    // Desktop: pin the section and turn vertical scroll into a sideways pass through the ledger.
+    mm.add("(min-width: 1024px)", () => {
+      // Scroll drives the track now, so the native sideways scroll is switched off.
+      viewport.style.overflow = "visible";
+      viewport.style.scrollSnapType = "none";
+      const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () => `+=${distance()}`,
+          pin: true,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
       });
-    }, list);
-    return () => ctx.revert();
+      tl.to(track, { x: () => -distance(), ease: "none" }, 0).fromTo(fill, { scaleX: 0 }, { scaleX: 1, ease: "none" }, 0);
+      return () => {
+        tl.scrollTrigger?.kill();
+        viewport.style.overflow = "";
+        viewport.style.scrollSnapType = "";
+      };
+    });
+
+    return () => mm.revert();
   }, []);
 
-  return (
-    <section id="leaks" data-marker className="relative bg-[#1F1F1F] text-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-10">
-        <SectionHead
-          dark
-          eyebrow="Where the money goes"
-          title={
-            <>
-              Ten ways a <Hi><R india="₹10 lakh" global="$100k" /></Hi> ad budget leaks.
-            </>
-          }
-          body="Since 2022 we've been inside D2C ad accounts across India and abroad, and the same ten leaks show up every time. Ask founders what blocks growth and the top answer isn't funding or product. It's rising CAC and ROAS that won't hold. Here is what's behind it, and what we put in writing to close each one."
-          className="mb-14 sm:mb-20"
-        />
+  const total = ALL.length;
 
-        {/* Ledger: column heads once, then rows on hairlines */}
-        <div className="hidden md:grid grid-cols-12 gap-8 pb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFFDF2]/45">
-          <span className="col-span-5">The complaint</span>
-          <span className="col-span-4">What&rsquo;s going on</span>
-          <span className="col-span-3 text-[#FF4B00]">Our written answer</span>
+  return (
+    <section
+      ref={sectionRef}
+      id="leaks"
+      data-marker
+      className="relative bg-[#1F1F1F] text-[#FFFDF2] overflow-hidden py-20 sm:py-24 lg:py-0 lg:h-screen lg:flex lg:flex-col lg:justify-center"
+    >
+      <div className="max-w-7xl w-full mx-auto px-6 sm:px-10">
+        {/* Header: heading left, context right, kept compact so the ledger fits the pinned screen */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+          <div className="lg:col-span-7">
+            <p className="font-serif italic text-xl sm:text-2xl text-[#FF4B00] leading-none mb-4">Where the money goes</p>
+            <h2 className="font-display font-black uppercase tracking-tight leading-[0.92] text-4xl sm:text-6xl">
+              Ten ways a{" "}
+              <Hi>
+                <R india="₹10 lakh" global="$100k" />
+              </Hi>{" "}
+              ad budget leaks.
+            </h2>
+          </div>
+          <p className="lg:col-span-5 text-sm sm:text-base font-medium leading-relaxed text-[#FFFDF2]/70">
+            Since 2022 we&rsquo;ve been inside D2C ad accounts across India and abroad, and the same ten leaks show up
+            every time. Ask founders what blocks growth and the top answer isn&rsquo;t funding or product. It&rsquo;s
+            rising CAC and ROAS that won&rsquo;t hold. Here is what&rsquo;s behind it, and what we put in writing to close
+            each one.
+          </p>
         </div>
 
-        <div ref={listRef}>
-          {BANDS.map((b) => (
-            <div key={b.band}>
-              <h3 className="pt-10 pb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#FFFDF2]/55 border-b border-[#FFFDF2]/25">
+        {/* Band rail: where you are in the ledger */}
+        <div className="hidden lg:block mt-10">
+          <div className="flex text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFFDF2]/55">
+            {BANDS.map((b) => (
+              <span key={b.band} style={{ width: `${(b.leaks.length / total) * 100}%` }} className="pr-4">
                 {b.band}
-              </h3>
-              {b.leaks.map((l) => (
-                <article key={l.n} data-leak className="relative grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-7 sm:py-8">
-                  <span data-rule aria-hidden="true" className="absolute left-0 right-0 bottom-0 h-px bg-[#FFFDF2]/10" />
-                  <div data-cell className="md:col-span-5 flex gap-4 sm:gap-6">
-                    <span className="font-serif italic text-2xl sm:text-3xl text-[#FF4B00] leading-none w-8 shrink-0">{l.n}</span>
-                    <p className="text-xl sm:text-2xl font-extrabold leading-snug">{l.quote}</p>
-                  </div>
-                  <p data-cell className="md:col-span-4 pl-12 sm:pl-14 md:pl-0 text-sm sm:text-base text-[#FFFDF2]/65 leading-relaxed">
-                    {l.what}
-                  </p>
-                  <p data-cell className="md:col-span-3 pl-12 sm:pl-14 md:pl-0 text-sm sm:text-base font-semibold leading-relaxed">
-                    <span className="md:hidden text-[#FF4B00]">Our answer: </span>
-                    {l.answer}
-                  </p>
-                </article>
-              ))}
-            </div>
+              </span>
+            ))}
+          </div>
+          <div className="relative mt-3 h-[2px] bg-[#FFFDF2]/12">
+            <div ref={fillRef} className="absolute inset-0 bg-[#FF4B00] origin-left" style={{ transform: "scaleX(0)" }} />
+          </div>
+        </div>
+        <SwipeHint dark className="lg:hidden mt-10 mb-3" />
+      </div>
+
+      {/* Track: native swipe on phones, scroll-driven on desktop */}
+      <div
+        ref={viewportRef}
+        className="mt-4 lg:mt-8 overflow-x-auto snap-x snap-mandatory no-scrollbar"
+      >
+        <div
+          ref={trackRef}
+          className="flex w-max pl-6 sm:pl-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] pr-6 sm:pr-10 will-change-transform"
+        >
+          {ALL.map((l) => (
+            <article
+              key={l.n}
+              className="snap-start shrink-0 w-[82vw] sm:w-[380px] lg:w-[400px] flex flex-col border-l border-[#FFFDF2]/15 px-6 sm:px-8 py-2 min-h-[400px] lg:min-h-0 lg:h-[min(440px,52vh)]"
+            >
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="font-serif italic text-4xl sm:text-5xl text-[#FF4B00] leading-none">{l.n}</span>
+                <span className={`text-[10px] font-bold uppercase tracking-[0.18em] ${l.first ? "text-[#FFFDF2]/70" : "text-[#FFFDF2]/30"}`}>
+                  {l.band}
+                </span>
+              </div>
+              <p className="mt-5 text-xl sm:text-2xl font-extrabold leading-snug">{l.quote}</p>
+              <p className="mt-4 text-sm leading-relaxed text-[#FFFDF2]/60">{l.what}</p>
+              <div className="mt-auto pt-5 border-t border-[#FFFDF2]/15">
+                <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF4B00] mb-1.5">
+                  Our written answer
+                </span>
+                <p className="text-sm sm:text-base font-semibold leading-relaxed">{l.answer}</p>
+              </div>
+            </article>
           ))}
         </div>
       </div>

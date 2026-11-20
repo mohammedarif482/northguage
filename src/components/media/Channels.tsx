@@ -96,8 +96,8 @@ export function RetentionLoop() {
             </text>
             {NODES.map((n) => {
               const a = (n.angle * Math.PI) / 180;
-              const x = 200 + 150 * Math.cos(a);
-              const y = 200 + 150 * Math.sin(a);
+              const x = Math.round(200 + 150 * Math.cos(a));
+              const y = Math.round(200 + 150 * Math.sin(a));
               return (
                 <g key={n.label}>
                   <rect x={x - 52} y={y - 19} width="104" height="38" rx="19" fill="#FFFDF2" stroke="#1F1F1F" strokeWidth="2" />
