@@ -6,8 +6,8 @@ import { Play, X } from "lucide-react";
 import { TESTIMONIALS } from "@/lib/content";
 import { useModal } from "@/lib/useModal";
 import { track } from "@/lib/track";
+import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import Placeholder from "../Placeholder";
-import SwipeHint from "../SwipeHint";
 import { Fill, SectionHead } from "../ui";
 
 type T = (typeof TESTIMONIALS)[number];
@@ -46,7 +46,7 @@ function Lightbox({ item, onClose }: { item: T; onClose: () => void }) {
   );
 }
 
-function Tile({ item, i, onOpen }: { item: T; i: number; onOpen: () => void }) {
+function Tile({ item, onOpen }: { item: T; onOpen: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // Muted autoplay only while on screen.
@@ -58,77 +58,148 @@ function Tile({ item, i, onOpen }: { item: T; i: number; onOpen: () => void }) {
     return () => io.disconnect();
   }, []);
 
+  const playable = !!item.src;
+
   return (
-    <figure className={`shrink-0 w-[68%] sm:w-[40%] lg:w-auto snap-start ${i % 2 ? "lg:translate-y-10" : ""}`}>
+    <figure
+      data-tile
+      className="relative shrink-0 w-[72%] sm:w-[42%] lg:w-auto snap-center will-change-transform"
+    >
       <button
         type="button"
-        onClick={item.src ? onOpen : undefined}
-        aria-label={item.src ? `Play ${item.founder}, ${item.brand} with sound` : undefined}
-        className="relative block w-full rounded-[22px] overflow-hidden shadow-[0_24px_50px_-24px_rgba(31,31,31,0.5)] group"
+        onClick={playable ? onOpen : undefined}
+        aria-label={playable ? `Play ${item.founder}, ${item.brand} with sound` : `${item.founder}, ${item.brand}: ${item.result}`}
+        className="relative block w-full aspect-[9/16] rounded-[26px] overflow-hidden bg-[#1F1F1F] text-left transition-[filter,opacity,transform] duration-300 lg:group-hover/row:blur-[3px] lg:group-hover/row:opacity-60 lg:hover:!blur-none lg:hover:!opacity-100 lg:hover:-translate-y-1.5"
       >
-        {item.src ? (
-          <>
-            <video
-              ref={videoRef}
-              src={item.src}
-              poster={item.poster || undefined}
-              muted
-              loop
-              playsInline
-              preload="none"
-              className="w-full aspect-[9/16] object-cover bg-[#1F1F1F]"
-            />
-            <span className="absolute inset-0 flex items-center justify-center">
-              <span className="w-14 h-14 rounded-full bg-[#FF4B00] text-white flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
-                <Play className="w-5 h-5 translate-x-[1px]" fill="currentColor" />
-              </span>
-            </span>
-          </>
+        {playable ? (
+          <video
+            ref={videoRef}
+            src={item.src}
+            poster={item.poster || undefined}
+            muted
+            loop
+            playsInline
+            preload="none"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
         ) : item.poster ? (
-          <span className="relative block w-full aspect-[9/16] bg-[#1F1F1F]">
-            <Image src={item.poster} alt={`${item.founder}, ${item.brand}`} fill sizes="(min-width: 1024px) 20vw, 60vw" className="object-cover" />
-          </span>
+          <Image src={item.poster} alt="" fill sizes="(min-width: 1024px) 20vw, 70vw" className="object-cover" />
         ) : (
-          <Placeholder label="Founder video 9:16" kind="video" tone={i % 2 ? "charcoal" : "orange"} className="aspect-[9/16] rounded-none" />
+          <Placeholder label="Founder video 9:16" kind="video" tone="charcoal" className="absolute inset-0 rounded-none" />
         )}
-        <span className="absolute top-3 left-3 ng-sticker bg-[#FFFDF2] text-[#1F1F1F] text-[11px] -rotate-2">
-          <Fill text={item.result} />
+
+        {/* Tag chip */}
+        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF2] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1F1F1F]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FF4B00]" aria-hidden="true" />
+          <Fill text={item.category} />
         </span>
+
+        {/* Info panel inset at the bottom */}
+        <figcaption className="absolute left-2.5 right-2.5 bottom-2.5 rounded-[18px] bg-[#FFFDF2] px-4 py-3.5 flex items-end justify-between gap-3">
+          <span className="min-w-0">
+            <span className="block text-[15px] font-extrabold leading-snug text-[#1F1F1F]">
+              <Fill text={item.result} />
+            </span>
+            <span className="mt-1 block truncate text-[11px] font-semibold text-[#1F1F1F]/55">
+              <Fill text={item.founder} /> · <Fill text={item.brand} />
+            </span>
+          </span>
+          {playable && (
+            <span className="w-8 h-8 shrink-0 rounded-full bg-[#FF4B00] text-white flex items-center justify-center">
+              <Play className="w-3.5 h-3.5 translate-x-[1px]" fill="currentColor" />
+            </span>
+          )}
+        </figcaption>
       </button>
-      <figcaption className="mt-3 px-1">
-        <div className="text-sm font-extrabold">
-          <Fill text={item.founder} />
-        </div>
-        <div className="text-xs font-semibold text-[#1F1F1F]/60">
-          <Fill text={item.brand} /> · <Fill text={item.category} />
-        </div>
-      </figcaption>
     </figure>
   );
 }
 
 export default function VideoTestimonials() {
   const [open, setOpen] = useState<T | null>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row || prefersReducedMotion()) return;
+    const { gsap } = getGsap();
+    const tiles = Array.from(row.querySelectorAll<HTMLElement>("[data-tile]"));
+    const mm = gsap.matchMedia();
+
+    // Desktop: the cards start stacked and blurred in the centre, then deal out into the row as you scroll.
+    mm.add("(min-width: 1024px)", () => {
+      const toCentre = (el: HTMLElement) => {
+        const r = row.getBoundingClientRect();
+        const c = el.getBoundingClientRect();
+        return r.left + r.width / 2 - (c.left + c.width / 2);
+      };
+      const tw = gsap.fromTo(
+        tiles,
+        {
+          x: (_i: number, el: HTMLElement) => toCentre(el),
+          rotation: (i: number) => [-8, -4, 0, 4, 8][i] ?? 0,
+          scale: 0.86,
+          filter: "blur(6px)",
+          zIndex: (i: number) => 10 - Math.abs(2 - i),
+        },
+        {
+          x: 0,
+          rotation: 0,
+          scale: 1,
+          filter: "blur(0px)",
+          ease: "power2.out",
+          scrollTrigger: { trigger: row, start: "top 90%", end: "top 35%", scrub: 0.8, invalidateOnRefresh: true },
+        }
+      );
+      return () => {
+        tw.scrollTrigger?.kill();
+        gsap.set(tiles, { clearProps: "transform,filter,zIndex" });
+      };
+    });
+
+    // Phones: whichever card is centred in the swipe row stays sharp; the rest soften.
+    mm.add("(max-width: 1023px)", () => {
+      const focus = () => {
+        const r = row.getBoundingClientRect();
+        const mid = r.left + r.width / 2;
+        tiles.forEach((t) => {
+          const c = t.getBoundingClientRect();
+          const d = Math.min(1, Math.abs(c.left + c.width / 2 - mid) / c.width);
+          t.style.filter = `blur(${(d * 4).toFixed(2)}px)`;
+          t.style.opacity = String(1 - d * 0.35);
+          t.style.transform = `scale(${1 - d * 0.06})`;
+        });
+      };
+      focus();
+      row.addEventListener("scroll", focus, { passive: true });
+      return () => {
+        row.removeEventListener("scroll", focus);
+        tiles.forEach((t) => {
+          t.style.filter = t.style.opacity = t.style.transform = "";
+        });
+      };
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section id="voices" className="relative bg-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="In their words"
-          title={
-            <>
-              Founders who stopped guessing.
-            </>
-          }
+          title="Founders who stopped guessing."
           body="No scripts. Just founders on what changed, and the number that proves it."
           className="mb-12 sm:mb-16"
         />
-        <SwipeHint className="lg:hidden mb-3" />
-        <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:-mx-10 sm:px-10 gap-4 pb-12 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:mx-0 lg:px-0">
+        <div
+          ref={rowRef}
+          className="group/row flex overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-6 px-[14%] sm:-mx-10 sm:px-[29%] gap-4 pb-4 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:mx-0 lg:px-0"
+        >
           {TESTIMONIALS.map((t, i) => (
             <Tile
               key={i}
               item={t}
-              i={i}
               onOpen={() => {
                 setOpen(t);
                 track("video_play", { where: "testimonials", index: i });
