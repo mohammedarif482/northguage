@@ -94,6 +94,14 @@ const BANDS: { band: string; leaks: Leak[] }[] = [
   },
 ];
 
+/** Each band gets a colour from the site palette; the rail and its cards share it. */
+const TONE: Record<string, { card: string; ink: string; muted: string; chip: string; dot: string }> = {
+  Measurement: { card: "#FF4B00", ink: "#FFFDF2", muted: "rgba(255,253,242,0.82)", chip: "#1F1F1F", dot: "#FF4B00" },
+  "Creative and scale": { card: "#FFC83D", ink: "#1F1F1F", muted: "rgba(31,31,31,0.72)", chip: "#1F1F1F", dot: "#FFC83D" },
+  Retention: { card: "#B9A6FF", ink: "#1F1F1F", muted: "rgba(31,31,31,0.72)", chip: "#1F1F1F", dot: "#B9A6FF" },
+  "The agency itself": { card: "#FCF5CD", ink: "#1F1F1F", muted: "rgba(31,31,31,0.72)", chip: "#1F1F1F", dot: "#FCF5CD" },
+};
+
 const ALL = BANDS.flatMap((b) => b.leaks.map((l, i) => ({ ...l, band: b.band, first: i === 0 })));
 
 export default function TenLeaks() {
@@ -168,17 +176,21 @@ export default function TenLeaks() {
           </p>
         </div>
 
-        {/* Band rail: where you are in the ledger */}
+        {/* Band rail: coloured by group, fills as you scroll through */}
         <div className="hidden lg:block mt-10">
-          <div className="flex text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFFDF2]/55">
+          <div className="flex gap-2">
             {BANDS.map((b) => (
-              <span key={b.band} style={{ width: `${(b.leaks.length / total) * 100}%` }} className="pr-4">
-                {b.band}
-              </span>
+              <div key={b.band} style={{ width: `${(b.leaks.length / total) * 100}%` }}>
+                <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFFDF2]/65">
+                  <span className="w-2 h-2 rounded-full" style={{ background: TONE[b.band].dot }} />
+                  {b.band}
+                </span>
+                <span className="block mt-3 h-[3px] rounded-full opacity-25" style={{ background: TONE[b.band].dot }} />
+              </div>
             ))}
           </div>
-          <div className="relative mt-3 h-[2px] bg-[#FFFDF2]/12">
-            <div ref={fillRef} className="absolute inset-0 bg-[#FF4B00] origin-left" style={{ transform: "scaleX(0)" }} />
+          <div className="relative -mt-[3px] h-[3px] pointer-events-none">
+            <div ref={fillRef} className="absolute inset-0 rounded-full bg-[#FFFDF2]/70 origin-left" style={{ transform: "scaleX(0)" }} />
           </div>
         </div>
         <SwipeHint dark className="lg:hidden mt-10 mb-3" />
@@ -191,29 +203,37 @@ export default function TenLeaks() {
       >
         <div
           ref={trackRef}
-          className="flex w-max pl-6 sm:pl-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] pr-6 sm:pr-10 will-change-transform"
+          className="flex w-max py-4 pl-6 sm:pl-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] pr-6 sm:pr-10 will-change-transform"
         >
-          {ALL.map((l) => (
-            <article
-              key={l.n}
-              className="snap-start shrink-0 w-[82vw] sm:w-[380px] lg:w-[400px] flex flex-col border-l border-[#FFFDF2]/15 px-6 sm:px-8 py-2 min-h-[400px] lg:min-h-0 lg:h-[min(440px,52vh)]"
-            >
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="font-serif italic text-4xl sm:text-5xl text-[#FF4B00] leading-none">{l.n}</span>
-                <span className={`text-[10px] font-bold uppercase tracking-[0.18em] ${l.first ? "text-[#FFFDF2]/70" : "text-[#FFFDF2]/30"}`}>
-                  {l.band}
-                </span>
-              </div>
-              <p className="mt-5 text-xl sm:text-2xl font-extrabold leading-snug">{l.quote}</p>
-              <p className="mt-4 text-sm leading-relaxed text-[#FFFDF2]/60">{l.what}</p>
-              <div className="mt-auto pt-5 border-t border-[#FFFDF2]/15">
-                <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF4B00] mb-1.5">
-                  Our written answer
-                </span>
-                <p className="text-sm sm:text-base font-semibold leading-relaxed">{l.answer}</p>
-              </div>
-            </article>
-          ))}
+          {ALL.map((l) => {
+            const t = TONE[l.band];
+            return (
+              <article
+                key={l.n}
+                className={`snap-start shrink-0 w-[80vw] sm:w-[360px] lg:w-[370px] mr-4 lg:mr-5 rounded-[28px] p-3 flex flex-col min-h-[400px] lg:min-h-0 lg:h-[min(400px,50vh)] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)]`}
+                style={{ background: t.card, color: t.ink }}
+              >
+                <div className="px-3 pt-2 flex items-center justify-between">
+                  <span
+                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#FFFDF2]"
+                    style={{ background: t.chip }}
+                  >
+                    {l.band}
+                  </span>
+                  <span className="font-display font-black text-3xl leading-none opacity-90">{l.n}</span>
+                </div>
+                <p className="px-3 mt-6 text-2xl sm:text-[1.7rem] font-extrabold leading-[1.15] tracking-tight">{l.quote}</p>
+                <p className="px-3 mt-4 text-sm leading-relaxed" style={{ color: t.muted }}>
+                  {l.what}
+                </p>
+                {/* Answer panel inset at the bottom, same system as the testimonial cards */}
+                <div className="mt-auto rounded-[20px] bg-[#1F1F1F] text-[#FFFDF2] px-4 py-4">
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF4B00] mb-1.5">Our written answer</span>
+                  <p className="text-sm sm:text-[15px] font-semibold leading-snug">{l.answer}</p>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
