@@ -122,7 +122,7 @@ export default function FitCheck({
 
             {founderVideo && (
               <Media
-                item={{ label: "Founder video", aspect: "16/9", src: FOUNDER_VIDEO.src, poster: FOUNDER_VIDEO.poster }}
+                item={{ label: "Founder video", aspect: "16/9", src: FOUNDER_VIDEO.src || FOUNDER_VIDEO.poster, poster: FOUNDER_VIDEO.poster }}
                 tone="charcoal"
                 className="mt-10 shadow-[0_24px_60px_-24px_rgba(31,31,31,0.45)]"
               />

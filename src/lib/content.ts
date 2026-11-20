@@ -69,23 +69,31 @@ export const STAGE_PREVIEW = [25, 50, 25];
  * `src` is a path in /public (e.g. "/media/testimonial-1.mp4") or a full URL. Empty = placeholder tile. */
 export type Creative = { label: string; aspect: "9/16" | "4/5" | "16/9"; src: string; poster?: string };
 
+/** STOCK PLACEHOLDER images (Unsplash, unbranded) so previews look finished. Replace every
+ *  `stock(...)` with real client creative before launch: search this file for "stock(". */
+const stock = (id: string, w: number, h: number) =>
+  `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&q=75&auto=format&fit=crop`;
+const tall = (id: string) => stock(id, 540, 960);
+const portrait = (id: string) => stock(id, 640, 800);
+
 export const HERO_ADS: Creative[] = [
-  { label: "UGC video", aspect: "9/16", src: "" },
-  { label: "Static", aspect: "4/5", src: "" },
-  { label: "Carousel", aspect: "4/5", src: "" },
-  { label: "Reel", aspect: "9/16", src: "" },
+  { label: "UGC video", aspect: "9/16", src: tall("1515886657613-9f3515b0c78f") },
+  { label: "Static", aspect: "4/5", src: portrait("1617897903246-719242758050") },
+  { label: "Carousel", aspect: "4/5", src: portrait("1596462502278-27bfdc403348") },
+  { label: "Reel", aspect: "9/16", src: tall("1544367567-0f2fcb009e0b") },
 ];
 
 export const HOOK_OS_WORK: Creative[] = [
-  { label: "UGC video", aspect: "9/16", src: "" },
-  { label: "Static", aspect: "4/5", src: "" },
-  { label: "Static", aspect: "4/5", src: "" },
-  { label: "Reel", aspect: "9/16", src: "" },
-  { label: "Carousel", aspect: "4/5", src: "" },
-  { label: "Static", aspect: "4/5", src: "" },
+  { label: "UGC video", aspect: "9/16", src: tall("1483985988355-763728e1935b") },
+  { label: "Static", aspect: "4/5", src: portrait("1612817288484-6f916006741a") },
+  { label: "Static", aspect: "4/5", src: portrait("1523275335684-37898b6baf30") },
+  { label: "Reel", aspect: "9/16", src: tall("1517836357463-d25dfeac3438") },
+  { label: "Carousel", aspect: "4/5", src: portrait("1490481651871-ab68de25d43d") },
+  { label: "Static", aspect: "4/5", src: portrait("1490645935967-10de6ba17061") },
 ];
 
-export const FOUNDER_VIDEO = { src: "", poster: "" };
+/** src = the video file; poster = still shown until it exists. */
+export const FOUNDER_VIDEO = { src: "", poster: stock("1556761175-5973dc0f32e7", 1280, 720) };
 
 const TESTIMONIAL_RESULTS = [
   "{{+62% revenue in 4 months}}",
@@ -94,9 +102,16 @@ const TESTIMONIAL_RESULTS = [
   "{{−29% cost per customer in 2 months}}",
   "{{+71% kept revenue in 6 months}}",
 ];
-export const TESTIMONIALS = TESTIMONIAL_RESULTS.map((result) => ({
+const TESTIMONIAL_POSTERS = [
+  "1438761681033-6461ffad8d80",
+  "1507003211169-0a1dd7228f2d",
+  "1494790108377-be9c29b29330",
+  "1500648767791-00dcc994a43e",
+  "1534528741775-53994a69daeb",
+];
+export const TESTIMONIALS = TESTIMONIAL_RESULTS.map((result, i) => ({
   src: "",
-  poster: "",
+  poster: tall(TESTIMONIAL_POSTERS[i]),
   result,
   founder: "[Founder name]",
   brand: "[Brand]",
@@ -207,7 +222,7 @@ export const MB_CASES: {
     phases: { Foundation: "[what changed]", Prove: "[what changed]", Scale: "[what changed]", Expand: "[what changed]" },
     quote: "[quote]",
     by: "[Name], [Role]",
-    chart: "",
+    chart: stock("1551288049-bebda4e38f71", 1280, 720),
   },
   {
     id: "health",
@@ -223,7 +238,7 @@ export const MB_CASES: {
     phases: { Foundation: "[what changed]", Prove: "[what changed]", Scale: "[what changed]", Expand: "[what changed]" },
     quote: "[quote]",
     by: "[Name], [Role]",
-    chart: "",
+    chart: stock("1460925895917-afdab827c52f", 1280, 720),
   },
   {
     id: "fashion",
@@ -239,7 +254,7 @@ export const MB_CASES: {
     phases: { Foundation: "[what changed]", Prove: "[what changed]", Scale: "[what changed]", Expand: "[what changed]" },
     quote: "[quote]",
     by: "[Name], [Role]",
-    chart: "",
+    chart: stock("1551288049-bebda4e38f71", 1280, 720),
   },
 ];
 

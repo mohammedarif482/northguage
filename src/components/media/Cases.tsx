@@ -96,7 +96,7 @@ export function CaseTabs() {
               <div className="lg:col-span-7">
                 {c.chart ? (
                   <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#FFFDF2]">
-                    <Image src={c.chart} alt={`${c.tab}: monthly spend against contribution margin, 12 months`} fill className="object-contain" />
+                    <Image src={c.chart} alt={`${c.tab}: monthly spend against contribution margin, 12 months`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
                   </div>
                 ) : (
                   <Placeholder label="Spend vs contribution margin · 12 months" tone="cream" className="aspect-[16/9]" />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Play, X } from "lucide-react";
 import { TESTIMONIALS } from "@/lib/content";
 import { useModal } from "@/lib/useModal";
@@ -83,6 +84,10 @@ function Tile({ item, i, onOpen }: { item: T; i: number; onOpen: () => void }) {
               </span>
             </span>
           </>
+        ) : item.poster ? (
+          <span className="relative block w-full aspect-[9/16] bg-[#1F1F1F]">
+            <Image src={item.poster} alt={`${item.founder}, ${item.brand}`} fill sizes="(min-width: 1024px) 20vw, 60vw" className="object-cover" />
+          </span>
         ) : (
           <Placeholder label="Founder video 9:16" kind="video" tone={i % 2 ? "charcoal" : "orange"} className="aspect-[9/16] rounded-none" />
         )}
