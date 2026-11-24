@@ -20,7 +20,7 @@ export default function NotFound() {
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/65 mb-4">
           <span>ERROR</span>
           <span>·</span>
-          <span className="font-serif italic text-sm text-ng-orange">404 // OFF THE LINE</span>
+          <span className="font-serif italic text-sm text-ng-orange-ink">404 // OFF THE LINE</span>
         </div>
         <h1 className="font-display font-extrabold text-6xl sm:text-8xl uppercase tracking-tight text-ng-orange leading-[0.9] mb-6">
           Nothing

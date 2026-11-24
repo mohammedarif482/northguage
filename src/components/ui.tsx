@@ -65,42 +65,54 @@ export function SmartLink({ href, children, ...rest }: React.AnchorHTMLAttribute
 /* Section header in the house style: serif-italic eyebrow + display caps. */
 /* ------------------------------------------------------------------ */
 
+type SurfaceTone = "light" | "dark" | "orange";
+
+const HEAD_TONES: Record<SurfaceTone, { eyebrow: string; title: string; body: string }> = {
+  light: { eyebrow: "text-ng-orange-ink", title: "text-ng-charcoal", body: "text-ng-charcoal/75" },
+  dark: { eyebrow: "text-ng-orange", title: "text-ng-offwhite", body: "text-ng-offwhite/75" },
+  orange: { eyebrow: "text-ng-charcoal", title: "text-ng-charcoal", body: "text-ng-charcoal/85" },
+};
+
+/** The one section header. `lg` for main sections, `md` for compact or secondary ones. */
 export function SectionHead({
   eyebrow,
   title,
   body,
   align = "left",
   dark = false,
+  tone,
   className = "",
   size = "lg",
+  titleId,
 }: {
   eyebrow: ReactNode;
   title: ReactNode;
   body?: ReactNode;
   align?: "left" | "center";
+  /** Shorthand for tone="dark". */
   dark?: boolean;
+  tone?: SurfaceTone;
   className?: string;
   size?: "md" | "lg";
+  titleId?: string;
 }) {
   const center = align === "center";
+  const t = HEAD_TONES[tone ?? (dark ? "dark" : "light")];
   return (
     <div className={`${center ? "text-center flex flex-col items-center" : ""} ${className}`}>
-      <p className="font-serif italic text-xl sm:text-2xl text-ng-orange leading-none mb-4">{eyebrow}</p>
+      <p className={`font-serif italic text-xl sm:text-2xl leading-none mb-4 ${t.eyebrow}`}>{eyebrow}</p>
       <h2
+        id={titleId}
         className={`font-display font-extrabold uppercase tracking-tight leading-[0.92] ${
           size === "lg" ? "text-4xl sm:text-6xl lg:text-7xl" : "text-3xl sm:text-5xl lg:text-6xl"
-        } ${dark ? "text-ng-offwhite" : "text-ng-charcoal"} ${center ? "max-w-5xl" : "max-w-4xl"}`}
+        } ${t.title} ${center ? "max-w-5xl" : "max-w-4xl"}`}
       >
         {title}
       </h2>
       {body && (
-        <p
-          className={`mt-6 text-base sm:text-lg font-medium leading-relaxed max-w-2xl ${
-            dark ? "text-ng-offwhite/75" : "text-ng-charcoal/75"
-          }`}
-        >
+        <div className={`mt-6 text-base sm:text-lg font-medium leading-relaxed max-w-2xl ${t.body}`}>
           {body}
-        </p>
+        </div>
       )}
     </div>
   );
@@ -115,40 +127,60 @@ export function Hi({ children }: { children: ReactNode }) {
 /* Buttons */
 /* ------------------------------------------------------------------ */
 
-/** The primary button on every page: "See if you're a fit →". */
+const BUTTON_SIZES = {
+  // sm: header. md: in-page. lg: full-width phone buttons (44px+ tap target).
+  sm: { btn: "pl-5 pr-2 py-1.5 text-xs", dot: "w-7 h-7", icon: "w-3.5 h-3.5" },
+  md: { btn: "pl-6 pr-2 py-2 text-xs", dot: "w-8 h-8", icon: "w-4 h-4" },
+  lg: { btn: "pl-6 pr-2 py-2 text-sm", dot: "w-11 h-11", icon: "w-5 h-5" },
+};
+
+/**
+ * The primary button: always means "book / fit check" unless a label says otherwise.
+ * Filled = act. For "learn more" links use GhostButton.
+ */
 export function FitButton({
   label = "See if you’re a fit",
   href = "#audit",
   tone = "dark",
   size = "md",
+  block = false,
   className = "",
   where,
+  onClick,
+  tabIndex,
 }: {
   label?: string;
   href?: string;
   tone?: "dark" | "orange" | "light";
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
+  /** Full width, label left and arrow right (phone menu, sticky bar). */
+  block?: boolean;
   className?: string;
   where?: string;
+  onClick?: () => void;
+  tabIndex?: number;
 }) {
   const tones = {
-    dark: { btn: "bg-ng-charcoal hover:bg-black text-ng-offwhite", dot: "bg-ng-orange text-white" },
-    orange: { btn: "bg-ng-orange hover:bg-ng-orange-dark text-white", dot: "bg-ng-charcoal text-white" },
-    light: { btn: "bg-ng-offwhite hover:bg-white text-ng-charcoal", dot: "bg-ng-orange text-white" },
+    dark: { btn: "bg-ng-charcoal hover:bg-black text-ng-offwhite", dot: "bg-ng-orange text-ng-offwhite" },
+    orange: { btn: "bg-ng-orange hover:brightness-110 text-ng-charcoal", dot: "bg-ng-charcoal text-ng-offwhite" },
+    light: { btn: "bg-ng-offwhite hover:bg-white text-ng-charcoal", dot: "bg-ng-orange text-ng-offwhite" },
   }[tone];
+  const s = BUTTON_SIZES[size];
   return (
     <SmartLink
       href={href}
-      onClick={() => track("cta_click", { label, where })}
-      className={`inline-flex items-center gap-3 rounded-full font-bold uppercase tracking-wider shadow-md hover:shadow-xl transition-all duration-150 group ${
-        size === "sm" ? "pl-5 pr-2 py-1.5 text-xs" : "pl-6 pr-2.5 py-2.5 text-xs"
-      } ${tones.btn} ${className}`}
+      tabIndex={tabIndex}
+      onClick={() => {
+        track("cta_click", { label, where });
+        onClick?.();
+      }}
+      className={`${block ? "flex w-full justify-between" : "inline-flex"} items-center gap-3 rounded-full font-bold uppercase tracking-wider shadow-md hover:shadow-xl transition-all duration-150 group ${s.btn} ${tones.btn} ${className}`}
     >
       <span>{label}</span>
       <span
-        className={`${size === "sm" ? "w-6 h-6" : "w-7 h-7"} rounded-full flex items-center justify-center transition-transform group-hover:scale-110 group-hover:rotate-45 ${tones.dot}`}
+        className={`${s.dot} shrink-0 rounded-full flex items-center justify-center transition-transform group-hover:scale-110 group-hover:rotate-45 ${tones.dot}`}
       >
-        <ArrowUpRight className={size === "sm" ? "w-3.5 h-3.5" : "w-4 h-4"} />
+        <ArrowUpRight className={s.icon} />
       </span>
     </SmartLink>
   );

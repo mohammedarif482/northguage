@@ -12,7 +12,7 @@ export default function FeaturedCase() {
       href="#cases"
       className="group w-full max-w-3xl flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-card sm:rounded-full bg-ng-charcoal text-ng-offwhite pl-5 pr-3 py-3 text-left shadow-tile hover:-translate-y-0.5 transition-transform"
     >
-      <span className="ng-sticker bg-ng-orange text-ng-offwhite shadow-none shrink-0 self-start sm:self-auto">Featured case</span>
+      <span className="ng-sticker bg-ng-orange text-ng-charcoal shadow-none shrink-0 self-start sm:self-auto">Featured case</span>
       <span className="text-sm font-semibold leading-snug flex-1">
         <b className="font-extrabold">
           <Fill text={f.client} />

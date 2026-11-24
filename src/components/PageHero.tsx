@@ -29,7 +29,7 @@ export default function PageHero({
         data-hero-anim
         data-hero-loop
         aria-hidden="true"
-        className="absolute -right-24 sm:-right-40 top-[8%] w-52 sm:w-[28rem] lg:w-[34rem] h-[280px] sm:h-[620px] lg:h-[740px] pointer-events-none z-0"
+        className="ng-loop-right absolute -right-24 sm:-right-40 top-[8%] w-52 sm:w-[28rem] lg:w-[34rem] h-[280px] sm:h-[620px] lg:h-[740px] pointer-events-none z-0"
       >
         <svg viewBox="0 0 354 487" fill="none" className="w-full h-full">
           <path
@@ -44,7 +44,7 @@ export default function PageHero({
         data-hero-anim
         data-hero-loop
         aria-hidden="true"
-        className="hidden sm:block absolute -left-28 lg:-left-32 bottom-[-20%] w-[20rem] lg:w-[24rem] h-[800px] pointer-events-none z-0"
+        className="ng-loop-left hidden sm:block absolute -left-28 lg:-left-32 bottom-[-20%] w-[20rem] lg:w-[24rem] h-[800px] pointer-events-none z-0"
       >
         <svg viewBox="0 0 229 599" fill="none" className="w-full h-full">
           <path
@@ -57,7 +57,7 @@ export default function PageHero({
       </div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10 flex flex-col items-center text-center">
-        <p data-hero-anim data-hero-fade className="font-serif italic text-xl sm:text-2xl text-ng-orange leading-tight mb-5">
+        <p data-hero-anim data-hero-fade className="font-serif italic text-xl sm:text-2xl text-ng-orange-ink leading-tight mb-5">
           {eyebrow}
         </p>
         <h1 className="font-display font-extrabold uppercase tracking-tight sm:tracking-tighter leading-[0.88] text-[2.9rem] sm:text-7xl md:text-8xl lg:text-[length:min(8.4rem,13vh)]">

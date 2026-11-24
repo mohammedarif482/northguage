@@ -44,7 +44,7 @@ export function CaseTabs() {
               aria-controls={`case-panel-${c.id}`}
               tabIndex={active === i ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors ${
+              className={`min-h-11 px-5 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors ${
                 active === i ? "bg-ng-charcoal text-ng-offwhite border-ng-charcoal" : "bg-white border-ng-charcoal/15 hover:border-ng-charcoal/35"
               }`}
             >
@@ -64,7 +64,7 @@ export function CaseTabs() {
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
               <div className="lg:col-span-5">
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange">{c.tab}</span>
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink">{c.tab}</span>
                 <h3 className="mt-4 text-3xl font-extrabold">
                   <Fill text={c.client} />
                 </h3>
@@ -85,7 +85,7 @@ export function CaseTabs() {
                         <td className="py-3 text-right font-bold tabular-nums">
                           <D v={before} />
                         </td>
-                        <td className="py-3 text-right font-extrabold text-ng-orange tabular-nums">
+                        <td className="py-3 text-right font-extrabold text-ng-orange-ink tabular-nums">
                           <D v={after} />
                         </td>
                       </tr>
@@ -105,7 +105,7 @@ export function CaseTabs() {
                 <dl className="mt-6 grid grid-cols-2 gap-4">
                   {Object.entries(c.phases).map(([phase, text]) => (
                     <div key={phase} className="rounded-xl bg-ng-offwhite p-4">
-                      <dt className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange">{phase}</dt>
+                      <dt className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink">{phase}</dt>
                       <dd className="mt-1 text-sm font-semibold">
                         <Fill text={text} />
                       </dd>

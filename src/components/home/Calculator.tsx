@@ -41,10 +41,18 @@ function Calc({ region }: { region: Region }) {
     rev: String(d.rev),
   });
   const tracked = useRef(false);
-  const n = (k: Key) => {
-    const x = parseFloat(v[k]);
-    return isFinite(x) && x >= 0 ? x : 0;
+  const PCT: Key[] = ["fee", "ret"];
+  const errorOf = (k: Key): string | null => {
+    const raw = v[k].trim();
+    if (raw === "") return "Enter a number";
+    const x = Number(raw);
+    if (!isFinite(x)) return "Enter a number";
+    if (x < 0) return "Can’t be negative";
+    if (PCT.includes(k) && x > 100) return "Enter a percentage from 0 to 100";
+    return null;
   };
+  const invalid = (Object.keys(v) as Key[]).some((k) => errorOf(k));
+  const n = (k: Key) => (errorOf(k) ? 0 : Number(v[k]));
   const set = (k: Key, val: string) => {
     setV((p) => ({ ...p, [k]: val }));
     if (!tracked.current) {
@@ -69,26 +77,69 @@ function Calc({ region }: { region: Region }) {
   const cur = region === "gl" ? "$" : "₹";
 
   let verdict: string;
-  if (!isFinite(be)) verdict = "This product loses money before any ads run. Fix price, product cost or returns first.";
+  if (invalid) verdict = "Fix the highlighted field to see your numbers.";
+  else if (!isFinite(be)) verdict = "This product loses money before any ads run. Fix price, product cost or returns first.";
   else if (spend <= 0) verdict = "Add your monthly ad spend to see where you stand.";
   else if (now >= be)
     verdict = `You are ${(now - be).toFixed(2)}x above break-even. Every extra ${cur}1 of ad spend at this ROAS keeps about ${cur}${(now * mPct - 1).toFixed(2)}.`;
   else verdict = `You are ${(be - now).toFixed(2)}x below break-even: losing ${fmt(-profit, region)} a month on ads.`;
 
-  const unit = region === "gl" ? "In dollars" : "In rupees";
 
-  const field = (k: Key, label: string, hint: string) => (
+  const inputCls = (bad: boolean) =>
+    `w-full py-3 rounded-lg border bg-white text-sm font-semibold tabular-nums ${
+      bad ? "border-ng-error ring-2 ring-ng-error/20" : "border-ng-charcoal/20 focus:border-ng-orange"
+    }`;
+
+  /** Number input with a currency prefix or % suffix, and an inline error. */
+  const numInput = (k: Key, label: string, opts: { unit: "money" | "pct"; ariaLabel?: string; hint?: string }) => {
+    const err = errorOf(k);
+    const errId = `calc-${region}-${k}-err`;
+    const hintId = `calc-${region}-${k}-hint`;
+    return (
+      <>
+        <span className="relative block">
+          {opts.unit === "money" && (
+            <span aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-ng-charcoal/55">
+              {cur}
+            </span>
+          )}
+          <input
+            type="number"
+            inputMode="decimal"
+            min={0}
+            max={opts.unit === "pct" ? 100 : undefined}
+            aria-label={opts.ariaLabel}
+            aria-invalid={!!err}
+            aria-describedby={err ? errId : opts.hint ? hintId : undefined}
+            value={v[k]}
+            onChange={(e) => set(k, e.target.value)}
+            className={`${inputCls(!!err)} ${opts.unit === "money" ? "pl-8 pr-4" : "pl-4 pr-9"}`}
+          />
+          {opts.unit === "pct" && (
+            <span aria-hidden="true" className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-ng-charcoal/55">
+              %
+            </span>
+          )}
+        </span>
+        {err ? (
+          <span id={errId} className="block text-xs font-semibold text-ng-error mt-1">
+            {err}
+          </span>
+        ) : (
+          opts.hint && (
+            <span id={hintId} className="block text-xs text-ng-charcoal/65 mt-1">
+              {opts.hint}
+            </span>
+          )
+        )}
+      </>
+    );
+  };
+
+  const field = (k: Key, label: string, unit: "money" | "pct", hint: string) => (
     <label className="block">
       <span className="block text-xs font-bold uppercase tracking-wider text-ng-charcoal/70 mb-1.5">{label}</span>
-      <input
-        type="number"
-        inputMode="decimal"
-        min={0}
-        value={v[k]}
-        onChange={(e) => set(k, e.target.value)}
-        className="w-full px-4 py-3 rounded-lg border border-ng-charcoal/20 focus:border-ng-orange focus-visible:ring-2 focus-visible:ring-ng-orange/30 outline-hidden text-sm bg-white font-semibold tabular-nums"
-      />
-      <span className="block text-xs text-ng-charcoal/55 mt-1">{hint}</span>
+      {numInput(k, label, { unit, hint })}
     </label>
   );
 
@@ -102,7 +153,7 @@ function Calc({ region }: { region: Region }) {
             type="button"
             aria-pressed={n(k) === c}
             onClick={() => set(k, String(c))}
-            className={`px-3.5 py-2 rounded-full text-xs font-bold border transition-colors ${
+            className={`min-h-11 px-4 rounded-full text-xs font-bold border transition-colors ${
               n(k) === c ? "bg-ng-charcoal text-ng-offwhite border-ng-charcoal" : "bg-white border-ng-charcoal/15 hover:border-ng-charcoal/35"
             }`}
           >
@@ -110,15 +161,7 @@ function Calc({ region }: { region: Region }) {
           </button>
         ))}
       </div>
-      <input
-        type="number"
-        inputMode="decimal"
-        min={0}
-        aria-label={`${label}, custom amount`}
-        value={v[k]}
-        onChange={(e) => set(k, e.target.value)}
-        className="w-full px-4 py-3 rounded-lg border border-ng-charcoal/20 focus:border-ng-orange focus-visible:ring-2 focus-visible:ring-ng-orange/30 outline-hidden text-sm bg-white font-semibold tabular-nums"
-      />
+      {numInput(k, label, { unit: "money", ariaLabel: `${label}, custom amount` })}
     </div>
   );
 
@@ -128,24 +171,24 @@ function Calc({ region }: { region: Region }) {
         {chips("spend", d.spendChips, "Monthly ad spend")}
         {chips("rev", d.revChips, "Monthly website revenue")}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
-          {field("aov", "Average order value", unit)}
-          {field("cogs", "Product cost per order", unit)}
-          {field("ship", "Shipping per order", unit)}
-          {field("fee", "Payment fees %", "Of order value")}
-          {field("ret", region === "in" ? "Returns + RTO %" : "Returns %", "Of orders")}
+          {field("aov", "Average order value", "money", "Per order")}
+          {field("cogs", "Product cost per order", "money", "Per order")}
+          {field("ship", "Shipping per order", "money", "Per order")}
+          {field("fee", "Payment fees", "pct", "Of order value")}
+          {field("ret", region === "in" ? "Returns + RTO" : "Returns", "pct", "Of orders")}
         </div>
       </div>
 
       <div className="lg:col-span-5 rounded-card bg-ng-charcoal text-ng-offwhite p-6 sm:p-8 flex flex-col" aria-live="polite">
         <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-offwhite/65">What your ads leave in the bank each month</span>
-        <output className={`mt-3 font-display font-extrabold text-6xl sm:text-7xl tracking-tight leading-none tabular-nums ${bad ? "text-ng-loss" : "text-ng-orange"}`}>
-          {fmt(profit, region)}
+        <output className={`mt-3 font-display font-extrabold text-6xl sm:text-7xl tracking-tight leading-none tabular-nums ${invalid ? "text-ng-offwhite/40" : bad ? "text-ng-loss" : "text-ng-orange"}`}>
+          {invalid ? "—" : fmt(profit, region)}
         </output>
         <dl className="mt-8 grid grid-cols-3 gap-3 border-y border-ng-offwhite/12 py-5">
           {[
-            ["Break-even ROAS", isFinite(be) ? `${be.toFixed(2)}x` : "Loss"],
-            ["Your ROAS now", spend > 0 ? `${now.toFixed(2)}x` : "–"],
-            ["Margin before ads", `${(mPct * 100).toFixed(1)}%`],
+            ["Break-even ROAS", invalid ? "–" : isFinite(be) ? `${be.toFixed(2)}x` : "Loss"],
+            ["Your ROAS now", !invalid && spend > 0 ? `${now.toFixed(2)}x` : "–"],
+            ["Margin before ads", invalid ? "–" : `${(mPct * 100).toFixed(1)}%`],
           ].map(([k, val]) => (
             <div key={k}>
               <dt className="text-xs font-bold uppercase tracking-wider text-ng-offwhite/55">{k}</dt>

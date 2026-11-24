@@ -39,13 +39,8 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
       sessionStorage.setItem("ng_splash_seen", "1");
     } catch {}
 
-    document.body.style.overflow = "hidden";
-
     const tl = gsap.timeline({
-      onComplete: () => {
-        document.body.style.overflow = "";
-        setMounted(false);
-      },
+      onComplete: () => setMounted(false),
     });
 
     gsap.set(hook, { y: "-70vh", rotation: -16, transformOrigin: "50% 0%", opacity: 1 });
@@ -69,9 +64,10 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
       .fromTo(edge, { scaleY: 1 }, { scaleY: 0, duration: 0.95, ease: "power3.in" }, "reel+=0.15")
       // Hero starts rising while the curtain is still passing.
       .call(() => revealRef.current(), [], "reel+=0.35");
+    // Same choreography, played faster: the page is readable in about 1.4s instead of 2.3s.
+    tl.timeScale(1.65);
 
     return () => {
-      document.body.style.overflow = "";
       tl.kill();
     };
   }, []);

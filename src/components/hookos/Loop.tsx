@@ -136,8 +136,8 @@ export function HookLoop() {
                     aria-selected={active === i}
                     aria-controls="station-card"
                     onClick={() => setActive(i)}
-                    className={`absolute ${st.pos} z-10 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-lg transition-all ${
-                      active === i ? "bg-ng-orange text-ng-offwhite scale-110" : "bg-ng-offwhite text-ng-charcoal hover:bg-white hover:scale-105"
+                    className={`absolute ${st.pos} z-10 min-h-11 px-4 sm:px-5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-lg transition-all ${
+                      active === i ? "bg-ng-orange text-ng-charcoal scale-110" : "bg-ng-offwhite text-ng-charcoal hover:bg-white hover:scale-105"
                     }`}
                   >
                     {st.name}
@@ -155,7 +155,7 @@ export function HookLoop() {
               aria-live="polite"
               className="rounded-card bg-ng-offwhite p-7 sm:p-10 shadow-card"
             >
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange">
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink">
                 {s.n} · {s.name}
               </span>
               <h3 className="mt-2 font-display font-extrabold uppercase text-5xl sm:text-6xl tracking-tight leading-none">{s.name}</h3>

@@ -72,7 +72,7 @@ export function WhatShips() {
                 p.featured ? "bg-ng-charcoal text-ng-offwhite shadow-raised md:-mt-4" : "bg-ng-cream text-ng-charcoal"
               }`}
             >
-              {p.featured && <span className="ng-sticker absolute -top-4 right-6 rotate-3 bg-ng-orange text-ng-offwhite">Most brands start here</span>}
+              {p.featured && <span className="ng-sticker absolute -top-4 right-6 rotate-3 bg-ng-orange text-ng-charcoal">Most brands start here</span>}
               <span className={`text-xs font-bold uppercase tracking-[0.18em] ${p.featured ? "text-ng-orange" : "text-ng-charcoal/60"}`}>{p.tag}</span>
               <h3 className="mt-2 font-display font-extrabold uppercase text-4xl sm:text-5xl tracking-tight leading-[0.92]">{p.name}</h3>
               <div
@@ -166,7 +166,7 @@ export function Categories() {
       tag: "Lead category",
       line: "Creative burns fastest here, so volume wins.",
       formats: ["Before and after video", "Ingredient education", "Dermatologist and expert formats", "UGC as the native format"],
-      bg: "bg-ng-orange text-ng-offwhite",
+      bg: "bg-ng-orange text-ng-charcoal",
       chip: "bg-ng-offwhite/15",
     },
     {

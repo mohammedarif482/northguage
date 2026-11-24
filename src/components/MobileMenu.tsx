@@ -71,7 +71,7 @@ export default function MobileMenu({ page, open, onClose }: MobileMenuProps) {
                 aria-current={l.active ? "page" : undefined}
                 className={`flex items-baseline gap-4 py-4 active:text-ng-orange ${l.active ? "text-ng-orange" : ""}`}
               >
-                <span className="font-serif italic text-lg text-ng-orange w-6">{i + 1}</span>
+                <span className="font-serif italic text-lg text-ng-orange-ink w-6">{i + 1}</span>
                 <span className="font-display font-extrabold uppercase text-[2.4rem] sm:text-5xl tracking-tight leading-none whitespace-nowrap">
                   {l.label}
                 </span>

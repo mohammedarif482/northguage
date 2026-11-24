@@ -55,10 +55,10 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
           <div className="lg:col-span-5 grid grid-cols-2 gap-8">
             <div>
               <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange mb-5">Services</div>
-              <ul className="space-y-3 text-lg sm:text-xl font-bold">
+              <ul className="space-y-1 text-lg sm:text-xl font-bold">
                 {services.map((l) => (
                   <li key={l.label}>
-                    <SmartLink href={l.href} className="hover:text-ng-orange transition-colors">
+                    <SmartLink href={l.href} className="inline-block py-2 hover:text-ng-orange transition-colors">
                       {l.label}
                     </SmartLink>
                   </li>
@@ -68,30 +68,27 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
 
             <div>
               <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange mb-5">Contact</div>
-              <ul className="space-y-3 text-lg sm:text-xl font-bold">
+              <ul className="space-y-1 text-lg sm:text-xl font-bold">
                 <li>
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-ng-orange transition-colors break-all text-base sm:text-lg">
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="inline-block py-2 hover:text-ng-orange transition-colors break-all text-base sm:text-lg">
                     {CONTACT_EMAIL}
                   </a>
                 </li>
-                {socials.map((s) => (
-                  <li key={s.label}>
-                    {s.href ? (
+                {socials
+                  .filter((s) => s.href)
+                  .map((s) => (
+                    <li key={s.label}>
                       <a
                         href={s.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 hover:text-ng-orange transition-colors group"
+                        className="inline-flex items-center gap-1.5 py-2 hover:text-ng-orange transition-colors group"
                       >
                         <span>{s.label}</span>
                         <ArrowUpRight className="w-4 h-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </a>
-                    ) : (
-                      // Social URL not set yet (src/lib/content.ts → SOCIAL)
-                      <span className="text-ng-offwhite/40">{s.label}</span>
-                    )}
-                  </li>
-                ))}
+                    </li>
+                  ))}
               </ul>
             </div>
           </div>
@@ -105,17 +102,14 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
             <R india="Fees exclude 18% GST." global="International fees are billed in USD." />
           </p>
           <div className="flex items-center gap-5 shrink-0">
-            <button onClick={onOpenPrivacy} className="hover:text-ng-orange transition-colors cursor-pointer">
+            <button type="button" onClick={onOpenPrivacy} className="py-3.5 hover:text-ng-orange transition-colors cursor-pointer">
               Privacy policy
             </button>
             <span className="text-ng-offwhite/40">·</span>
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="inline-flex items-center gap-1.5 hover:text-ng-orange transition-colors cursor-pointer"
-            >
+            <a href="#top" className="inline-flex items-center gap-1.5 py-3.5 hover:text-ng-orange transition-colors">
               <span>Back to top</span>
               <ArrowUp className="w-3.5 h-3.5" />
-            </button>
+            </a>
           </div>
         </div>
       </div>

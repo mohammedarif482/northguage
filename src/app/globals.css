@@ -303,7 +303,8 @@ html:not(.global) .r-usd {
   width: max-content;
   animation: marquee-steady 54s linear infinite;
 }
-.ng-logo-row:hover > div {
+.ng-logo-row:hover > div,
+.ng-logo-row:focus-within > div {
   animation-play-state: paused;
 }
 
@@ -320,7 +321,7 @@ html:not(.global) .r-usd {
   .ng-orbit-tile {
     offset-path: circle(var(--orbit-r, 42%) at 50% 50%);
     offset-rotate: 0deg;
-    animation: ng-orbit 16s linear infinite;
+    animation: ng-orbit 16s linear 2;
   }
 }
 @supports not (offset-path: circle(50%)) {
@@ -336,4 +337,15 @@ html:not(.global) .r-usd {
   .ng-orbit-tile {
     animation: none !important;
   }
+}
+
+/* Hero loops: full strength at the outer edge, faded where they reach into the text column,
+   so the headline and intro copy are never drawn over at full strength. */
+.ng-loop-left {
+  -webkit-mask-image: linear-gradient(to right, #000 25%, rgba(0, 0, 0, 0.12) 62%);
+  mask-image: linear-gradient(to right, #000 25%, rgba(0, 0, 0, 0.12) 62%);
+}
+.ng-loop-right {
+  -webkit-mask-image: linear-gradient(to left, #000 25%, rgba(0, 0, 0, 0.12) 62%);
+  mask-image: linear-gradient(to left, #000 25%, rgba(0, 0, 0, 0.12) 62%);
 }

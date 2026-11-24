@@ -11,7 +11,7 @@ interface SpinBadgeProps {
   className?: string;
 }
 
-/** Circular rotating sticker with the hook in the middle. Speeds up on hover. */
+/** Circular sticker with the hook in the middle. The ring spins on hover or focus. */
 export default function SpinBadge({ href, text, ariaLabel, className = "" }: SpinBadgeProps) {
   const circleId = `spin-${useId().replace(/:/g, "")}`;
   const ringRef = useRef<SVGSVGElement>(null);
@@ -22,14 +22,19 @@ export default function SpinBadge({ href, text, ariaLabel, className = "" }: Spi
     const link = linkRef.current;
     if (!ring || !link || prefersReducedMotion()) return;
     const { gsap } = getGsap();
-    const spin = gsap.to(ring, { rotation: 360, duration: 14, ease: "none", repeat: -1, transformOrigin: "50% 50%" });
-    const fast = () => gsap.to(spin, { timeScale: 4, duration: 0.4 });
-    const slow = () => gsap.to(spin, { timeScale: 1, duration: 0.8 });
+    // Still by default; spins only while hovered or focused (no endless motion).
+    const spin = gsap.to(ring, { rotation: 360, duration: 4, ease: "none", repeat: -1, paused: true, transformOrigin: "50% 50%" });
+    const fast = () => spin.play();
+    const slow = () => spin.pause();
     link.addEventListener("mouseenter", fast);
     link.addEventListener("mouseleave", slow);
+    link.addEventListener("focus", fast);
+    link.addEventListener("blur", slow);
     return () => {
       link.removeEventListener("mouseenter", fast);
       link.removeEventListener("mouseleave", slow);
+      link.removeEventListener("focus", fast);
+      link.removeEventListener("blur", slow);
       spin.kill();
     };
   }, []);

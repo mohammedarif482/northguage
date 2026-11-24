@@ -9,9 +9,9 @@ import Media from "../Media";
 import { D, FitButton, GhostButton, IsbBadge, R, SmartLink, Ticks } from "../ui";
 
 const pills = [
-  { label: "Ads", href: "/media-buying", pos: "sm:-top-6 sm:right-[-4%]", rot: "-rotate-[4deg]" },
-  { label: "Creative", href: "/hook-os", pos: "sm:top-[42%] sm:left-[-9%]", rot: "rotate-[3deg]" },
-  { label: "Retention", href: "#method", pos: "sm:bottom-[4%] sm:right-[-7%]", rot: "-rotate-[3deg]" },
+  { label: "Ads", href: "/media-buying", pos: "xl:-top-6 xl:right-[-6%]", rot: "-rotate-[4deg]" },
+  { label: "Creative", href: "/hook-os", pos: "xl:top-[42%] xl:left-[-12%]", rot: "rotate-[3deg]" },
+  { label: "Retention", href: "#method", pos: "xl:bottom-[-2%] xl:right-[-13%]", rot: "-rotate-[3deg]" },
 ];
 
 const tileTones = ["orange", "charcoal", "sun", "lilac"] as const;
@@ -37,7 +37,7 @@ export default function Hero() {
         data-hero-anim
         data-hero-loop
         aria-hidden="true"
-        className="absolute -left-16 sm:-left-28 lg:-left-32 top-[2%] sm:top-[14%] w-36 sm:w-[22rem] lg:w-[26rem] h-[260px] sm:h-[940px] lg:h-[1080px] pointer-events-none z-0"
+        className="ng-loop-left absolute -left-16 sm:-left-28 lg:-left-32 top-[2%] sm:top-[14%] w-36 sm:w-[22rem] lg:w-[26rem] h-[260px] sm:h-[940px] lg:h-[1080px] pointer-events-none z-0"
       >
         <svg viewBox="0 0 229 599" fill="none" className="w-full h-full">
           <path
@@ -52,7 +52,7 @@ export default function Hero() {
         data-hero-anim
         data-hero-loop
         aria-hidden="true"
-        className="absolute -right-24 sm:-right-48 lg:-right-56 bottom-[30%] sm:bottom-auto sm:top-[10%] w-52 sm:w-[32rem] lg:w-[38rem] h-[280px] sm:h-[700px] lg:h-[820px] pointer-events-none z-0"
+        className="ng-loop-right absolute -right-24 sm:-right-48 lg:-right-56 bottom-[30%] sm:bottom-auto sm:top-[10%] w-52 sm:w-[32rem] lg:w-[38rem] h-[280px] sm:h-[700px] lg:h-[820px] pointer-events-none z-0"
       >
         <svg viewBox="0 0 354 487" fill="none" className="w-full h-full">
           <path
@@ -94,14 +94,14 @@ export default function Hero() {
           </h1>
 
           {/* Service stickers: Ads · Creative · Retention */}
-          <div className="flex justify-center gap-2 mt-4 sm:mt-0">
+          <div className="flex justify-center gap-2 mt-5 xl:mt-0">
             {pills.map((p) => (
               <SmartLink
                 key={p.label}
                 href={p.href}
                 data-hero-anim
                 data-hero-pop
-                className={`hero-sticker-pill static sm:absolute text-xs px-3.5 py-2 sm:text-sm sm:px-5 sm:py-[9px] transition-transform hover:scale-110 hover:rotate-0 hover:bg-black ${p.pos} ${p.rot}`}
+                className={`hero-sticker-pill static xl:absolute min-h-11 xl:min-h-0 text-xs px-4 sm:text-sm sm:px-5 xl:py-[9px] transition-transform hover:scale-110 hover:rotate-0 hover:bg-black ${p.pos} ${p.rot}`}
               >
                 {p.label}
               </SmartLink>
@@ -123,7 +123,7 @@ export default function Hero() {
 
         {/* Ads strip (replaces the hero video) */}
         <div className="relative w-full max-w-4xl mt-14 sm:mt-16">
-          <span data-hero-anim data-hero-pop className="ng-sticker absolute -top-4 left-2 sm:left-6 z-20 -rotate-6 bg-ng-orange text-ng-offwhite">
+          <span data-hero-anim data-hero-pop className="ng-sticker absolute -top-4 left-2 sm:left-6 z-20 -rotate-6 bg-ng-orange text-ng-charcoal">
             ✦ Ads we&rsquo;ve made
           </span>
           <div className="flex items-end justify-center gap-2.5 sm:gap-5">

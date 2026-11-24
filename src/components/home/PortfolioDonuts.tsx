@@ -28,16 +28,25 @@ function Donut({ title, data, preview, colours }: { title: string; data: Row[]; 
     const svg = ref.current;
     if (!svg || prefersReducedMotion()) return;
     const { gsap } = getGsap();
-    const tw = gsap.from(svg.querySelectorAll("circle"), {
-      strokeDasharray: `0 ${C}`,
-      duration: 1.1,
-      ease: "power3.out",
-      stagger: 0.12,
-      scrollTrigger: { trigger: svg, start: "top 80%" },
-    });
+    // Tween the attribute between explicit start/end values.
+    const circles = Array.from(svg.querySelectorAll<SVGCircleElement>("circle"));
+    // End values come from data-dash (set from the data), never from the live attribute: a previous run
+    // of this effect (React dev double-invoke, or a remount) may have left it collapsed.
+    const finals = circles.map((c) => c.dataset.dash ?? `0 ${C}`);
+    const tw = gsap.fromTo(
+      circles,
+      { attr: { "stroke-dasharray": `0 ${C}` } },
+      {
+        attr: { "stroke-dasharray": (i: number) => finals[i] },
+        duration: 1.1,
+        ease: "power3.out",
+        stagger: 0.12,
+        scrollTrigger: { trigger: svg, start: "top 80%" },
+      }
+    );
     return () => {
       tw.scrollTrigger?.kill();
-      tw.kill();
+      tw.revert();
     };
   }, [C]);
 
@@ -57,6 +66,7 @@ function Donut({ title, data, preview, colours }: { title: string; data: Row[]; 
                 stroke={s.colour}
                 strokeWidth={s.wide ? 30 : 24}
                 strokeDasharray={`${Math.max(s.len - 2, 0)} ${C - s.len + 2}`}
+                data-dash={`${Math.max(s.len - 2, 0)} ${C - s.len + 2}`}
                 strokeDashoffset={-s.off}
               />
             ))}
@@ -72,7 +82,7 @@ function Donut({ title, data, preview, colours }: { title: string; data: Row[]; 
           {data.map((d, i) => (
             <li key={d.label} className="flex items-start gap-3">
               <i className="w-3 h-3 rounded-full mt-1.5 shrink-0" style={{ background: colours[i] }} aria-hidden="true" />
-              <span className={`flex-1 text-sm ${d.highlight ? "font-extrabold text-ng-orange" : "font-bold"}`}>
+              <span className={`flex-1 text-sm ${d.highlight ? "font-extrabold text-ng-orange-ink" : "font-bold"}`}>
                 {d.label}
                 {d.note && <small className="block text-xs font-medium text-ng-charcoal/60">{d.note}</small>}
               </span>

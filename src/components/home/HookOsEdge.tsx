@@ -20,10 +20,11 @@ export default function HookOsEdge() {
               angles and formats that made them work. FASCINATE turns that library into creative for your brand, tested
               every week.
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <FitButton label="See how Hook OS works" href="/hook-os" tone="orange" where="hook_os_edge" />
-              <GhostButton href="#audit" dark>
-                See if you&rsquo;re a fit
+            {/* Filled = book, ghost = learn more (same rule as every other section). */}
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
+              <FitButton tone="orange" where="hook_os_edge" />
+              <GhostButton href="/hook-os" dark>
+                See how Hook OS works
               </GhostButton>
             </div>
           </div>

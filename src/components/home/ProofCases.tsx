@@ -6,7 +6,7 @@ import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import SwipeHint from "../SwipeHint";
 import { D, Fill, SectionHead } from "../ui";
 
-const stickers = ["bg-ng-orange text-ng-offwhite shadow-none", "bg-ng-sun text-ng-charcoal shadow-none", "bg-ng-lilac text-ng-charcoal shadow-none"];
+const stickers = ["bg-ng-orange text-ng-charcoal shadow-none", "bg-ng-sun text-ng-charcoal shadow-none", "bg-ng-lilac text-ng-charcoal shadow-none"];
 
 export default function ProofCases() {
   const gridRef = useRef<HTMLDivElement>(null);
@@ -70,7 +70,7 @@ export default function ProofCases() {
                   <Fill text={c.wrong} />
                 </p>
                 <p>
-                  <span className="block text-xs font-bold uppercase tracking-[0.18em] text-ng-orange mb-1">What we changed</span>
+                  <span className="block text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink mb-1">What we changed</span>
                   <Fill text={c.changed} />
                 </p>
               </div>

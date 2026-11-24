@@ -32,8 +32,8 @@ const stages: Stage[] = [
     get: "Attribution gap, break-even ROAS per SKU, your three biggest leaks ranked",
     answer: "Contribution margin per order",
     bg: "bg-ng-orange",
-    ink: "text-ng-offwhite",
-    muted: "text-ng-offwhite/80",
+    ink: "text-ng-charcoal",
+    muted: "text-ng-charcoal/85",
     chip: "bg-ng-charcoal text-ng-offwhite",
   },
   {
@@ -73,7 +73,7 @@ const stages: Stage[] = [
     bg: "bg-ng-charcoal",
     ink: "text-ng-offwhite",
     muted: "text-ng-offwhite/75",
-    chip: "bg-ng-orange text-ng-offwhite",
+    chip: "bg-ng-orange text-ng-charcoal",
   },
 ];
 
@@ -100,7 +100,7 @@ export default function GaugeMethod() {
     );
     return () => {
       tw.scrollTrigger?.kill();
-      tw.kill();
+      tw.revert();
     };
   }, []);
 
@@ -150,7 +150,7 @@ export default function GaugeMethod() {
 
         <p className="mt-12 sm:mt-16 text-center text-lg sm:text-2xl font-bold leading-snug max-w-3xl mx-auto">
           Every system feeds the next. What Measure finds sets the briefs. What Hook OS makes, we scale.{" "}
-          <span className="text-ng-orange">What we scale, Keep brings back.</span>
+          <span className="text-ng-orange-ink">What we scale, Keep brings back.</span>
         </p>
       </div>
     </section>

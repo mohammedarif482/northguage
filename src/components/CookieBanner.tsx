@@ -61,10 +61,10 @@ export default function CookieBanner({ onOpenPrivacy }: CookieBannerProps) {
         </div>
         <button
           onClick={decline}
-          className="text-ng-charcoal/65 hover:text-ng-charcoal"
+          className="-m-3.5 p-3.5 text-ng-charcoal/65 hover:text-ng-charcoal"
           aria-label="Dismiss"
         >
-          <X className="w-3.5 h-3.5" />
+          <X className="w-4 h-4" />
         </button>
       </div>
 
@@ -73,7 +73,7 @@ export default function CookieBanner({ onOpenPrivacy }: CookieBannerProps) {
         are useful. Nothing loads unless you accept.{" "}
         <button
           onClick={onOpenPrivacy}
-          className="text-ng-orange underline font-semibold"
+          className="text-ng-orange-ink underline font-semibold"
         >
           Privacy Policy
         </button>
@@ -83,13 +83,13 @@ export default function CookieBanner({ onOpenPrivacy }: CookieBannerProps) {
       <div className="flex items-center gap-2">
         <button
           onClick={accept}
-          className="px-4 py-1.5 rounded-full bg-ng-charcoal hover:bg-ng-orange text-white text-xs font-bold uppercase tracking-wider transition-colors"
+          className="min-h-11 px-5 rounded-full bg-ng-charcoal hover:bg-black text-ng-offwhite text-xs font-bold uppercase tracking-wider transition-colors"
         >
           Accept
         </button>
         <button
           onClick={decline}
-          className="px-3.5 py-1.5 rounded-full border border-ng-charcoal/20 text-xs font-bold uppercase tracking-wider text-ng-charcoal/70 hover:text-ng-charcoal transition-colors"
+          className="min-h-11 px-5 rounded-full border border-ng-charcoal/20 text-xs font-bold uppercase tracking-wider text-ng-charcoal/70 hover:text-ng-charcoal transition-colors"
         >
           Decline
         </button>

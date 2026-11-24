@@ -35,7 +35,7 @@ export default function PrivacyModal({ isOpen, onClose }: PrivacyModalProps) {
           <X className="w-5 h-5" />
         </button>
 
-        <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange mb-2">
+        <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink mb-2">
           COMPLIANCE
         </div>
         <h3 id="privacy-title" className="text-2xl font-extrabold text-ng-charcoal mb-6">
@@ -60,7 +60,7 @@ export default function PrivacyModal({ isOpen, onClose }: PrivacyModalProps) {
           </p>
           <p>
             <strong>6. Your Rights:</strong> You may request deletion or export of your submitted information at any time by contacting{" "}
-            <a href="mailto:privacy@northgauge.com" className="text-ng-orange underline">
+            <a href="mailto:privacy@northgauge.com" className="text-ng-orange-ink underline">
               privacy@northgauge.com
             </a>.
           </p>

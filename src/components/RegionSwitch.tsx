@@ -40,7 +40,7 @@ export default function RegionSwitch({ compact = false, className = "" }: { comp
           aria-label={o.label}
           onClick={() => setRegion(o.r)}
           className={`rounded-full font-bold uppercase tracking-wider transition-colors text-ng-charcoal/70 hover:text-ng-charcoal ${
-            compact ? "w-8 h-8 text-sm" : "px-3.5 py-1.5 text-xs"
+            compact ? "w-11 h-11 text-base" : "px-3.5 py-1.5 text-xs"
           } ${o.active}`}
         >
           {compact ? o.short : o.label}

@@ -59,7 +59,7 @@ const LEAK: Record<string, { title: string; fixes: string[]; bg: string; ink: st
       "Judge campaigns on blended revenue over total ad spend for 14 days, not on in-platform ROAS.",
     ],
     bg: "bg-ng-orange",
-    ink: "text-ng-offwhite",
+    ink: "text-ng-charcoal",
   },
   creative: {
     title: "Your leak is creative fatigue.",
@@ -99,6 +99,14 @@ function Quiz({ region }: { region: Region }) {
   const [answers, setAnswers] = useState<{ key: string; label: string }[]>([]);
   const cardRef = useRef<HTMLDivElement>(null);
   const hookRef = useRef<HTMLDivElement>(null);
+  // Each step re-renders the card, so the button that was pressed disappears. Move focus to the new
+  // heading (question or diagnosis) so keyboard and screen-reader users keep their place.
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const interacted = useRef(false);
+  useEffect(() => {
+    if (!interacted.current) return;
+    headingRef.current?.focus({ preventScroll: true });
+  }, [step]);
   const done = step >= Q.length;
   const pain = answers[1]?.key;
   const leak = LEAK[pain ?? "margin"] ?? LEAK.margin;
@@ -124,6 +132,7 @@ function Quiz({ region }: { region: Region }) {
   }, [step, done]);
 
   const choose = (opt: Opt) => {
+    interacted.current = true;
     const next = [...answers.slice(0, step), { key: opt[1], label: opt[0] }];
     setAnswers(next);
     setStep(step + 1);
@@ -137,6 +146,7 @@ function Quiz({ region }: { region: Region }) {
   };
 
   const restart = () => {
+    interacted.current = true;
     setAnswers([]);
     setStep(0);
   };
@@ -191,14 +201,17 @@ function Quiz({ region }: { region: Region }) {
               {step > 0 && (
                 <button
                   type="button"
-                  onClick={() => setStep(step - 1)}
+                  onClick={() => {
+                    interacted.current = true;
+                    setStep(step - 1);
+                  }}
                   className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ng-charcoal/60 hover:text-ng-orange"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" /> Back
                 </button>
               )}
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-8">{Q[step].q}</h3>
+            <h3 ref={headingRef} tabIndex={-1} className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-8">{Q[step].q}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {opts.map((o) => (
                 <button
@@ -217,7 +230,7 @@ function Quiz({ region }: { region: Region }) {
         ) : (
           <>
             <span className="ng-sticker bg-ng-charcoal text-ng-offwhite -rotate-3 mb-5">Your diagnosis</span>
-            <h3 className="font-display font-extrabold uppercase text-4xl sm:text-6xl tracking-tight leading-[0.9] mb-6">{leak.title}</h3>
+            <h3 ref={headingRef} tabIndex={-1} className="font-display font-extrabold uppercase text-4xl sm:text-6xl tracking-tight leading-[0.9] mb-6">{leak.title}</h3>
             <ol className="space-y-3 mb-6">
               {leak.fixes.map((f, i) => (
                 <li key={f} className="flex gap-3 text-sm sm:text-base font-semibold">

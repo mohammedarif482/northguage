@@ -150,7 +150,7 @@ export default function TwoEngines() {
                 className="relative rounded-card bg-ng-offwhite border border-ng-charcoal/10 p-7 sm:p-10 shadow-raised will-change-transform"
                 style={{ transformStyle: "preserve-3d" }}
               >
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange">{e.tag}</span>
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink">{e.tag}</span>
                 <h3 className="mt-3 font-display font-extrabold uppercase text-5xl sm:text-6xl tracking-tight leading-[0.88]">{e.name}</h3>
                 <p className="mt-5 text-base sm:text-lg font-medium text-ng-charcoal/75 leading-relaxed">{e.body}</p>
                 <ul className="mt-6 border-t border-ng-charcoal/12">

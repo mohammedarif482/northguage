@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { LOGOS, STATS } from "@/lib/content";
 import { D } from "./ui";
 
@@ -32,13 +34,26 @@ function Cell({ name }: { name: string }) {
 /** "Brands we've grown since 2022": 3 rows scrolling sideways in alternate directions, pausing on hover. */
 export default function LogoRows({ stats = false }: { stats?: boolean }) {
   const anim = ["animate-marquee-slow", "animate-marquee-rev", "animate-marquee-slower"];
+  // Moving content needs a way to stop it (WCAG 2.2.2); hover-only pausing misses touch and keyboard.
+  const [paused, setPaused] = useState(false);
   return (
     <section id="brands" className="relative bg-ng-cream py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 sm:mb-14">
         <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl tracking-tight leading-[0.92]">
           Brands we&rsquo;ve grown <span className="text-ng-orange">since 2022</span>
         </h2>
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/60 sm:text-right">Backed by ISB · I-Venture Immersive</p>
+        <div className="flex items-center gap-4 sm:justify-end">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70">Backed by ISB · I-Venture Immersive</p>
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-pressed={paused}
+            aria-label={paused ? "Play logo animation" : "Pause logo animation"}
+            className="shrink-0 w-11 h-11 rounded-full border border-ng-charcoal/15 bg-white flex items-center justify-center text-ng-charcoal hover:border-ng-charcoal/35"
+          >
+            {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+          </button>
+        </div>
       </div>
 
       <div
@@ -50,7 +65,7 @@ export default function LogoRows({ stats = false }: { stats?: boolean }) {
       >
         {LOGOS.map((row, i) => (
           <div key={i} className="ng-logo-row overflow-hidden">
-            <div className={anim[i % 3]}>
+            <div className={`${anim[i % 3]} ${paused ? "[animation-play-state:paused]" : ""}`}>
               {[...row, ...row].map((n, j) => (
                 <Cell key={j} name={n} />
               ))}

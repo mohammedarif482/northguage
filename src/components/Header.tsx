@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Menu } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import RegionSwitch from "./RegionSwitch";
 import { FitButton, Fill, SmartLink } from "./ui";
@@ -49,7 +49,7 @@ export default function Header({ page }: { page: PageKey }) {
             <span className="hidden sm:inline text-ng-orange" aria-hidden="true">·</span>
             <span>Backed by ISB</span>
             <span className="text-ng-orange" aria-hidden="true">·</span>
-            <SmartLink href={resultsHref} className="inline-flex items-center gap-1 underline underline-offset-4 decoration-ng-orange hover:text-ng-orange">
+            <SmartLink href={resultsHref} className="relative inline-flex items-center gap-1 underline underline-offset-4 decoration-ng-orange after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] hover:text-ng-orange">
               See results <ArrowRight className="w-3 h-3" />
             </SmartLink>
           </div>
@@ -82,7 +82,7 @@ export default function Header({ page }: { page: PageKey }) {
             </nav>
 
             {/* Centre: wordmark */}
-            <SmartLink href={page === "main" ? "#top" : "/"} className="flex items-center group" aria-label="NorthGauge home">
+            <SmartLink href={page === "main" ? "#top" : "/"} className="flex items-center min-h-11 group" aria-label="NorthGauge home">
               <div
                 className={`relative transition-all ${
                   scrolled ? "h-9 w-36 sm:h-10 sm:w-40" : "h-10 w-40 sm:h-12 sm:w-48"
@@ -102,12 +102,12 @@ export default function Header({ page }: { page: PageKey }) {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 rounded-full bg-white border border-ng-charcoal/15 text-ng-charcoal"
+                className="lg:hidden w-11 h-11 shrink-0 flex items-center justify-center rounded-full bg-white border border-ng-charcoal/15 text-ng-charcoal"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-menu"
               >
-                <Menu className="w-5 h-5" />
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>

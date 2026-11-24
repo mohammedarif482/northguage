@@ -15,7 +15,8 @@ export default function Guarantee() {
     const wrap = wrapRef.current;
     if (!seal || !wrap || prefersReducedMotion()) return;
     const { gsap } = getGsap();
-    const spin = gsap.to(seal, { rotation: 360, duration: 22, ease: "none", repeat: -1, transformOrigin: "50% 50%" });
+    // One turn as it lands, then still (no endless motion: WCAG 2.2.2).
+    const spin = gsap.fromTo(seal, { rotation: -120 }, { rotation: 0, duration: 2.2, ease: "power3.out", transformOrigin: "50% 50%", scrollTrigger: { trigger: wrap, start: "top 85%" } });
     const pop = gsap.from(wrap, {
       scale: 0.4,
       rotation: -40,
@@ -25,9 +26,10 @@ export default function Guarantee() {
       scrollTrigger: { trigger: wrap, start: "top 85%" },
     });
     return () => {
-      spin.kill();
+      spin.scrollTrigger?.kill();
+      spin.revert();
       pop.scrollTrigger?.kill();
-      pop.kill();
+      pop.revert();
     };
   }, []);
 

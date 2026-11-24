@@ -49,21 +49,6 @@ function ZoneGroup({ zones, className }: { zones: Zone[]; className: string }) {
           />
         );
       })}
-      {zones.map((z) => {
-        const mid = (z.from + z.to) / 2;
-        const [x, y] = polar(mid, RAD + 44);
-        const anchor = mid > 100 ? "end" : mid < 80 ? "start" : "middle";
-        return (
-          <text key={z.name} x={x} y={y} textAnchor={anchor} style={{ fontFamily: "var(--font-sans)" }}>
-            <tspan x={x} fontSize="14" fontWeight="800" fill="#1F1F1F">
-              {z.name}
-            </tspan>
-            <tspan x={x} dy="17" fontSize="13" fontWeight="600" fill="#1F1F1F" fillOpacity="0.6">
-              {z.band}
-            </tspan>
-          </text>
-        );
-      })}
     </g>
   );
 }
@@ -106,7 +91,7 @@ export default function FitSection() {
     );
     return () => {
       tw.scrollTrigger?.kill();
-      tw.kill();
+      tw.revert();
     };
   }, []);
 
@@ -128,7 +113,7 @@ export default function FitSection() {
               {["Beauty and personal care", "Health and nutrition", "Fashion"].map((p, i) => (
                 <li
                   key={p}
-                  className={`ng-sticker shadow-none ${i === 0 ? "bg-ng-orange text-ng-offwhite" : i === 1 ? "bg-ng-charcoal text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"}`}
+                  className={`ng-sticker shadow-none ${i === 0 ? "bg-ng-orange text-ng-charcoal" : i === 1 ? "bg-ng-charcoal text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"}`}
                 >
                   {p}
                 </li>
@@ -139,7 +124,7 @@ export default function FitSection() {
           {/* Spend gauge: India and Global zones are separate groups, shown by region */}
           <div className="lg:col-span-6">
             <div className="relative rounded-card bg-ng-cream p-6 sm:p-8 shadow-card">
-              <svg ref={dialRef} viewBox="-95 0 590 250" className="w-full h-auto" role="img" aria-labelledby={titleId}>
+              <svg ref={dialRef} viewBox="25 25 350 200" className="w-full h-auto" role="img" aria-labelledby={titleId}>
                 <title id={titleId}>Monthly ad spend gauge: the needle sits in the orange Fit zone</title>
                 <ZoneGroup zones={GLOBAL} className="r-usd" />
                 <ZoneGroup zones={INDIA} className="r-inr" />
@@ -149,13 +134,25 @@ export default function FitSection() {
                 <circle cx={CX} cy={CY} r="16" fill="#1F1F1F" />
                 <circle cx={CX} cy={CY} r="6" fill="#FF4B00" />
               </svg>
-              <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/65 -mt-2">Monthly ad spend</p>
+              <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/65 mt-2">Monthly ad spend</p>
+              {/* Zone labels in HTML so they stay readable on phones (SVG text shrank to ~6px at 375px). */}
+              {([["r-usd", GLOBAL], ["r-inr", INDIA]] as const).map(([cls, zones]) => (
+                <ul key={cls} className={`${cls} mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2`}>
+                  {zones.map((z) => (
+                    <li key={z.name} className="flex items-center gap-2 text-sm">
+                      <span className="w-3 h-3 rounded-full shrink-0" style={{ background: z.color }} aria-hidden="true" />
+                      <span className="font-extrabold">{z.name}</span>
+                      <span className="text-ng-charcoal/70">{z.band}</span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
             </div>
           </div>
         </div>
 
         <div className="mt-14 sm:mt-20 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          <div className="rounded-card bg-ng-orange text-ng-offwhite p-7 sm:p-10">
+          <div className="rounded-card bg-ng-orange text-ng-charcoal p-7 sm:p-10">
             <h3 className="font-display font-extrabold uppercase text-3xl sm:text-4xl tracking-tight leading-none mb-6">We are a fit if</h3>
             <ul className="space-y-4">
               {fitIf.map((t) => (
