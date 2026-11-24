@@ -36,16 +36,16 @@ export default function Fascinate({ dark = false, line }: { dark?: boolean; line
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               onClick={() => setActive(on ? null : i)}
-              className={`group relative rounded-2xl aspect-[4/5] sm:aspect-[3/5] flex flex-col items-center justify-center gap-1 sm:gap-2 p-2 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#FF4B00] ${
+              className={`group relative rounded-2xl aspect-[4/5] sm:aspect-[3/5] flex flex-col items-center justify-center gap-1 sm:gap-2 p-2 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-ng-orange ${
                 on
-                  ? "bg-[#FF4B00] text-[#FFFDF2] -translate-y-1.5 -rotate-2 shadow-[0_18px_30px_-12px_rgba(255,75,0,0.55)]"
+                  ? "bg-ng-orange text-ng-offwhite -translate-y-1.5 -rotate-2 shadow-[0_18px_30px_-12px_rgba(255,75,0,0.55)]"
                   : dark
-                    ? "bg-[#FFFDF2]/8 text-[#FFFDF2] hover:bg-[#FFFDF2]/12"
-                    : "bg-[#FFFDF2] text-[#1F1F1F] border border-[#1F1F1F]/10 hover:border-[#1F1F1F]/25"
+                    ? "bg-ng-offwhite/8 text-ng-offwhite hover:bg-ng-offwhite/12"
+                    : "bg-ng-offwhite text-ng-charcoal border border-ng-charcoal/10 hover:border-ng-charcoal/25"
               }`}
             >
-              <span className="font-display font-black text-4xl sm:text-5xl leading-none">{f.l}</span>
-              <span className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-center leading-tight ${on ? "" : "opacity-70"}`}>
+              <span className="font-display font-extrabold text-4xl sm:text-5xl leading-none">{f.l}</span>
+              <span className={`text-xs font-bold uppercase tracking-wider text-center leading-tight ${on ? "" : "opacity-70"}`}>
                 {f.name}
               </span>
             </button>
@@ -57,19 +57,19 @@ export default function Fascinate({ dark = false, line }: { dark?: boolean; line
         id={readoutId}
         aria-live="polite"
         className={`mt-4 min-h-[76px] rounded-2xl px-5 sm:px-7 py-4 flex items-center gap-4 ${
-          dark ? "bg-[#FFFDF2]/6 text-[#FFFDF2]" : "bg-[#1F1F1F] text-[#FFFDF2]"
+          dark ? "bg-ng-offwhite/6 text-ng-offwhite" : "bg-ng-charcoal text-ng-offwhite"
         }`}
       >
         {cur ? (
           <>
-            <span className="font-display font-black text-4xl text-[#FF4B00] leading-none shrink-0">{cur.l}</span>
+            <span className="font-display font-extrabold text-4xl text-ng-orange leading-none shrink-0">{cur.l}</span>
             <p className="text-sm sm:text-base font-medium">
               <span className="font-extrabold">{cur.name}:</span> {cur.d.charAt(0).toLowerCase() + cur.d.slice(1)}
             </p>
           </>
         ) : (
           <p className="text-sm sm:text-base font-bold">
-            <span className="text-[#FF4B00] mr-2">✦</span>
+            <span className="text-ng-orange mr-2">✦</span>
             {line}
           </p>
         )}

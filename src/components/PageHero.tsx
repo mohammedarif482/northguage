@@ -24,7 +24,7 @@ export default function PageHero({
   useEffect(() => (rootRef.current ? heroEntrance(rootRef.current) : undefined), []);
 
   return (
-    <section ref={rootRef} id="top" data-marker className="relative pt-36 sm:pt-44 pb-28 sm:pb-36 bg-[#FCF5CD] hairline-b overflow-hidden">
+    <section ref={rootRef} id="top" data-marker className="relative pt-36 sm:pt-44 pb-28 sm:pb-36 bg-ng-cream hairline-b overflow-hidden">
       <div
         data-hero-anim
         data-hero-loop
@@ -57,19 +57,19 @@ export default function PageHero({
       </div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10 flex flex-col items-center text-center">
-        <p data-hero-anim data-hero-fade className="font-serif italic text-xl sm:text-2xl text-[#FF4B00] leading-tight mb-5">
+        <p data-hero-anim data-hero-fade className="font-serif italic text-xl sm:text-2xl text-ng-orange leading-tight mb-5">
           {eyebrow}
         </p>
-        <h1 className="font-display font-black uppercase tracking-tight sm:tracking-tighter leading-[0.88] text-[2.9rem] sm:text-7xl md:text-8xl lg:text-[length:min(8.4rem,13vh)]">
+        <h1 className="font-display font-extrabold uppercase tracking-tight sm:tracking-tighter leading-[0.88] text-[2.9rem] sm:text-7xl md:text-8xl lg:text-[length:min(8.4rem,13vh)]">
           {lines.map((l, i) => (
             <span key={i} className={`block overflow-hidden pb-1 ${i ? "mt-1 sm:mt-2" : ""}`}>
-              <span data-hero-anim data-hero-line className={`block will-change-transform ${l.ink === "charcoal" ? "text-[#1F1F1F]" : "text-[#FF4B00]"}`}>
+              <span data-hero-anim data-hero-line className={`block will-change-transform ${l.ink === "charcoal" ? "text-ng-charcoal" : "text-ng-orange"}`}>
                 {l.text}
               </span>
             </span>
           ))}
         </h1>
-        <p data-hero-anim data-hero-fade className="mt-7 text-base sm:text-lg text-[#1F1F1F]/80 font-medium leading-relaxed max-w-2xl">
+        <p data-hero-anim data-hero-fade className="mt-7 text-base sm:text-lg text-ng-charcoal/80 font-medium leading-relaxed max-w-2xl">
           {body}
         </p>
         {extra && (

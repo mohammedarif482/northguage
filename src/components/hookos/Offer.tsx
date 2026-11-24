@@ -52,7 +52,7 @@ const plans: {
 
 export function WhatShips() {
   return (
-    <section id="ships" data-marker className="relative bg-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
+    <section id="ships" data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-6xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="What ships every month"
@@ -68,16 +68,16 @@ export function WhatShips() {
           {plans.map((p) => (
             <article
               key={p.name}
-              className={`relative rounded-[28px] p-7 sm:p-10 ${
-                p.featured ? "bg-[#1F1F1F] text-[#FFFDF2] shadow-[0_30px_70px_-30px_rgba(31,31,31,0.6)] md:-mt-4" : "bg-[#FCF5CD] text-[#1F1F1F]"
+              className={`relative rounded-card p-7 sm:p-10 ${
+                p.featured ? "bg-ng-charcoal text-ng-offwhite shadow-raised md:-mt-4" : "bg-ng-cream text-ng-charcoal"
               }`}
             >
-              {p.featured && <span className="ng-sticker absolute -top-4 right-6 rotate-3 bg-[#FF4B00] text-[#FFFDF2]">Most brands start here</span>}
-              <span className={`text-[11px] font-bold uppercase tracking-[0.18em] ${p.featured ? "text-[#FF4B00]" : "text-[#1F1F1F]/60"}`}>{p.tag}</span>
-              <h3 className="mt-2 font-display font-black uppercase text-4xl sm:text-5xl tracking-tight leading-[0.92]">{p.name}</h3>
+              {p.featured && <span className="ng-sticker absolute -top-4 right-6 rotate-3 bg-ng-orange text-ng-offwhite">Most brands start here</span>}
+              <span className={`text-xs font-bold uppercase tracking-[0.18em] ${p.featured ? "text-ng-orange" : "text-ng-charcoal/60"}`}>{p.tag}</span>
+              <h3 className="mt-2 font-display font-extrabold uppercase text-4xl sm:text-5xl tracking-tight leading-[0.92]">{p.name}</h3>
               <div
                 className={`mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-dashed px-4 py-2.5 font-extrabold text-sm ${
-                  p.featured ? "border-[#FF4B00] text-[#FFFDF2]" : "border-[#1F1F1F]/40"
+                  p.featured ? "border-ng-orange text-ng-offwhite" : "border-ng-charcoal/40"
                 }`}
               >
                 Creative count: <Fill text={p.count} /> a month, in writing
@@ -85,7 +85,7 @@ export function WhatShips() {
               <ul className="mt-7 space-y-3">
                 {p.included.map((item, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-sm sm:text-base font-semibold leading-snug">
-                    <Check className="w-4 h-4 mt-0.5 text-[#FF4B00] shrink-0" strokeWidth={3} />
+                    <Check className="w-4 h-4 mt-0.5 text-ng-orange shrink-0" strokeWidth={3} />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -133,7 +133,7 @@ export function WorkGrid() {
   }, []);
   const tones = ["orange", "cream", "charcoal", "sun", "lilac", "cream"] as const;
   return (
-    <section id="work" data-marker className="relative bg-[#FCF5CD] py-24 sm:py-32 overflow-hidden">
+    <section id="work" data-marker className="relative bg-ng-cream py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="The work"
@@ -147,7 +147,7 @@ export function WorkGrid() {
         />
         <div ref={ref} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 items-end">
           {HOOK_OS_WORK.map((w, i) => (
-            <div key={i} data-work className="rounded-2xl shadow-[0_18px_40px_-20px_rgba(31,31,31,0.45)]">
+            <div key={i} data-work className="rounded-2xl shadow-tile">
               <Media item={w} tone={tones[i]} sizes="(min-width: 1024px) 16vw, 45vw" />
             </div>
           ))}
@@ -166,8 +166,8 @@ export function Categories() {
       tag: "Lead category",
       line: "Creative burns fastest here, so volume wins.",
       formats: ["Before and after video", "Ingredient education", "Dermatologist and expert formats", "UGC as the native format"],
-      bg: "bg-[#FF4B00] text-[#FFFDF2]",
-      chip: "bg-[#FFFDF2]/15",
+      bg: "bg-ng-orange text-ng-offwhite",
+      chip: "bg-ng-offwhite/15",
     },
     {
       name: "Health and nutrition",
@@ -181,20 +181,20 @@ export function Categories() {
           Replenishment flows on <R india="WhatsApp" global="SMS and email" />
         </>,
       ],
-      bg: "bg-[#FFC83D] text-[#1F1F1F]",
-      chip: "bg-[#1F1F1F]/10",
+      bg: "bg-ng-sun text-ng-charcoal",
+      chip: "bg-ng-charcoal/10",
     },
     {
       name: "Fashion",
       tag: "Largest by sales",
       line: "Catalogue drives revenue; returns decide profit.",
       formats: ["Catalogue ad creative and overlays", "Fit and fabric explainers", "Styling Reels", "Reporting net of returns"],
-      bg: "bg-[#B9A6FF] text-[#1F1F1F]",
-      chip: "bg-[#1F1F1F]/10",
+      bg: "bg-ng-lilac text-ng-charcoal",
+      chip: "bg-ng-charcoal/10",
     },
   ];
   return (
-    <section id="categories" data-marker className="relative bg-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
+    <section id="categories" data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="Built for your category"
@@ -208,9 +208,9 @@ export function Categories() {
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {cats.map((c) => (
-            <article key={c.name} className={`rounded-[28px] p-7 sm:p-9 flex flex-col ${c.bg}`}>
-              <span className="self-start text-[11px] font-bold uppercase tracking-[0.18em] opacity-70">{c.tag}</span>
-              <h3 className="mt-5 font-display font-black uppercase text-3xl sm:text-4xl tracking-tight leading-[0.92]">{c.name}</h3>
+            <article key={c.name} className={`rounded-card p-7 sm:p-9 flex flex-col ${c.bg}`}>
+              <span className="self-start text-xs font-bold uppercase tracking-[0.18em] opacity-70">{c.tag}</span>
+              <h3 className="mt-5 font-display font-extrabold uppercase text-3xl sm:text-4xl tracking-tight leading-[0.92]">{c.name}</h3>
               <p className="mt-4 text-lg font-extrabold leading-snug">{c.line}</p>
               <ul className="mt-6 flex flex-wrap gap-2">
                 {c.formats.map((f, i) => (

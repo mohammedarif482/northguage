@@ -6,7 +6,7 @@ export default function SwipeHint({ className = "", dark = false }: { className?
     <div
       aria-hidden="true"
       className={`flex items-center justify-end gap-2 text-xs font-bold uppercase tracking-[0.18em] ${
-        dark ? "text-[#FFFDF2]/60" : "text-[#1F1F1F]/55"
+        dark ? "text-ng-offwhite/60" : "text-ng-charcoal/55"
       } ${className}`}
     >
       Swipe <ArrowRight className="w-3.5 h-3.5 animate-pulse" />

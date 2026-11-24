@@ -124,7 +124,7 @@ export default function TwoEngines() {
   }, []);
 
   return (
-    <section id="engines" data-marker className="relative bg-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
+    <section id="engines" data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="Two engines, one team"
@@ -141,31 +141,31 @@ export default function TwoEngines() {
           {engines.map((e) => (
             <div key={e.name} data-engine className="relative pt-36 sm:pt-44" style={{ perspective: 1200 }}>
               {/* Orange panel behind the card */}
-              <div data-panel className="absolute inset-x-6 top-0 bottom-24 rounded-[28px] bg-[#FF4B00] overflow-hidden">
+              <div data-panel className="absolute inset-x-6 top-0 bottom-24 rounded-card bg-ng-orange overflow-hidden">
                 <div className="h-36 sm:h-44 px-8 pt-6">{e.graphic === "bars" ? <Bars /> : <Fan />}</div>
               </div>
 
               <article
                 data-card
-                className="relative rounded-[28px] bg-[#FFFDF2] border border-[#1F1F1F]/10 p-7 sm:p-10 shadow-[0_30px_70px_-30px_rgba(31,31,31,0.45)] will-change-transform"
+                className="relative rounded-card bg-ng-offwhite border border-ng-charcoal/10 p-7 sm:p-10 shadow-raised will-change-transform"
                 style={{ transformStyle: "preserve-3d" }}
               >
-                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF4B00]">{e.tag}</span>
-                <h3 className="mt-3 font-display font-black uppercase text-5xl sm:text-6xl tracking-tight leading-[0.88]">{e.name}</h3>
-                <p className="mt-5 text-base sm:text-lg font-medium text-[#1F1F1F]/75 leading-relaxed">{e.body}</p>
-                <ul className="mt-6 border-t border-[#1F1F1F]/12">
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange">{e.tag}</span>
+                <h3 className="mt-3 font-display font-extrabold uppercase text-5xl sm:text-6xl tracking-tight leading-[0.88]">{e.name}</h3>
+                <p className="mt-5 text-base sm:text-lg font-medium text-ng-charcoal/75 leading-relaxed">{e.body}</p>
+                <ul className="mt-6 border-t border-ng-charcoal/12">
                   {e.points.map((p) => (
-                    <li key={p} className="py-2.5 border-b border-[#1F1F1F]/12 text-sm sm:text-base font-bold">
+                    <li key={p} className="py-2.5 border-b border-ng-charcoal/12 text-sm sm:text-base font-bold">
                       {p}
                     </li>
                   ))}
                 </ul>
                 <SmartLink
                   href={e.link.href}
-                  className="mt-8 inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#1F1F1F] text-[#FFFDF2] text-xs font-bold uppercase tracking-wider group"
+                  className="mt-8 inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-ng-charcoal text-ng-offwhite text-xs font-bold uppercase tracking-wider group"
                 >
                   <span>{e.link.label}</span>
-                  <span className="w-8 h-8 rounded-full bg-[#FF4B00] flex items-center justify-center transition-transform group-hover:rotate-45">
+                  <span className="w-8 h-8 rounded-full bg-ng-orange flex items-center justify-center transition-transform group-hover:rotate-45">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
                 </SmartLink>

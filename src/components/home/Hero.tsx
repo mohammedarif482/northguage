@@ -30,7 +30,7 @@ export default function Hero() {
       ref={rootRef}
       id="top"
       data-marker
-      className="relative pt-36 sm:pt-44 pb-28 sm:pb-36 bg-[#FCF5CD] hairline-b overflow-hidden"
+      className="relative pt-36 sm:pt-44 pb-28 sm:pb-36 bg-ng-cream hairline-b overflow-hidden"
     >
       {/* Orange loops, left and right */}
       <div
@@ -70,24 +70,24 @@ export default function Hero() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-10 w-full relative z-10 text-center flex flex-col items-center">
-        <p data-hero-anim data-hero-fade className="font-serif italic text-xl sm:text-2xl text-[#1F1F1F]/80 leading-tight mb-4 sm:mb-6">
+        <p data-hero-anim data-hero-fade className="font-serif italic text-xl sm:text-2xl text-ng-charcoal/80 leading-tight mb-4 sm:mb-6">
           For D2C brands spending <R india="₹8 lakh+" global="$50k+" /> a month
         </p>
 
         <div className="relative inline-block max-w-full">
-          <h1 className="font-display font-black uppercase tracking-tight sm:tracking-tighter leading-[0.88] text-[2.9rem] sm:text-7xl md:text-8xl lg:text-[length:min(8.4rem,13vh)] xl:text-[length:min(9rem,14vh)]">
+          <h1 className="font-display font-extrabold uppercase tracking-tight sm:tracking-tighter leading-[0.88] text-[2.9rem] sm:text-7xl md:text-8xl lg:text-[length:min(8.4rem,13vh)] xl:text-[length:min(9rem,14vh)]">
             <span className="block overflow-hidden pb-1">
-              <span data-hero-anim data-hero-line className="block text-[#FF4B00] will-change-transform">
+              <span data-hero-anim data-hero-line className="block text-ng-orange will-change-transform">
                 Your growth
               </span>
             </span>
             <span className="block overflow-hidden pb-1 mt-1 sm:mt-2">
-              <span data-hero-anim data-hero-line className="block text-[#FF4B00] will-change-transform">
+              <span data-hero-anim data-hero-line className="block text-ng-orange will-change-transform">
                 isn&rsquo;t stuck.
               </span>
             </span>
             <span className="block overflow-hidden pb-1 mt-1 sm:mt-2">
-              <span data-hero-anim data-hero-line className="block text-[#1F1F1F] will-change-transform">
+              <span data-hero-anim data-hero-line className="block text-ng-charcoal will-change-transform">
                 It&rsquo;s leaking.
               </span>
             </span>
@@ -101,7 +101,7 @@ export default function Hero() {
                 href={p.href}
                 data-hero-anim
                 data-hero-pop
-                className={`hero-sticker-pill static sm:absolute text-[11.5px] px-3.5 py-2 sm:text-[13px] sm:px-5 sm:py-[9px] transition-transform hover:scale-110 hover:rotate-0 hover:bg-black ${p.pos} ${p.rot}`}
+                className={`hero-sticker-pill static sm:absolute text-xs px-3.5 py-2 sm:text-sm sm:px-5 sm:py-[9px] transition-transform hover:scale-110 hover:rotate-0 hover:bg-black ${p.pos} ${p.rot}`}
               >
                 {p.label}
               </SmartLink>
@@ -109,7 +109,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <p data-hero-anim data-hero-fade className="mt-6 sm:mt-8 text-base sm:text-lg text-[#1F1F1F]/80 font-medium leading-relaxed max-w-2xl">
+        <p data-hero-anim data-hero-fade className="mt-6 sm:mt-8 text-base sm:text-lg text-ng-charcoal/80 font-medium leading-relaxed max-w-2xl">
           Most founders think they need more ad spend. They usually have one leak: the gap between ROAS on the dashboard
           and margin in the bank. We find yours in a free P&amp;L audit, then run ads, creative and retention to close it.
         </p>
@@ -123,7 +123,7 @@ export default function Hero() {
 
         {/* Ads strip (replaces the hero video) */}
         <div className="relative w-full max-w-4xl mt-14 sm:mt-16">
-          <span data-hero-anim data-hero-pop className="ng-sticker absolute -top-4 left-2 sm:left-6 z-20 -rotate-6 bg-[#FF4B00] text-[#FFFDF2]">
+          <span data-hero-anim data-hero-pop className="ng-sticker absolute -top-4 left-2 sm:left-6 z-20 -rotate-6 bg-ng-orange text-ng-offwhite">
             ✦ Ads we&rsquo;ve made
           </span>
           <div className="flex items-end justify-center gap-2.5 sm:gap-5">
@@ -132,7 +132,7 @@ export default function Hero() {
                 key={i}
                 data-hero-anim
                 data-hero-card
-                className={`${ad.aspect === "9/16" ? "w-[21%]" : "w-[26%]"} rounded-2xl shadow-[0_24px_50px_-20px_rgba(31,31,31,0.45)] will-change-transform`}
+                className={`${ad.aspect === "9/16" ? "w-[21%]" : "w-[26%]"} rounded-2xl shadow-tile will-change-transform`}
               >
                 <Media item={ad} tone={tileTones[i]} sizes="(min-width: 1024px) 240px, 25vw" />
               </div>
@@ -141,23 +141,23 @@ export default function Hero() {
         </div>
 
         {/* Proof row */}
-        <div data-hero-anim data-hero-fade className="w-full mt-14 sm:mt-16 pt-8 border-t border-[#1F1F1F]/12">
+        <div data-hero-anim data-hero-fade className="w-full mt-14 sm:mt-16 pt-8 border-t border-ng-charcoal/12">
           <div className="flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-12 gap-y-5">
             <div className="text-left">
-              <div className="font-display font-black text-3xl sm:text-4xl text-[#FF4B00] leading-none">Since 2022</div>
-              <div className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#1F1F1F]/70 mt-1.5">Growing D2C brands</div>
+              <div className="font-display font-extrabold text-3xl sm:text-4xl text-ng-orange leading-none">Since 2022</div>
+              <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 mt-1.5">Growing D2C brands</div>
             </div>
             <div className="text-left">
-              <div className="font-display font-black text-3xl sm:text-4xl text-[#FF4B00] leading-none">
+              <div className="font-display font-extrabold text-3xl sm:text-4xl text-ng-orange leading-none">
                 <D v={STATS.adSpend} />
               </div>
-              <div className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#1F1F1F]/70 mt-1.5">Ad spend managed</div>
+              <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 mt-1.5">Ad spend managed</div>
             </div>
             <div className="text-left">
-              <div className="font-display font-black text-3xl sm:text-4xl text-[#FF4B00] leading-none">
+              <div className="font-display font-extrabold text-3xl sm:text-4xl text-ng-orange leading-none">
                 <D v={STATS.agenciesReplaced} />
               </div>
-              <div className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#1F1F1F]/70 mt-1.5">Agencies replaced</div>
+              <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 mt-1.5">Agencies replaced</div>
             </div>
             <IsbBadge className="rotate-2" />
           </div>

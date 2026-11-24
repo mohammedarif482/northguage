@@ -8,11 +8,11 @@ interface PlaceholderProps {
 }
 
 const tones: Record<NonNullable<PlaceholderProps["tone"]>, string> = {
-  cream: "bg-[#FCF5CD] text-[#1F1F1F]",
-  orange: "bg-[#FF6A2B] text-[#FFFDF2]",
-  sun: "bg-[#FFD772] text-[#1F1F1F]",
-  lilac: "bg-[#CFC2FF] text-[#1F1F1F]",
-  charcoal: "bg-[#2A2A2A] text-[#FFFDF2]",
+  cream: "bg-ng-cream text-ng-charcoal",
+  orange: "bg-[#FF6A2B] text-ng-offwhite",
+  sun: "bg-[#FFD772] text-ng-charcoal",
+  lilac: "bg-[#CFC2FF] text-ng-charcoal",
+  charcoal: "bg-[#2A2A2A] text-ng-offwhite",
 };
 
 /**
@@ -40,13 +40,13 @@ export default function Placeholder({ label, tone = "cream", kind = "image", cla
       />
       <div className="relative flex flex-col items-center gap-2 text-center px-4">
         {kind === "video" ? (
-          <span className="w-14 h-14 rounded-full bg-[#1F1F1F] text-[#FFFDF2] flex items-center justify-center shadow-lg">
+          <span className="w-14 h-14 rounded-full bg-ng-charcoal text-ng-offwhite flex items-center justify-center shadow-lg">
             <Play className="w-5 h-5 translate-x-[1px]" fill="currentColor" />
           </span>
         ) : (
           <ImageIcon className="w-6 h-6 opacity-60" />
         )}
-        <span className="text-[11px] font-bold uppercase tracking-[0.18em] opacity-75">{label}</span>
+        <span className="text-xs font-bold uppercase tracking-[0.18em] opacity-75">{label}</span>
       </div>
     </div>
   );

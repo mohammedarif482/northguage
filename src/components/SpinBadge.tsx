@@ -41,7 +41,7 @@ export default function SpinBadge({ href, text, ariaLabel, className = "" }: Spi
       ref={linkRef}
       href={href}
       aria-label={ariaLabel}
-      className={`group relative block w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-[#1F1F1F] text-[#FFFDF2] shadow-[0_14px_30px_-10px_rgba(31,31,31,0.45)] transition-transform hover:scale-105 ${className}`}
+      className={`group relative block w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-ng-charcoal text-ng-offwhite shadow-[0_14px_30px_-10px_rgba(31,31,31,0.45)] transition-transform hover:scale-105 ${className}`}
     >
       <svg ref={ringRef} viewBox="0 0 200 200" className="absolute inset-0 w-full h-full">
         <defs>
@@ -53,7 +53,7 @@ export default function SpinBadge({ href, text, ariaLabel, className = "" }: Spi
       </svg>
       <span
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-7 aspect-[203.66/357.03] bg-[#FF4B00] transition-transform group-hover:rotate-12"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-7 aspect-[203.66/357.03] bg-ng-orange transition-transform group-hover:rotate-12"
         style={{
           maskImage: "url(/northgauge-hook.svg)",
           WebkitMaskImage: "url(/northgauge-hook.svg)",

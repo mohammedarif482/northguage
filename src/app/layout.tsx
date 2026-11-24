@@ -81,7 +81,7 @@ export default function RootLayout({
         {/* Region before first paint: Global $ by default, India ₹ via #india or the saved choice. */}
         <script dangerouslySetInnerHTML={{ __html: REGION_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-[#FFFDF2] text-[#1F1F1F] font-sans antialiased selection:bg-[#FF4B00] selection:text-white">
+      <body className="min-h-screen bg-ng-offwhite text-ng-charcoal font-sans antialiased selection:bg-ng-orange selection:text-white">
         <script
           // Runs before paint so returning visitors never see the splash flash.
           dangerouslySetInnerHTML={{
@@ -97,7 +97,7 @@ export default function RootLayout({
         </noscript>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#1F1F1F] focus:text-white focus:text-xs focus:font-bold focus:uppercase focus:tracking-wider"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-full focus:bg-ng-charcoal focus:text-white focus:text-xs focus:font-bold focus:uppercase focus:tracking-wider"
         >
           Skip to content
         </a>

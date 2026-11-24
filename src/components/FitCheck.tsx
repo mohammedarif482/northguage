@@ -100,7 +100,7 @@ export default function FitCheck({
     <section
       id="audit"
       data-marker
-      className={`relative py-24 sm:py-32 overflow-hidden ${orange ? "bg-[#FF4B00] text-[#FFFDF2]" : "bg-[#FCF5CD] text-[#1F1F1F]"}`}
+      className={`relative py-24 sm:py-32 overflow-hidden ${orange ? "bg-ng-orange text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"}`}
     >
       <div className="absolute -bottom-28 -right-28 w-[450px] sm:w-[650px] h-[450px] sm:h-[650px] opacity-[0.06] pointer-events-none select-none">
         <Image src="/northgauge-hook.svg" alt="" fill className="object-contain brightness-0" />
@@ -112,9 +112,9 @@ export default function FitCheck({
           <div className="lg:col-span-5">
             {orange ? (
               <div>
-                <p className="font-serif italic text-xl sm:text-2xl text-[#1F1F1F] leading-none mb-4">{eyebrow}</p>
-                <h2 className="font-display font-black uppercase tracking-tight leading-[0.92] text-4xl sm:text-6xl">{heading}</h2>
-                <p className="mt-6 text-base sm:text-lg font-medium leading-relaxed text-[#FFFDF2]/85">{body}</p>
+                <p className="font-serif italic text-xl sm:text-2xl text-ng-charcoal leading-none mb-4">{eyebrow}</p>
+                <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.92] text-4xl sm:text-6xl">{heading}</h2>
+                <p className="mt-6 text-base sm:text-lg font-medium leading-relaxed text-ng-offwhite/85">{body}</p>
               </div>
             ) : (
               <SectionHead eyebrow={eyebrow} title={heading} body={body} size="md" />
@@ -124,7 +124,7 @@ export default function FitCheck({
               <Media
                 item={{ label: "Founder video", aspect: "16/9", src: FOUNDER_VIDEO.src || FOUNDER_VIDEO.poster, poster: FOUNDER_VIDEO.poster }}
                 tone="charcoal"
-                className="mt-10 shadow-[0_24px_60px_-24px_rgba(31,31,31,0.45)]"
+                className="mt-10 shadow-card"
               />
             )}
 
@@ -132,10 +132,10 @@ export default function FitCheck({
 
           {/* Right: Cal.com booking */}
           <div className="lg:col-span-7">
-            <div className="bg-[#FFFDF2] text-[#1F1F1F] rounded-[28px] p-3 sm:p-4 shadow-[0_24px_60px_-24px_rgba(31,31,31,0.35)] border border-[#1F1F1F]/8">
+            <div className="bg-ng-offwhite text-ng-charcoal rounded-card p-3 sm:p-4 shadow-card border border-ng-charcoal/8">
               <div className="flex items-center justify-between gap-4 px-3 sm:px-5 pt-3 pb-4 hairline-b">
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#1F1F1F]/65">Fit check</span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF4B00]">
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/65">Fit check</span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ng-orange">
                   <CalendarDays className="w-4 h-4" /> Pick a time
                 </span>
               </div>
@@ -159,13 +159,13 @@ export default function FitCheck({
                 ) : (
                   // No Cal.com link configured yet (NEXT_PUBLIC_CAL_LINK): keep a working route to us.
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center gap-5 px-6">
-                    <span className="w-14 h-14 rounded-full bg-[#FCF5CD] text-[#FF4B00] flex items-center justify-center">
+                    <span className="w-14 h-14 rounded-full bg-ng-cream text-ng-orange flex items-center justify-center">
                       <CalendarDays className="w-6 h-6" />
                     </span>
                     <p className="text-lg font-bold max-w-sm">Booking opens here shortly.</p>
                     <a
                       href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Fit check")}${notes ? `&body=${encodeURIComponent(notes)}` : ""}`}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1F1F1F] text-[#FFFDF2] text-xs font-bold uppercase tracking-wider"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ng-charcoal text-ng-offwhite text-xs font-bold uppercase tracking-wider"
                     >
                       <Mail className="w-4 h-4" /> {CONTACT_EMAIL}
                     </a>
@@ -173,22 +173,22 @@ export default function FitCheck({
                 )}
               </div>
             </div>
-            <p className={`text-center text-xs mt-5 font-medium leading-relaxed ${orange ? "text-[#FFFDF2]/85" : "text-[#1F1F1F]/65"}`}>
+            <p className={`text-center text-xs mt-5 font-medium leading-relaxed ${orange ? "text-ng-offwhite/85" : "text-ng-charcoal/65"}`}>
               {note}
             </p>
           </div>
         </div>
 
         {/* Steps: one horizontal row under the booking area */}
-        <ol className={`mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-10 border-t ${orange ? "border-[#FFFDF2]/20" : "border-[#1F1F1F]/12"}`}>
+        <ol className={`mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-10 border-t ${orange ? "border-ng-offwhite/20" : "border-ng-charcoal/12"}`}>
           {steps.map((s, i) => (
             <li
               key={s.title}
-              className={`rounded-[24px] p-6 sm:p-7 ${orange ? "bg-[#FFFDF2]/10" : "bg-[#FFFDF2]"}`}
+              className={`rounded-card p-6 sm:p-7 ${orange ? "bg-ng-offwhite/10" : "bg-ng-offwhite"}`}
             >
-              <span className={`font-mono text-sm font-bold ${orange ? "text-[#1F1F1F]" : "text-[#FF4B00]"}`}>0{i + 1}</span>
+              <span className={`font-serif italic text-2xl leading-none ${orange ? "text-ng-charcoal" : "text-ng-orange"}`}>0{i + 1}</span>
               <h3 className="mt-3 text-lg font-extrabold">{s.title}</h3>
-              <p className={`mt-2 text-sm leading-relaxed ${orange ? "text-[#FFFDF2]/80" : "text-[#1F1F1F]/70"}`}>{s.body}</p>
+              <p className={`mt-2 text-sm leading-relaxed ${orange ? "text-ng-offwhite/80" : "text-ng-charcoal/70"}`}>{s.body}</p>
             </li>
           ))}
         </ol>

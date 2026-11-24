@@ -22,14 +22,14 @@ function Lightbox({ item, onClose }: { item: T; onClose: () => void }) {
       aria-label={`${item.founder}, ${item.brand}`}
       tabIndex={-1}
       data-lenis-prevent
-      className="fixed inset-0 z-[80] bg-[#1F1F1F]/95 flex items-center justify-center p-4 outline-hidden"
+      className="fixed inset-0 z-[80] bg-ng-charcoal/95 flex items-center justify-center p-4 outline-hidden"
       onClick={onClose}
     >
       <button
         type="button"
         onClick={onClose}
         aria-label="Close video"
-        className="absolute top-5 right-5 w-11 h-11 rounded-full bg-[#FFFDF2] text-[#1F1F1F] flex items-center justify-center"
+        className="absolute top-5 right-5 w-11 h-11 rounded-full bg-ng-offwhite text-ng-charcoal flex items-center justify-center"
       >
         <X className="w-5 h-5" />
       </button>
@@ -69,7 +69,7 @@ function Tile({ item, onOpen }: { item: T; onOpen: () => void }) {
         type="button"
         onClick={playable ? onOpen : undefined}
         aria-label={playable ? `Play ${item.founder}, ${item.brand} with sound` : `${item.founder}, ${item.brand}: ${item.result}`}
-        className="relative block w-full aspect-[9/16] rounded-[26px] overflow-hidden bg-[#1F1F1F] text-left transition-[filter,opacity,transform] duration-300 lg:group-hover/row:blur-[3px] lg:group-hover/row:opacity-60 lg:hover:!blur-none lg:hover:!opacity-100 lg:hover:-translate-y-1.5"
+        className="relative block w-full aspect-[9/16] rounded-card overflow-hidden bg-ng-charcoal text-left transition-[filter,opacity,transform] duration-300 lg:group-hover/row:blur-[3px] lg:group-hover/row:opacity-60 lg:hover:!blur-none lg:hover:!opacity-100 lg:hover:-translate-y-1.5"
       >
         {playable ? (
           <video
@@ -89,23 +89,23 @@ function Tile({ item, onOpen }: { item: T; onOpen: () => void }) {
         )}
 
         {/* Tag chip */}
-        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF2] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#1F1F1F]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FF4B00]" aria-hidden="true" />
+        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ng-offwhite px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-ng-charcoal">
+          <span className="w-1.5 h-1.5 rounded-full bg-ng-orange" aria-hidden="true" />
           <Fill text={item.category} />
         </span>
 
         {/* Info panel inset at the bottom */}
-        <figcaption className="absolute left-2.5 right-2.5 bottom-2.5 rounded-[18px] bg-[#FFFDF2] px-4 py-3.5 flex items-end justify-between gap-3">
+        <figcaption className="absolute left-2.5 right-2.5 bottom-2.5 rounded-panel bg-ng-offwhite px-4 py-3.5 flex items-end justify-between gap-3">
           <span className="min-w-0">
-            <span className="block text-[15px] font-extrabold leading-snug text-[#1F1F1F]">
+            <span className="block text-base font-extrabold leading-snug text-ng-charcoal">
               <Fill text={item.result} />
             </span>
-            <span className="mt-1 block truncate text-[11px] font-semibold text-[#1F1F1F]/55">
+            <span className="mt-1 block truncate text-xs font-semibold text-ng-charcoal/55">
               <Fill text={item.founder} /> · <Fill text={item.brand} />
             </span>
           </span>
           {playable && (
-            <span className="w-8 h-8 shrink-0 rounded-full bg-[#FF4B00] text-white flex items-center justify-center">
+            <span className="w-8 h-8 shrink-0 rounded-full bg-ng-orange text-white flex items-center justify-center">
               <Play className="w-3.5 h-3.5 translate-x-[1px]" fill="currentColor" />
             </span>
           )}
@@ -184,7 +184,7 @@ export default function VideoTestimonials() {
   }, []);
 
   return (
-    <section id="voices" className="relative bg-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
+    <section id="voices" className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="In their words"

@@ -6,15 +6,15 @@ import { Counter, Fill, FitButton, GhostButton, Hi } from "../ui";
 
 export default function HookOsEdge() {
   return (
-    <section id="hook-os" data-marker className="relative bg-[#1F1F1F] text-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
+    <section id="hook-os" data-marker className="relative bg-ng-charcoal text-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-7">
-            <p className="font-serif italic text-xl sm:text-2xl text-[#FF4B00] leading-none mb-4">Our edge · Built by an ISB-backed team</p>
-            <h2 className="font-display font-black uppercase tracking-tight leading-[0.92] text-4xl sm:text-6xl lg:text-7xl">
+            <p className="font-serif italic text-xl sm:text-2xl text-ng-orange leading-none mb-4">Our edge · Built by an ISB-backed team</p>
+            <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.92] text-4xl sm:text-6xl lg:text-7xl">
               Most agencies guess what will work. <Hi>We start from ads that already did.</Hi>
             </h2>
-            <p className="mt-6 text-base sm:text-lg font-medium leading-relaxed text-[#FFFDF2]/75 max-w-2xl">
+            <p className="mt-6 text-base sm:text-lg font-medium leading-relaxed text-ng-offwhite/75 max-w-2xl">
               Hook OS is the system we built to make ads at the speed they die. Every brief starts from a library of
               15,000+ winning ads, ads we&rsquo;ve run and ads we&rsquo;ve reverse-engineered, broken down into the hooks,
               angles and formats that made them work. FASCINATE turns that library into creative for your brand, tested
@@ -30,14 +30,14 @@ export default function HookOsEdge() {
 
           {/* Typographic: the number is the visual */}
           <div className="lg:col-span-5">
-            <div className="font-display font-black text-[#FF4B00] leading-[0.85] tracking-tighter text-[clamp(4.5rem,11vw,10rem)] lg:text-[clamp(5rem,9vw,9.5rem)]">
+            <div className="font-display font-extrabold text-ng-orange leading-[0.85] tracking-tighter text-[clamp(4.5rem,11vw,10rem)] lg:text-[clamp(5rem,9vw,9.5rem)]">
               <Counter to={15000} />
             </div>
-            <div className="mt-6 pt-5 border-t border-[#FFFDF2]/20 flex items-baseline justify-between gap-6">
-              <p className="text-sm sm:text-base font-bold uppercase tracking-[0.16em] text-[#FFFDF2]/80 max-w-[22rem] leading-snug">
+            <div className="mt-6 pt-5 border-t border-ng-offwhite/20 flex items-baseline justify-between gap-6">
+              <p className="text-sm sm:text-base font-bold uppercase tracking-[0.18em] text-ng-offwhite/80 max-w-[22rem] leading-snug">
                 Winning ads with proven spend behind them
               </p>
-              <span className="font-serif italic text-lg text-[#FFFDF2]/50 shrink-0">Since 2022</span>
+              <span className="font-serif italic text-lg text-ng-offwhite/50 shrink-0">Since 2022</span>
             </div>
           </div>
         </div>
@@ -46,17 +46,17 @@ export default function HookOsEdge() {
           <Fascinate dark line="Every ad we make is scored against all nine before it goes live." />
         </div>
 
-        <dl className="mt-14 grid grid-cols-1 sm:grid-cols-3 border-t border-[#FFFDF2]/15">
+        <dl className="mt-14 grid grid-cols-1 sm:grid-cols-3 border-t border-ng-offwhite/15">
           {[
             { v: HOOK_OS_PROOF.adsShipped, l: "ads shipped through Hook OS" },
             { v: HOOK_OS_PROOF.beatAveragePct, l: "of tested ads beat the account average" },
             { v: HOOK_OS_PROOF.daysBriefToLive, l: "days from brief to live" },
           ].map((s) => (
-            <div key={s.l} className="pt-6 pb-2 sm:pr-6 sm:[&:not(:first-child)]:pl-6 sm:[&:not(:first-child)]:border-l border-[#FFFDF2]/15">
-              <dd className="font-display font-black text-5xl text-[#FFFDF2] leading-none">
+            <div key={s.l} className="pt-6 pb-2 sm:pr-6 sm:[&:not(:first-child)]:pl-6 sm:[&:not(:first-child)]:border-l border-ng-offwhite/15">
+              <dd className="font-display font-extrabold text-5xl text-ng-offwhite leading-none">
                 <Fill text={s.v} />
               </dd>
-              <dt className="mt-2 text-sm font-semibold text-[#FFFDF2]/65">{s.l}</dt>
+              <dt className="mt-2 text-sm font-semibold text-ng-offwhite/65">{s.l}</dt>
             </div>
           ))}
         </dl>

@@ -36,20 +36,20 @@ export default function Header({ page }: { page: PageKey }) {
       <header className="fixed top-0 left-0 right-0 z-50">
         {/* Top bar: collapses once the page scrolls */}
         <div
-          className={`bg-[#1F1F1F] text-[#FFFDF2] overflow-hidden transition-[max-height] duration-300 ${
+          className={`bg-ng-charcoal text-ng-offwhite overflow-hidden transition-[max-height] duration-300 ${
             scrolled ? "max-h-0" : "max-h-12"
           }`}
         >
-          <div className="max-w-7xl mx-auto px-6 sm:px-10 py-2 flex items-center justify-center gap-x-3 text-[11px] sm:text-xs font-bold tracking-wide whitespace-nowrap">
+          <div className="max-w-7xl mx-auto px-6 sm:px-10 py-2 flex items-center justify-center gap-x-3 text-xs font-bold tracking-wide whitespace-nowrap">
             <span>Since 2022</span>
-            <span className="text-[#FF4B00]" aria-hidden="true">·</span>
+            <span className="text-ng-orange" aria-hidden="true">·</span>
             <span className="hidden sm:inline">
               <Fill text={STATS.brandsGrown} /> brands grown
             </span>
-            <span className="hidden sm:inline text-[#FF4B00]" aria-hidden="true">·</span>
+            <span className="hidden sm:inline text-ng-orange" aria-hidden="true">·</span>
             <span>Backed by ISB</span>
-            <span className="text-[#FF4B00]" aria-hidden="true">·</span>
-            <SmartLink href={resultsHref} className="inline-flex items-center gap-1 underline underline-offset-4 decoration-[#FF4B00] hover:text-[#FF4B00]">
+            <span className="text-ng-orange" aria-hidden="true">·</span>
+            <SmartLink href={resultsHref} className="inline-flex items-center gap-1 underline underline-offset-4 decoration-ng-orange hover:text-ng-orange">
               See results <ArrowRight className="w-3 h-3" />
             </SmartLink>
           </div>
@@ -58,7 +58,7 @@ export default function Header({ page }: { page: PageKey }) {
         <div
           className={`px-6 sm:px-10 transition-all duration-300 ${
             scrolled
-              ? "py-2.5 bg-[#FCF5CD]/85 backdrop-blur-md border-b border-[#1F1F1F]/10 shadow-[0_4px_20px_rgba(31,31,31,0.06)]"
+              ? "py-2.5 bg-ng-cream/85 backdrop-blur-md border-b border-ng-charcoal/10 shadow-[0_4px_20px_rgba(31,31,31,0.06)]"
               : "py-4 sm:py-5 bg-transparent border-b border-transparent"
           }`}
         >
@@ -72,8 +72,8 @@ export default function Header({ page }: { page: PageKey }) {
                   aria-current={l.active ? "page" : undefined}
                   className={`px-4 xl:px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-xs border transition-all duration-150 ${
                     l.active
-                      ? "bg-[#1F1F1F] text-[#FFFDF2] border-[#1F1F1F]"
-                      : "bg-white text-[#1F1F1F] hover:text-[#FF4B00] border-[#1F1F1F]/10 hover:border-[#1F1F1F]/30"
+                      ? "bg-ng-charcoal text-ng-offwhite border-ng-charcoal"
+                      : "bg-white text-ng-charcoal hover:text-ng-orange border-ng-charcoal/10 hover:border-ng-charcoal/30"
                   }`}
                 >
                   {l.label}
@@ -82,7 +82,7 @@ export default function Header({ page }: { page: PageKey }) {
             </nav>
 
             {/* Centre: wordmark */}
-            <SmartLink href={page === "main" ? "#top" : "/"} className="flex items-center group focus:outline-hidden" aria-label="NorthGauge home">
+            <SmartLink href={page === "main" ? "#top" : "/"} className="flex items-center group" aria-label="NorthGauge home">
               <div
                 className={`relative transition-all ${
                   scrolled ? "h-9 w-36 sm:h-10 sm:w-40" : "h-10 w-40 sm:h-12 sm:w-48"
@@ -102,7 +102,7 @@ export default function Header({ page }: { page: PageKey }) {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 rounded-full bg-white border border-[#1F1F1F]/15 text-[#1F1F1F]"
+                className="lg:hidden p-2 rounded-full bg-white border border-ng-charcoal/15 text-ng-charcoal"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-menu"

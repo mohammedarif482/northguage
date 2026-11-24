@@ -44,9 +44,9 @@ const sample = [
   { ad: "Ad C", verdict: "Kill", bars: [0.65, 0.4, 0.7, 0.15], lesson: "Discount-first messaging trains the wrong buyer" },
 ];
 const verdictTone: Record<string, string> = {
-  Scale: "bg-[#FF4B00] text-[#FFFDF2]",
-  Iterate: "bg-[#FFC83D] text-[#1F1F1F]",
-  Kill: "bg-[#1F1F1F] text-[#FFFDF2]",
+  Scale: "bg-ng-orange text-ng-offwhite",
+  Iterate: "bg-ng-sun text-ng-charcoal",
+  Kill: "bg-ng-charcoal text-ng-offwhite",
 };
 
 export function Scorecard() {
@@ -70,7 +70,7 @@ export function Scorecard() {
   }, []);
 
   return (
-    <section id="scorecard" data-marker className="relative bg-[#1F1F1F] text-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
+    <section id="scorecard" data-marker className="relative bg-ng-charcoal text-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           dark
@@ -85,19 +85,19 @@ export function Scorecard() {
         />
 
         {/* Metric table */}
-        <div className="rounded-[28px] bg-[#FFFDF2] text-[#1F1F1F] overflow-hidden">
-          <div className="hidden md:grid grid-cols-12 gap-4 px-7 py-4 bg-[#FCF5CD] text-[11px] font-bold uppercase tracking-[0.16em] text-[#1F1F1F]/65">
+        <div className="rounded-card bg-ng-offwhite text-ng-charcoal overflow-hidden">
+          <div className="hidden md:grid grid-cols-12 gap-4 px-7 py-4 bg-ng-cream text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/65">
             <span className="col-span-3">Metric</span>
             <span className="col-span-4">What it really measures</span>
             <span className="col-span-2">Our starting line</span>
             <span className="col-span-3">Below it, we…</span>
           </div>
-          <ul className="divide-y divide-[#1F1F1F]/10">
+          <ul className="divide-y divide-ng-charcoal/10">
             {metrics.map((r) => (
               <li key={r.m} className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 px-6 sm:px-7 py-5 items-start">
                 <span className="md:col-span-3 font-extrabold text-lg">{r.m}</span>
-                <span className="md:col-span-4 text-sm text-[#1F1F1F]/70 leading-relaxed">{r.what}</span>
-                <span className="md:col-span-2 font-display font-black text-xl text-[#FF4B00]">
+                <span className="md:col-span-4 text-sm text-ng-charcoal/70 leading-relaxed">{r.what}</span>
+                <span className="md:col-span-2 font-display font-extrabold text-xl text-ng-orange">
                   <Fill text={r.line} />
                 </span>
                 <span className="md:col-span-3 text-sm font-semibold leading-relaxed">{r.below}</span>
@@ -105,19 +105,19 @@ export function Scorecard() {
             ))}
           </ul>
         </div>
-        <p className="mt-4 text-sm text-[#FFFDF2]/60">Starting lines are recalibrated to your account in week one.</p>
+        <p className="mt-4 text-sm text-ng-offwhite/60">Starting lines are recalibrated to your account in week one.</p>
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Pattern cards */}
           <div className="lg:col-span-6">
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFFDF2]/60 mb-4">Read the pattern</h3>
+            <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-ng-offwhite/60 mb-4">Read the pattern</h3>
             <ul className="space-y-3">
               {patterns.map((p) => (
-                <li key={p.p} className="rounded-2xl border border-[#FFFDF2]/12 bg-[#FFFDF2]/[0.04] p-5">
+                <li key={p.p} className="rounded-2xl border border-ng-offwhite/12 bg-ng-offwhite/[0.04] p-5">
                   <p className="font-extrabold text-base">
-                    {p.p}: <span className="font-medium text-[#FFFDF2]/70">{p.d}</span>
+                    {p.p}: <span className="font-medium text-ng-offwhite/70">{p.d}</span>
                   </p>
-                  <p className="mt-1.5 inline-flex items-center gap-2 text-sm font-bold text-[#FF4B00]">
+                  <p className="mt-1.5 inline-flex items-center gap-2 text-sm font-bold text-ng-orange">
                     <ArrowRight className="w-4 h-4" /> {p.fix}
                   </p>
                 </li>
@@ -128,28 +128,28 @@ export function Scorecard() {
           {/* Sample scorecard */}
           <div className="lg:col-span-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFFDF2]/60">Sample scorecard</h3>
-              <span className="ng-sticker bg-[#FFFDF2]/10 text-[#FFFDF2] shadow-none text-[10px]">Illustrative</span>
+              <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-ng-offwhite/60">Sample scorecard</h3>
+              <span className="ng-sticker bg-ng-offwhite/10 text-ng-offwhite shadow-none text-xs">Illustrative</span>
             </div>
             <div ref={sampleRef} className="space-y-3">
               {sample.map((s) => (
-                <article key={s.ad} className="rounded-2xl bg-[#FFFDF2] text-[#1F1F1F] p-5">
+                <article key={s.ad} className="rounded-2xl bg-ng-offwhite text-ng-charcoal p-5">
                   <div className="flex items-center justify-between mb-4">
                     <span className="font-extrabold">{s.ad}</span>
-                    <span className={`px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${verdictTone[s.verdict]}`}>{s.verdict}</span>
+                    <span className={`px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${verdictTone[s.verdict]}`}>{s.verdict}</span>
                   </div>
                   <dl className="grid grid-cols-4 gap-3" aria-hidden="true">
                     {["Hook", "Hold", "CTR", "Cost/purchase"].map((label, i) => (
                       <div key={label}>
-                        <dt className="text-[10px] font-bold uppercase tracking-wider text-[#1F1F1F]/55 mb-1.5 truncate">{label}</dt>
-                        <dd className="h-2 rounded-full bg-[#1F1F1F]/10 overflow-hidden">
-                          <span data-bar className={`block h-full rounded-full ${s.verdict === "Kill" && i === 3 ? "bg-[#1F1F1F]" : "bg-[#FF4B00]"}`} style={{ width: `${s.bars[i] * 100}%` }} />
+                        <dt className="text-xs font-bold uppercase tracking-wider text-ng-charcoal/55 mb-1.5 truncate">{label}</dt>
+                        <dd className="h-2 rounded-full bg-ng-charcoal/10 overflow-hidden">
+                          <span data-bar className={`block h-full rounded-full ${s.verdict === "Kill" && i === 3 ? "bg-ng-charcoal" : "bg-ng-orange"}`} style={{ width: `${s.bars[i] * 100}%` }} />
                         </dd>
                       </div>
                     ))}
                   </dl>
                   <p className="mt-4 flex items-start gap-2 text-sm font-semibold">
-                    <Check className="w-4 h-4 text-[#FF4B00] mt-0.5 shrink-0" strokeWidth={3} />
+                    <Check className="w-4 h-4 text-ng-orange mt-0.5 shrink-0" strokeWidth={3} />
                     {s.lesson}
                   </p>
                 </article>
@@ -166,7 +166,7 @@ export function Scorecard() {
 
 export function InAtCost() {
   return (
-    <section id="costs" data-marker className="relative bg-[#FCF5CD] py-24 sm:py-32">
+    <section id="costs" data-marker className="relative bg-ng-cream py-24 sm:py-32">
       <div className="max-w-6xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="What's in, what's at cost"
@@ -179,28 +179,28 @@ export function InAtCost() {
           className="mb-12"
         />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="rounded-[28px] bg-[#FFFDF2] p-7 sm:p-9">
-            <h3 className="font-display font-black uppercase text-3xl tracking-tight leading-none mb-6">Included in your fee</h3>
+          <div className="rounded-card bg-ng-offwhite p-7 sm:p-9">
+            <h3 className="font-display font-extrabold uppercase text-3xl tracking-tight leading-none mb-6">Included in your fee</h3>
             <ul className="space-y-3">
               {["Static ad variants", "Edits and cut-downs of existing footage", "Creative direction and briefs", "Testing plan and weekly scorecard"].map((x) => (
                 <li key={x} className="flex items-start gap-2.5 font-semibold">
-                  <Check className="w-4 h-4 mt-1 text-[#FF4B00] shrink-0" strokeWidth={3} />
+                  <Check className="w-4 h-4 mt-1 text-ng-orange shrink-0" strokeWidth={3} />
                   {x}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-[28px] bg-[#1F1F1F] text-[#FFFDF2] p-7 sm:p-9">
-            <h3 className="font-display font-black uppercase text-3xl tracking-tight leading-none mb-6">Billed at cost, shown on the invoice</h3>
+          <div className="rounded-card bg-ng-charcoal text-ng-offwhite p-7 sm:p-9">
+            <h3 className="font-display font-extrabold uppercase text-3xl tracking-tight leading-none mb-6">Billed at cost, shown on the invoice</h3>
             <ul className="space-y-3">
               {["Shoot days", "UGC creator fees", "Influencer fees"].map((x) => (
                 <li key={x} className="flex items-start gap-2.5 font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF4B00] mt-2.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-ng-orange mt-2.5 shrink-0" />
                   {x}
                 </li>
               ))}
             </ul>
-            <p className="mt-6 pt-5 border-t border-[#FFFDF2]/15 font-extrabold text-[#FF4B00]">Nothing else. If it isn&rsquo;t listed, it&rsquo;s included.</p>
+            <p className="mt-6 pt-5 border-t border-ng-offwhite/15 font-extrabold text-ng-orange">Nothing else. If it isn&rsquo;t listed, it&rsquo;s included.</p>
           </div>
         </div>
       </div>

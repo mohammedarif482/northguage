@@ -7,7 +7,7 @@ function Cell({ name }: { name: string }) {
   const base = "shrink-0 h-20 sm:h-24 w-44 sm:w-52 mx-2 rounded-2xl flex items-center justify-center px-4";
   if (/\.(svg|png|webp|jpg)$/i.test(name)) {
     return (
-      <div className={`${base} bg-[#FFFDF2]`}>
+      <div className={`${base} bg-ng-offwhite`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={name} alt="" loading="lazy" className="max-h-10 max-w-[80%] object-contain grayscale hover:grayscale-0 transition" />
       </div>
@@ -15,14 +15,14 @@ function Cell({ name }: { name: string }) {
   }
   if (name === "[Logo]") {
     return (
-      <div className={`${base} border-2 border-dashed border-[#1F1F1F]/15 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1F1F1F]/35`}>
+      <div className={`${base} border-2 border-dashed border-ng-charcoal/15 text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/35`}>
         [Logo]
       </div>
     );
   }
   return (
-    <div className={`${base} bg-[#FFFDF2]`}>
-      <span className="text-base sm:text-lg font-extrabold tracking-[0.16em] uppercase text-[#8C8579] hover:text-[#1F1F1F] transition-colors text-center leading-tight">
+    <div className={`${base} bg-ng-offwhite`}>
+      <span className="text-base sm:text-lg font-extrabold tracking-[0.18em] uppercase text-ng-muted hover:text-ng-charcoal transition-colors text-center leading-tight">
         {name}
       </span>
     </div>
@@ -33,12 +33,12 @@ function Cell({ name }: { name: string }) {
 export default function LogoRows({ stats = false }: { stats?: boolean }) {
   const anim = ["animate-marquee-slow", "animate-marquee-rev", "animate-marquee-slower"];
   return (
-    <section id="brands" className="relative bg-[#FCF5CD] py-20 sm:py-28 overflow-hidden">
+    <section id="brands" className="relative bg-ng-cream py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 sm:mb-14">
-        <h2 className="font-display font-black uppercase text-3xl sm:text-5xl tracking-tight leading-[0.92]">
-          Brands we&rsquo;ve grown <span className="text-[#FF4B00]">since 2022</span>
+        <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl tracking-tight leading-[0.92]">
+          Brands we&rsquo;ve grown <span className="text-ng-orange">since 2022</span>
         </h2>
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1F1F1F]/60 sm:text-right">Backed by ISB · I-Venture Immersive</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/60 sm:text-right">Backed by ISB · I-Venture Immersive</p>
       </div>
 
       <div
@@ -61,7 +61,7 @@ export default function LogoRows({ stats = false }: { stats?: boolean }) {
 
       {stats && (
         <div className="max-w-7xl mx-auto px-6 sm:px-10 mt-14 sm:mt-20">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 border-t border-[#1F1F1F]/12">
+          <dl className="grid grid-cols-2 lg:grid-cols-4 border-t border-ng-charcoal/12">
             {[
               { v: STATS.brandsGrown, l: "Brands grown" },
               { v: STATS.adSpend, l: "Ad spend managed" },
@@ -70,12 +70,12 @@ export default function LogoRows({ stats = false }: { stats?: boolean }) {
             ].map((s, i) => (
               <div
                 key={s.l}
-                className={`pt-8 pb-2 pr-4 ${i % 2 === 1 ? "pl-6 border-l border-[#1F1F1F]/12" : ""} ${i === 2 ? "lg:pl-6 lg:border-l lg:border-[#1F1F1F]/12" : ""}`}
+                className={`pt-8 pb-2 pr-4 ${i % 2 === 1 ? "pl-6 border-l border-ng-charcoal/12" : ""} ${i === 2 ? "lg:pl-6 lg:border-l lg:border-ng-charcoal/12" : ""}`}
               >
-                <dd className="font-display font-black text-5xl sm:text-6xl lg:text-7xl text-[#FF4B00] tracking-tight leading-none">
+                <dd className="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl text-ng-orange tracking-tight leading-none">
                   <D v={s.v} />
                 </dd>
-                <dt className="mt-3 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-[#1F1F1F]/75">{s.l}</dt>
+                <dt className="mt-3 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-ng-charcoal/75">{s.l}</dt>
               </div>
             ))}
           </dl>

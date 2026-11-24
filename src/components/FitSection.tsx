@@ -111,7 +111,7 @@ export default function FitSection() {
   }, []);
 
   return (
-    <section id="fit" data-marker className="relative bg-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
+    <section id="fit" data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-6">
@@ -128,7 +128,7 @@ export default function FitSection() {
               {["Beauty and personal care", "Health and nutrition", "Fashion"].map((p, i) => (
                 <li
                   key={p}
-                  className={`ng-sticker shadow-none ${i === 0 ? "bg-[#FF4B00] text-[#FFFDF2]" : i === 1 ? "bg-[#1F1F1F] text-[#FFFDF2]" : "bg-[#FCF5CD] text-[#1F1F1F]"}`}
+                  className={`ng-sticker shadow-none ${i === 0 ? "bg-ng-orange text-ng-offwhite" : i === 1 ? "bg-ng-charcoal text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"}`}
                 >
                   {p}
                 </li>
@@ -138,7 +138,7 @@ export default function FitSection() {
 
           {/* Spend gauge: India and Global zones are separate groups, shown by region */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-[28px] bg-[#FCF5CD] p-6 sm:p-8 shadow-[0_24px_60px_-24px_rgba(31,31,31,0.3)]">
+            <div className="relative rounded-card bg-ng-cream p-6 sm:p-8 shadow-card">
               <svg ref={dialRef} viewBox="-95 0 590 250" className="w-full h-auto" role="img" aria-labelledby={titleId}>
                 <title id={titleId}>Monthly ad spend gauge: the needle sits in the orange Fit zone</title>
                 <ZoneGroup zones={GLOBAL} className="r-usd" />
@@ -149,18 +149,18 @@ export default function FitSection() {
                 <circle cx={CX} cy={CY} r="16" fill="#1F1F1F" />
                 <circle cx={CX} cy={CY} r="6" fill="#FF4B00" />
               </svg>
-              <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-[#1F1F1F]/65 -mt-2">Monthly ad spend</p>
+              <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/65 -mt-2">Monthly ad spend</p>
             </div>
           </div>
         </div>
 
         <div className="mt-14 sm:mt-20 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          <div className="rounded-[28px] bg-[#FF4B00] text-[#FFFDF2] p-7 sm:p-10">
-            <h3 className="font-display font-black uppercase text-3xl sm:text-4xl tracking-tight leading-none mb-6">We are a fit if</h3>
+          <div className="rounded-card bg-ng-orange text-ng-offwhite p-7 sm:p-10">
+            <h3 className="font-display font-extrabold uppercase text-3xl sm:text-4xl tracking-tight leading-none mb-6">We are a fit if</h3>
             <ul className="space-y-4">
               {fitIf.map((t) => (
                 <li key={t} className="flex gap-3 text-base sm:text-lg font-semibold leading-snug">
-                  <span className="w-6 h-6 rounded-full bg-[#1F1F1F] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-full bg-ng-charcoal flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3.5 h-3.5" strokeWidth={3} />
                   </span>
                   {t}
@@ -168,12 +168,12 @@ export default function FitSection() {
               ))}
             </ul>
           </div>
-          <div className="rounded-[28px] bg-[#FFFDF2] border-2 border-[#1F1F1F]/12 p-7 sm:p-10">
-            <h3 className="font-display font-black uppercase text-3xl sm:text-4xl tracking-tight leading-none mb-6">We are not for you if</h3>
+          <div className="rounded-card bg-ng-offwhite border-2 border-ng-charcoal/12 p-7 sm:p-10">
+            <h3 className="font-display font-extrabold uppercase text-3xl sm:text-4xl tracking-tight leading-none mb-6">We are not for you if</h3>
             <ul className="space-y-4">
               {notIf.map((t) => (
-                <li key={t} className="flex gap-3 text-base sm:text-lg font-semibold leading-snug text-[#1F1F1F]/80">
-                  <span className="w-6 h-6 rounded-full bg-[#1F1F1F]/10 flex items-center justify-center shrink-0 mt-0.5">
+                <li key={t} className="flex gap-3 text-base sm:text-lg font-semibold leading-snug text-ng-charcoal/80">
+                  <span className="w-6 h-6 rounded-full bg-ng-charcoal/10 flex items-center justify-center shrink-0 mt-0.5">
                     <X className="w-3.5 h-3.5" strokeWidth={3} />
                   </span>
                   {t}

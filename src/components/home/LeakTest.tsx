@@ -58,8 +58,8 @@ const LEAK: Record<string, { title: string; fixes: string[]; bg: string; ink: st
       "Work out break-even ROAS per hero SKU with the calculator below.",
       "Judge campaigns on blended revenue over total ad spend for 14 days, not on in-platform ROAS.",
     ],
-    bg: "bg-[#FF4B00]",
-    ink: "text-[#FFFDF2]",
+    bg: "bg-ng-orange",
+    ink: "text-ng-offwhite",
   },
   creative: {
     title: "Your leak is creative fatigue.",
@@ -68,8 +68,8 @@ const LEAK: Record<string, { title: string; fixes: string[]; bg: string; ink: st
       "Ship 4 new hooks on your best-performing angle this week: same body, new first 3 seconds.",
       "Kill any ad with frequency above 3 and falling CTR, instead of raising its budget.",
     ],
-    bg: "bg-[#FFC83D]",
-    ink: "text-[#1F1F1F]",
+    bg: "bg-ng-sun",
+    ink: "text-ng-charcoal",
   },
   scale: {
     title: "Your leak is how you scale.",
@@ -78,8 +78,8 @@ const LEAK: Record<string, { title: string; fixes: string[]; bg: string; ink: st
       "Separate testing and scaling campaigns so new creative is not starved by old winners.",
       "Set a contribution-margin floor per campaign and pull spend from anything below it for 7 days.",
     ],
-    bg: "bg-[#B9A6FF]",
-    ink: "text-[#1F1F1F]",
+    bg: "bg-ng-lilac",
+    ink: "text-ng-charcoal",
   },
   retention: {
     title: "Your leak is the second order.",
@@ -88,8 +88,8 @@ const LEAK: Record<string, { title: string; fixes: string[]; bg: string; ink: st
       "Switch on a 3-step post-purchase flow: usage tip, review ask, replenishment reminder.",
       "Time a reorder nudge to the day the product usually runs out, not to a calendar.",
     ],
-    bg: "bg-[#FFFDF2]",
-    ink: "text-[#1F1F1F]",
+    bg: "bg-ng-offwhite",
+    ink: "text-ng-charcoal",
   },
 };
 /* ------------------------------------------ */
@@ -152,20 +152,20 @@ function Quiz({ region }: { region: Region }) {
             key={i}
             aria-current={i === step ? "step" : undefined}
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              i < step ? "w-10 bg-[#FF4B00]" : i === step ? "w-10 bg-[#FFFDF2]" : "w-6 bg-[#FFFDF2]/20"
+              i < step ? "w-10 bg-ng-orange" : i === step ? "w-10 bg-ng-offwhite" : "w-6 bg-ng-offwhite/20"
             }`}
           />
         ))}
-        <li className="ml-3 text-xs font-bold uppercase tracking-wider text-[#FFFDF2]/60">
+        <li className="ml-3 text-xs font-bold uppercase tracking-wider text-ng-offwhite/60">
           {done ? "Your diagnosis" : `Question ${step + 1} of ${Q.length}`}
         </li>
       </ol>
 
       {done && (
         <div ref={hookRef} aria-hidden="true" className="absolute -top-28 right-10 z-20 flex flex-col items-center pointer-events-none">
-          <div className="w-[2px] h-20 bg-[#FFFDF2]/60" />
+          <div className="w-[2px] h-20 bg-ng-offwhite/60" />
           <div
-            className="w-10 aspect-[203.66/357.03] bg-[#FFFDF2] -mt-1"
+            className="w-10 aspect-[203.66/357.03] bg-ng-offwhite -mt-1"
             style={{
               maskImage: "url(/northgauge-hook.svg)",
               WebkitMaskImage: "url(/northgauge-hook.svg)",
@@ -182,17 +182,17 @@ function Quiz({ region }: { region: Region }) {
         ref={cardRef}
         key={step}
         aria-live="polite"
-        className={`relative rounded-[28px] p-7 sm:p-10 shadow-2xl ${done ? `${leak.bg} ${leak.ink}` : "bg-[#FFFDF2] text-[#1F1F1F]"}`}
+        className={`relative rounded-card p-7 sm:p-10 shadow-2xl ${done ? `${leak.bg} ${leak.ink}` : "bg-ng-offwhite text-ng-charcoal"}`}
       >
         {!done ? (
           <>
             <div className="flex items-center justify-between mb-6 min-h-5">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#1F1F1F]/60">Question {step + 1}</span>
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/60">Question {step + 1}</span>
               {step > 0 && (
                 <button
                   type="button"
                   onClick={() => setStep(step - 1)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1F1F1F]/60 hover:text-[#FF4B00]"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ng-charcoal/60 hover:text-ng-orange"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" /> Back
                 </button>
@@ -205,8 +205,8 @@ function Quiz({ region }: { region: Region }) {
                   key={o[0]}
                   type="button"
                   onClick={() => choose(o)}
-                  className={`text-left px-5 py-4 rounded-2xl border-2 text-base font-bold transition-all duration-150 hover:-translate-y-0.5 hover:border-[#FF4B00] hover:bg-[#FCF5CD] focus-visible:outline-2 focus-visible:outline-[#FF4B00] ${
-                    answers[step]?.label === o[0] ? "border-[#FF4B00] bg-[#FCF5CD]" : "border-[#1F1F1F]/12 bg-white"
+                  className={`text-left px-5 py-4 rounded-2xl border-2 text-base font-bold transition-all duration-150 hover:-translate-y-0.5 hover:border-ng-orange hover:bg-ng-cream focus-visible:outline-2 focus-visible:outline-ng-orange ${
+                    answers[step]?.label === o[0] ? "border-ng-orange bg-ng-cream" : "border-ng-charcoal/12 bg-white"
                   }`}
                 >
                   {o[0]}
@@ -216,8 +216,8 @@ function Quiz({ region }: { region: Region }) {
           </>
         ) : (
           <>
-            <span className="ng-sticker bg-[#1F1F1F] text-[#FFFDF2] -rotate-3 mb-5">Your diagnosis</span>
-            <h3 className="font-display font-black uppercase text-4xl sm:text-6xl tracking-tight leading-[0.9] mb-6">{leak.title}</h3>
+            <span className="ng-sticker bg-ng-charcoal text-ng-offwhite -rotate-3 mb-5">Your diagnosis</span>
+            <h3 className="font-display font-extrabold uppercase text-4xl sm:text-6xl tracking-tight leading-[0.9] mb-6">{leak.title}</h3>
             <ol className="space-y-3 mb-6">
               {leak.fixes.map((f, i) => (
                 <li key={f} className="flex gap-3 text-sm sm:text-base font-semibold">
@@ -251,10 +251,10 @@ function Quiz({ region }: { region: Region }) {
 export default function LeakTest() {
   const region = useRegion();
   return (
-    <section id="leak-test" data-marker className="relative bg-[#1F1F1F] text-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
+    <section id="leak-test" data-marker className="relative bg-ng-charcoal text-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div
         aria-hidden="true"
-        className="absolute -bottom-6 left-1/2 -translate-x-1/2 font-display font-black uppercase leading-none text-[22vw] tracking-tighter text-transparent pointer-events-none select-none whitespace-nowrap"
+        className="absolute -bottom-6 left-1/2 -translate-x-1/2 font-display font-extrabold uppercase leading-none text-[22vw] tracking-tighter text-transparent pointer-events-none select-none whitespace-nowrap"
         style={{ WebkitTextStroke: "1.5px rgba(255,253,242,0.08)" }}
       >
         Margin
@@ -262,11 +262,11 @@ export default function LeakTest() {
 
       <div className="relative max-w-7xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div className="lg:col-span-5">
-          <p className="font-serif italic text-xl sm:text-2xl text-[#FF4B00] leading-none mb-4">Free · 30 seconds</p>
-          <h2 className="font-display font-black uppercase text-5xl sm:text-7xl tracking-tight leading-[0.9] mb-6">
+          <p className="font-serif italic text-xl sm:text-2xl text-ng-orange leading-none mb-4">Free · 30 seconds</p>
+          <h2 className="font-display font-extrabold uppercase text-5xl sm:text-7xl tracking-tight leading-[0.9] mb-6">
             Where is your <Hi>margin leaking?</Hi>
           </h2>
-          <p className="text-base sm:text-lg text-[#FFFDF2]/75 font-medium max-w-md">
+          <p className="text-base sm:text-lg text-ng-offwhite/75 font-medium max-w-md">
             Three questions. You get a diagnosis and three fixes you can run this week, whether or not you ever speak to us.
           </p>
         </div>

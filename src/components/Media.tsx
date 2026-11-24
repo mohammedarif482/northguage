@@ -41,7 +41,7 @@ export default function Media({
   if (isVideo(item.src)) {
     return (
       <video
-        className={`${box} w-full object-cover rounded-2xl bg-[#1F1F1F]`}
+        className={`${box} w-full object-cover rounded-2xl bg-ng-charcoal`}
         src={item.src}
         poster={item.poster || undefined}
         muted

@@ -42,8 +42,8 @@ function Donut({ title, data, preview, colours }: { title: string; data: Row[]; 
   }, [C]);
 
   return (
-    <figure className="rounded-[28px] bg-[#FFFDF2] p-7 sm:p-10 shadow-[0_24px_60px_-24px_rgba(31,31,31,0.3)]">
-      <figcaption className="text-xs font-bold uppercase tracking-[0.18em] text-[#1F1F1F]/65 mb-6">{title}</figcaption>
+    <figure className="rounded-card bg-ng-offwhite p-7 sm:p-10 shadow-card">
+      <figcaption className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/65 mb-6">{title}</figcaption>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-center">
         <div className="relative w-full max-w-[240px] mx-auto aspect-square">
           <svg ref={ref} viewBox="0 0 180 180" className="w-full h-full -rotate-90" aria-hidden="true">
@@ -62,19 +62,19 @@ function Donut({ title, data, preview, colours }: { title: string; data: Row[]; 
             ))}
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <b className="font-display font-black text-4xl leading-none">
+            <b className="font-display font-extrabold text-4xl leading-none">
               {filled ? vals.reduce((a, b) => a + b, 0) : <span className="ng-slot">[X]</span>}
             </b>
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#1F1F1F]/60 mt-1">brands</span>
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/60 mt-1">brands</span>
           </div>
         </div>
         <ul className="space-y-3">
           {data.map((d, i) => (
             <li key={d.label} className="flex items-start gap-3">
               <i className="w-3 h-3 rounded-full mt-1.5 shrink-0" style={{ background: colours[i] }} aria-hidden="true" />
-              <span className={`flex-1 text-sm ${d.highlight ? "font-extrabold text-[#FF4B00]" : "font-bold"}`}>
+              <span className={`flex-1 text-sm ${d.highlight ? "font-extrabold text-ng-orange" : "font-bold"}`}>
                 {d.label}
-                {d.note && <small className="block text-xs font-medium text-[#1F1F1F]/60">{d.note}</small>}
+                {d.note && <small className="block text-xs font-medium text-ng-charcoal/60">{d.note}</small>}
               </span>
               <b className="text-sm font-extrabold tabular-nums">
                 {filled ? `${Math.round((100 * (d.value as number)) / total)}%` : <span className="ng-slot">[X]%</span>}
@@ -90,7 +90,7 @@ function Donut({ title, data, preview, colours }: { title: string; data: Row[]; 
 export default function PortfolioDonuts() {
   const stageColours = STAGE.map((s, i) => (s.highlight ? "#FF4B00" : i === 0 ? "#1F1F1F" : "#B7B2A7"));
   return (
-    <section id="portfolio" className="relative bg-[#FCF5CD] py-24 sm:py-32">
+    <section id="portfolio" className="relative bg-ng-cream py-24 sm:py-32">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="Our portfolio"

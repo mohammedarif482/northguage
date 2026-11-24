@@ -10,9 +10,9 @@ export default function FeaturedCase() {
   return (
     <a
       href="#cases"
-      className="group w-full max-w-3xl flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-[22px] sm:rounded-full bg-[#1F1F1F] text-[#FFFDF2] pl-5 pr-3 py-3 text-left shadow-[0_18px_40px_-20px_rgba(31,31,31,0.6)] hover:-translate-y-0.5 transition-transform"
+      className="group w-full max-w-3xl flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-card sm:rounded-full bg-ng-charcoal text-ng-offwhite pl-5 pr-3 py-3 text-left shadow-tile hover:-translate-y-0.5 transition-transform"
     >
-      <span className="ng-sticker bg-[#FF4B00] text-[#FFFDF2] shadow-none shrink-0 self-start sm:self-auto">Featured case</span>
+      <span className="ng-sticker bg-ng-orange text-ng-offwhite shadow-none shrink-0 self-start sm:self-auto">Featured case</span>
       <span className="text-sm font-semibold leading-snug flex-1">
         <b className="font-extrabold">
           <Fill text={f.client} />
@@ -20,7 +20,7 @@ export default function FeaturedCase() {
         · <Fill text={f.category} /> · <D v={f.spend} /> monthly spend → <Fill text={f.roas} /> blended ROAS · Contribution margin{" "}
         <Fill text={f.margin} /> in <Fill text={f.months} /> months
       </span>
-      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF4B00] shrink-0 pr-2">
+      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ng-orange shrink-0 pr-2">
         Read the case <ArrowDown className="w-3.5 h-3.5 transition-transform group-hover:translate-y-0.5" />
       </span>
     </a>

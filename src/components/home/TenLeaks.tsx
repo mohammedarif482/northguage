@@ -153,14 +153,14 @@ export default function TenLeaks() {
       ref={sectionRef}
       id="leaks"
       data-marker
-      className="relative bg-[#1F1F1F] text-[#FFFDF2] overflow-hidden py-20 sm:py-24 lg:py-0 lg:h-screen lg:flex lg:flex-col lg:justify-center"
+      className="relative bg-ng-charcoal text-ng-offwhite overflow-hidden py-20 sm:py-24 lg:py-0 lg:h-screen lg:flex lg:flex-col lg:justify-center"
     >
       <div className="max-w-7xl w-full mx-auto px-6 sm:px-10">
         {/* Header: heading left, context right, kept compact so the ledger fits the pinned screen */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
           <div className="lg:col-span-7">
-            <p className="font-serif italic text-xl sm:text-2xl text-[#FF4B00] leading-none mb-4">Where the money goes</p>
-            <h2 className="font-display font-black uppercase tracking-tight leading-[0.92] text-4xl sm:text-6xl">
+            <p className="font-serif italic text-xl sm:text-2xl text-ng-orange leading-none mb-4">Where the money goes</p>
+            <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.92] text-4xl sm:text-6xl">
               Ten ways a{" "}
               <Hi>
                 <R india="₹10 lakh" global="$100k" />
@@ -168,7 +168,7 @@ export default function TenLeaks() {
               ad budget leaks.
             </h2>
           </div>
-          <p className="lg:col-span-5 text-sm sm:text-base font-medium leading-relaxed text-[#FFFDF2]/70">
+          <p className="lg:col-span-5 text-sm sm:text-base font-medium leading-relaxed text-ng-offwhite/70">
             Since 2022 we&rsquo;ve been inside D2C ad accounts across India and abroad, and the same ten leaks show up
             every time. Ask founders what blocks growth and the top answer isn&rsquo;t funding or product. It&rsquo;s
             rising CAC and ROAS that won&rsquo;t hold. Here is what&rsquo;s behind it, and what we put in writing to close
@@ -181,7 +181,7 @@ export default function TenLeaks() {
           <div className="flex gap-2">
             {BANDS.map((b) => (
               <div key={b.band} style={{ width: `${(b.leaks.length / total) * 100}%` }}>
-                <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFFDF2]/65">
+                <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-ng-offwhite/65">
                   <span className="w-2 h-2 rounded-full" style={{ background: TONE[b.band].dot }} />
                   {b.band}
                 </span>
@@ -190,7 +190,7 @@ export default function TenLeaks() {
             ))}
           </div>
           <div className="relative -mt-[3px] h-[3px] pointer-events-none">
-            <div ref={fillRef} className="absolute inset-0 rounded-full bg-[#FFFDF2]/70 origin-left" style={{ transform: "scaleX(0)" }} />
+            <div ref={fillRef} className="absolute inset-0 rounded-full bg-ng-offwhite/70 origin-left" style={{ transform: "scaleX(0)" }} />
           </div>
         </div>
         <SwipeHint dark className="lg:hidden mt-10 mb-3" />
@@ -210,7 +210,7 @@ export default function TenLeaks() {
             return (
               <article
                 key={l.n}
-                className={`group/card snap-start shrink-0 w-[80vw] sm:w-[360px] lg:w-[370px] mr-4 lg:mr-5 rounded-[28px] p-3 flex flex-col min-h-[400px] lg:min-h-0 lg:h-[min(400px,50vh)] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] transition-[transform,box-shadow,opacity] duration-300 ease-out lg:group-hover/track:opacity-60 lg:hover:!opacity-100 hover:-translate-y-2.5 hover:shadow-[0_40px_70px_-26px_rgba(0,0,0,0.85)]`}
+                className={`group/card snap-start shrink-0 w-[80vw] sm:w-[360px] lg:w-[370px] mr-4 lg:mr-5 rounded-card p-3 flex flex-col min-h-[400px] lg:min-h-0 lg:h-[min(400px,50vh)] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] transition-[transform,box-shadow,opacity] duration-300 ease-out lg:group-hover/track:opacity-60 lg:hover:!opacity-100 hover:-translate-y-2.5 hover:shadow-[0_40px_70px_-26px_rgba(0,0,0,0.85)]`}
                 style={
                   {
                     background: t.card,
@@ -224,21 +224,21 @@ export default function TenLeaks() {
               >
                 <div className="px-3 pt-2 flex items-center justify-between">
                   <span
-                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#FFFDF2]"
+                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-ng-offwhite"
                     style={{ background: t.chip }}
                   >
                     {l.band}
                   </span>
-                  <span className="font-display font-black text-3xl leading-none opacity-90 transition-transform duration-300 group-hover/card:-rotate-6 group-hover/card:scale-110">{l.n}</span>
+                  <span className="font-display font-extrabold text-3xl leading-none opacity-90 transition-transform duration-300 group-hover/card:-rotate-6 group-hover/card:scale-110">{l.n}</span>
                 </div>
-                <p className="px-3 mt-6 text-2xl sm:text-[1.7rem] font-extrabold leading-[1.15] tracking-tight">{l.quote}</p>
+                <p className="px-3 mt-6 text-2xl font-extrabold leading-[1.15] tracking-tight">{l.quote}</p>
                 <p className="px-3 mt-4 text-sm leading-relaxed" style={{ color: t.muted }}>
                   {l.what}
                 </p>
                 {/* Answer panel inset at the bottom, same system as the testimonial cards */}
-                <div className="mt-auto rounded-[20px] bg-[#1F1F1F] text-[#FFFDF2] px-4 py-4 transition-colors duration-300 group-hover/card:bg-[var(--hp)] group-hover/card:text-[var(--hp-ink)]">
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#FF4B00] mb-1.5 transition-colors duration-300 group-hover/card:text-[var(--hp-label)]">Our written answer</span>
-                  <p className="text-sm sm:text-[15px] font-semibold leading-snug">{l.answer}</p>
+                <div className="mt-auto rounded-panel bg-ng-charcoal text-ng-offwhite px-4 py-4 transition-colors duration-300 group-hover/card:bg-[var(--hp)] group-hover/card:text-[var(--hp-ink)]">
+                  <span className="block text-xs font-bold uppercase tracking-[0.18em] text-ng-orange mb-1.5 transition-colors duration-300 group-hover/card:text-[var(--hp-label)]">Our written answer</span>
+                  <p className="text-sm sm:text-base font-semibold leading-snug">{l.answer}</p>
                 </div>
               </article>
             );

@@ -43,7 +43,7 @@ export function RetentionLoop() {
   }, []);
 
   return (
-    <section id="retention" data-marker className="relative bg-[#FCF5CD] py-24 sm:py-32 overflow-hidden">
+    <section id="retention" data-marker className="relative bg-ng-cream py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div className="lg:col-span-6">
           <SectionHead
@@ -58,18 +58,18 @@ export function RetentionLoop() {
           <ol className="mt-8 space-y-4">
             {steps.map((s, i) => (
               <li key={s.b} className="flex gap-4">
-                <span className="font-serif italic text-2xl text-[#FF4B00] leading-none w-6 shrink-0">{i + 1}</span>
+                <span className="font-serif italic text-2xl text-ng-orange leading-none w-6 shrink-0">{i + 1}</span>
                 <p className="text-base sm:text-lg leading-snug">
-                  <b className="font-extrabold">{s.b}</b> <span className="text-[#1F1F1F]/75">{s.t}</span>
+                  <b className="font-extrabold">{s.b}</b> <span className="text-ng-charcoal/75">{s.t}</span>
                 </p>
               </li>
             ))}
           </ol>
-          <p className="mt-8 text-sm font-bold text-[#1F1F1F]/70">
+          <p className="mt-8 text-sm font-bold text-ng-charcoal/70">
             <Fill text={MB_RETENTION_CASE} />
           </p>
           <p className="mt-6 text-xl sm:text-2xl font-extrabold leading-snug">
-            Most agencies stop at the first order. <span className="text-[#FF4B00]">We&rsquo;re paid on what happens after it.</span>
+            Most agencies stop at the first order. <span className="text-ng-orange">We&rsquo;re paid on what happens after it.</span>
           </p>
         </div>
 
@@ -126,7 +126,7 @@ const week = [
 
 export function WeeklyRhythm() {
   return (
-    <section id="process" data-marker className="relative bg-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
+    <section id="process" data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="Our process"
@@ -142,12 +142,12 @@ export function WeeklyRhythm() {
           {week.map((d, i) => (
             <li
               key={d.day}
-              className={`shrink-0 w-[70%] sm:w-[40%] lg:w-auto snap-start rounded-[24px] p-6 flex flex-col min-h-[240px] ${
-                i === 4 ? "bg-[#FF4B00] text-[#FFFDF2]" : "bg-[#FCF5CD] text-[#1F1F1F]"
+              className={`shrink-0 w-[70%] sm:w-[40%] lg:w-auto snap-start rounded-card p-6 flex flex-col min-h-[240px] ${
+                i === 4 ? "bg-ng-orange text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"
               }`}
             >
               <span className="font-serif italic text-xl text-current opacity-80">{d.day}</span>
-              <h3 className="mt-auto font-display font-black uppercase text-2xl tracking-tight leading-[0.95]">{d.card}</h3>
+              <h3 className="mt-auto font-display font-extrabold uppercase text-2xl tracking-tight leading-[0.95]">{d.card}</h3>
               <p className="mt-3 text-sm leading-relaxed opacity-80">{d.copy}</p>
             </li>
           ))}
@@ -213,7 +213,7 @@ export function Channels() {
   const shown = channels.filter((c) => c.live || SHOW_EMPTY_SLOTS);
 
   return (
-    <section id="channels" data-marker className="relative bg-[#FCF5CD] py-24 sm:py-32 overflow-hidden">
+    <section id="channels" data-marker className="relative bg-ng-cream py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="Growth across channels"
@@ -229,16 +229,16 @@ export function Channels() {
           {shown.map((c) => (
             <article
               key={c.name}
-              className={`${c.only === "india" ? "r-inr" : c.only === "global" ? "r-usd" : ""} rounded-[24px] p-6 sm:p-8 flex flex-col ${
+              className={`${c.only === "india" ? "r-inr" : c.only === "global" ? "r-usd" : ""} rounded-card p-6 sm:p-8 flex flex-col ${
                 c.big
-                  ? "sm:col-span-2 lg:row-span-2 bg-[#1F1F1F] text-[#FFFDF2] min-h-[320px]"
+                  ? "sm:col-span-2 lg:row-span-2 bg-ng-charcoal text-ng-offwhite min-h-[320px]"
                   : c.name === "Blended P&L"
-                    ? "bg-[#FF4B00] text-[#FFFDF2]"
-                    : "bg-[#FFFDF2] text-[#1F1F1F]"
+                    ? "bg-ng-orange text-ng-offwhite"
+                    : "bg-ng-offwhite text-ng-charcoal"
               }`}
             >
-              <span className={`text-[11px] font-bold uppercase tracking-[0.18em] ${c.big ? "text-[#FF4B00]" : "opacity-60"}`}>{c.role}</span>
-              <h3 className={`mt-2 font-display font-black uppercase tracking-tight leading-none ${c.big ? "text-6xl sm:text-8xl" : "text-3xl sm:text-4xl"}`}>
+              <span className={`text-xs font-bold uppercase tracking-[0.18em] ${c.big ? "text-ng-orange" : "opacity-60"}`}>{c.role}</span>
+              <h3 className={`mt-2 font-display font-extrabold uppercase tracking-tight leading-none ${c.big ? "text-6xl sm:text-8xl" : "text-3xl sm:text-4xl"}`}>
                 {c.name}
               </h3>
               <p className={`mt-4 leading-relaxed opacity-85 ${c.big ? "text-lg max-w-md" : "text-sm"}`}>{c.copy}</p>

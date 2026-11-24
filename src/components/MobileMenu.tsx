@@ -44,7 +44,7 @@ export default function MobileMenu({ page, open, onClose }: MobileMenuProps) {
       aria-label="Menu"
       tabIndex={-1}
       data-lenis-prevent
-      className="lg:hidden fixed inset-0 z-[60] bg-[#FCF5CD] text-[#1F1F1F] flex flex-col outline-hidden overflow-y-auto"
+      className="lg:hidden fixed inset-0 z-[60] bg-ng-cream text-ng-charcoal flex flex-col outline-hidden overflow-y-auto"
     >
       <div className="flex items-center justify-between px-6 py-5">
         <SmartLink href="/" onClick={onClose} aria-label="NorthGauge home" className="relative h-9 w-36">
@@ -54,7 +54,7 @@ export default function MobileMenu({ page, open, onClose }: MobileMenuProps) {
           type="button"
           onClick={onClose}
           aria-label="Close menu"
-          className="w-11 h-11 rounded-full bg-[#1F1F1F] text-[#FFFDF2] flex items-center justify-center"
+          className="w-11 h-11 rounded-full bg-ng-charcoal text-ng-offwhite flex items-center justify-center"
         >
           <X className="w-5 h-5" />
         </button>
@@ -63,16 +63,16 @@ export default function MobileMenu({ page, open, onClose }: MobileMenuProps) {
       <nav aria-label="Main" className="flex-1 flex flex-col justify-center px-6">
         <ul>
           {navLinks(page).map((l, i) => (
-            <li key={l.label} className="relative overflow-hidden border-b border-[#1F1F1F]/10">
+            <li key={l.label} className="relative overflow-hidden border-b border-ng-charcoal/10">
               <SmartLink
                 data-menu-link
                 href={l.href}
                 onClick={onClose}
                 aria-current={l.active ? "page" : undefined}
-                className={`flex items-baseline gap-4 py-4 active:text-[#FF4B00] ${l.active ? "text-[#FF4B00]" : ""}`}
+                className={`flex items-baseline gap-4 py-4 active:text-ng-orange ${l.active ? "text-ng-orange" : ""}`}
               >
-                <span className="font-serif italic text-lg text-[#FF4B00] w-6">{i + 1}</span>
-                <span className="font-display font-black uppercase text-[2.4rem] sm:text-5xl tracking-tight leading-none whitespace-nowrap">
+                <span className="font-serif italic text-lg text-ng-orange w-6">{i + 1}</span>
+                <span className="font-display font-extrabold uppercase text-[2.4rem] sm:text-5xl tracking-tight leading-none whitespace-nowrap">
                   {l.label}
                 </span>
               </SmartLink>
@@ -80,7 +80,7 @@ export default function MobileMenu({ page, open, onClose }: MobileMenuProps) {
           ))}
         </ul>
         <div data-menu-link className="mt-8 flex items-center gap-4">
-          <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#1F1F1F]/60">Market</span>
+          <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/60">Market</span>
           <RegionSwitch className="inline-flex" />
         </div>
       </nav>
@@ -89,14 +89,14 @@ export default function MobileMenu({ page, open, onClose }: MobileMenuProps) {
         <a
           href="#audit"
           onClick={onClose}
-          className="w-full inline-flex items-center justify-between pl-6 pr-2 py-2 rounded-full bg-[#1F1F1F] text-[#FFFDF2] text-sm font-bold uppercase tracking-wider"
+          className="w-full inline-flex items-center justify-between pl-6 pr-2 py-2 rounded-full bg-ng-charcoal text-ng-offwhite text-sm font-bold uppercase tracking-wider"
         >
           <span>See if you&rsquo;re a fit</span>
-          <span className="w-11 h-11 rounded-full bg-[#FF4B00] flex items-center justify-center">
+          <span className="w-11 h-11 rounded-full bg-ng-orange flex items-center justify-center">
             <ArrowUpRight className="w-5 h-5" />
           </span>
         </a>
-        <div className="flex items-center justify-between text-xs font-bold text-[#1F1F1F]/65">
+        <div className="flex items-center justify-between text-xs font-bold text-ng-charcoal/65">
           <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4">
             {CONTACT_EMAIL}
           </a>

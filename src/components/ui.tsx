@@ -85,18 +85,18 @@ export function SectionHead({
   const center = align === "center";
   return (
     <div className={`${center ? "text-center flex flex-col items-center" : ""} ${className}`}>
-      <p className="font-serif italic text-xl sm:text-2xl text-[#FF4B00] leading-none mb-4">{eyebrow}</p>
+      <p className="font-serif italic text-xl sm:text-2xl text-ng-orange leading-none mb-4">{eyebrow}</p>
       <h2
-        className={`font-display font-black uppercase tracking-tight leading-[0.92] ${
+        className={`font-display font-extrabold uppercase tracking-tight leading-[0.92] ${
           size === "lg" ? "text-4xl sm:text-6xl lg:text-7xl" : "text-3xl sm:text-5xl lg:text-6xl"
-        } ${dark ? "text-[#FFFDF2]" : "text-[#1F1F1F]"} ${center ? "max-w-5xl" : "max-w-4xl"}`}
+        } ${dark ? "text-ng-offwhite" : "text-ng-charcoal"} ${center ? "max-w-5xl" : "max-w-4xl"}`}
       >
         {title}
       </h2>
       {body && (
         <p
           className={`mt-6 text-base sm:text-lg font-medium leading-relaxed max-w-2xl ${
-            dark ? "text-[#FFFDF2]/75" : "text-[#1F1F1F]/75"
+            dark ? "text-ng-offwhite/75" : "text-ng-charcoal/75"
           }`}
         >
           {body}
@@ -108,7 +108,7 @@ export function SectionHead({
 
 /** Orange accent for the second half of a heading. */
 export function Hi({ children }: { children: ReactNode }) {
-  return <span className="text-[#FF4B00]">{children}</span>;
+  return <span className="text-ng-orange">{children}</span>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -132,16 +132,16 @@ export function FitButton({
   where?: string;
 }) {
   const tones = {
-    dark: { btn: "bg-[#1F1F1F] hover:bg-black text-[#FFFDF2]", dot: "bg-[#FF4B00] text-white" },
-    orange: { btn: "bg-[#FF4B00] hover:bg-[#E04200] text-white", dot: "bg-[#1F1F1F] text-white" },
-    light: { btn: "bg-[#FFFDF2] hover:bg-white text-[#1F1F1F]", dot: "bg-[#FF4B00] text-white" },
+    dark: { btn: "bg-ng-charcoal hover:bg-black text-ng-offwhite", dot: "bg-ng-orange text-white" },
+    orange: { btn: "bg-ng-orange hover:bg-ng-orange-dark text-white", dot: "bg-ng-charcoal text-white" },
+    light: { btn: "bg-ng-offwhite hover:bg-white text-ng-charcoal", dot: "bg-ng-orange text-white" },
   }[tone];
   return (
     <SmartLink
       href={href}
       onClick={() => track("cta_click", { label, where })}
       className={`inline-flex items-center gap-3 rounded-full font-bold uppercase tracking-wider shadow-md hover:shadow-xl transition-all duration-150 group ${
-        size === "sm" ? "pl-5 pr-2 py-1.5 text-[11px]" : "pl-6 pr-2.5 py-2.5 text-xs"
+        size === "sm" ? "pl-5 pr-2 py-1.5 text-xs" : "pl-6 pr-2.5 py-2.5 text-xs"
       } ${tones.btn} ${className}`}
     >
       <span>{label}</span>
@@ -172,12 +172,12 @@ export function GhostButton({
       href={href}
       className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-all duration-150 ${
         dark
-          ? "bg-transparent hover:bg-[#FFFDF2]/10 text-[#FFFDF2] border-[#FFFDF2]/25"
-          : "bg-white hover:bg-[#FAF1D6] text-[#1F1F1F] border-[#1F1F1F]/15 shadow-xs"
+          ? "bg-transparent hover:bg-ng-offwhite/10 text-ng-offwhite border-ng-offwhite/25"
+          : "bg-white hover:bg-ng-cream-warm text-ng-charcoal border-ng-charcoal/15 shadow-xs"
       } ${className}`}
     >
       <span>{children}</span>
-      {down ? <ArrowDown className="w-3.5 h-3.5 text-[#FF4B00]" /> : <ArrowUpRight className="w-3.5 h-3.5 text-[#FF4B00]" />}
+      {down ? <ArrowDown className="w-3.5 h-3.5 text-ng-orange" /> : <ArrowUpRight className="w-3.5 h-3.5 text-ng-orange" />}
     </SmartLink>
   );
 }
@@ -190,14 +190,14 @@ export type Tick = string | { text: string; only: "india" | "global" };
 
 export function Ticks({ items, dark = false, className = "" }: { items: Tick[]; dark?: boolean; className?: string }) {
   return (
-    <ul className={`flex flex-wrap justify-center gap-x-0 gap-y-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] ${dark ? "text-[#FFFDF2]/70" : "text-[#1F1F1F]/65"} ${className}`}>
+    <ul className={`flex flex-wrap justify-center gap-x-0 gap-y-1.5 text-xs font-bold uppercase tracking-[0.18em] ${dark ? "text-ng-offwhite/70" : "text-ng-charcoal/65"} ${className}`}>
       {items.map((t, i) => {
         const text = typeof t === "string" ? t : t.text;
         const only = typeof t === "string" ? "" : t.only === "india" ? "r-inr" : "r-usd";
         return (
           <li key={text} className={`${only} inline-flex items-center`}>
             {i > 0 && (
-              <span aria-hidden="true" className="mx-3 text-[#FF4B00]">
+              <span aria-hidden="true" className="mx-3 text-ng-orange">
                 /
               </span>
             )}
@@ -215,8 +215,8 @@ export function Ticks({ items, dark = false, className = "" }: { items: Tick[]; 
 
 export function IsbBadge({ text = "Backed and funded by ISB", className = "" }: { text?: string; className?: string }) {
   return (
-    <span className={`ng-sticker bg-[#1F1F1F] text-[#FFFDF2] ${className}`}>
-      <span className="w-1.5 h-1.5 rounded-full bg-[#FF4B00]" aria-hidden="true" />
+    <span className={`ng-sticker bg-ng-charcoal text-ng-offwhite ${className}`}>
+      <span className="w-1.5 h-1.5 rounded-full bg-ng-orange" aria-hidden="true" />
       {text}
     </span>
   );

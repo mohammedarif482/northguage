@@ -6,7 +6,7 @@ import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import SwipeHint from "../SwipeHint";
 import { D, Fill, SectionHead } from "../ui";
 
-const stickers = ["bg-[#FF4B00] text-[#FFFDF2] shadow-none", "bg-[#FFC83D] text-[#1F1F1F] shadow-none", "bg-[#B9A6FF] text-[#1F1F1F] shadow-none"];
+const stickers = ["bg-ng-orange text-ng-offwhite shadow-none", "bg-ng-sun text-ng-charcoal shadow-none", "bg-ng-lilac text-ng-charcoal shadow-none"];
 
 export default function ProofCases() {
   const gridRef = useRef<HTMLDivElement>(null);
@@ -26,7 +26,7 @@ export default function ProofCases() {
   }, []);
 
   return (
-    <section id="work" data-marker className="relative bg-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
+    <section id="work" data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="Proof, in P&L format"
@@ -48,17 +48,17 @@ export default function ProofCases() {
             <article
               key={c.category}
               data-case
-              className="shrink-0 w-[86%] sm:w-[60%] lg:w-auto snap-start rounded-[28px] bg-[#FFFDF2] border border-[#1F1F1F]/10 p-7 sm:p-8 flex flex-col shadow-[0_24px_60px_-28px_rgba(31,31,31,0.35)]"
+              className="shrink-0 w-[86%] sm:w-[60%] lg:w-auto snap-start rounded-card bg-ng-offwhite border border-ng-charcoal/10 p-7 sm:p-8 flex flex-col shadow-card"
             >
               <span className={`ng-sticker self-start ${stickers[i]}`}>{c.category}</span>
               <h3 className="mt-5 text-2xl font-extrabold">
                 <Fill text={c.client} />
               </h3>
-              <dl className="mt-5 divide-y divide-[#1F1F1F]/10 border-y border-[#1F1F1F]/10">
+              <dl className="mt-5 divide-y divide-ng-charcoal/10 border-y border-ng-charcoal/10">
                 {c.rows.map(([k, v]) => (
                   <div key={k} className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="text-sm font-semibold text-[#1F1F1F]/70">{k}</dt>
-                    <dd className="font-display font-black text-2xl text-[#FF4B00] tabular-nums">
+                    <dt className="text-sm font-semibold text-ng-charcoal/70">{k}</dt>
+                    <dd className="font-display font-extrabold text-2xl text-ng-orange tabular-nums">
                       <D v={v} />
                     </dd>
                   </div>
@@ -66,11 +66,11 @@ export default function ProofCases() {
               </dl>
               <div className="mt-6 space-y-4 text-sm leading-relaxed">
                 <p>
-                  <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#1F1F1F]/55 mb-1">What went wrong</span>
+                  <span className="block text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/55 mb-1">What went wrong</span>
                   <Fill text={c.wrong} />
                 </p>
                 <p>
-                  <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF4B00] mb-1">What we changed</span>
+                  <span className="block text-xs font-bold uppercase tracking-[0.18em] text-ng-orange mb-1">What we changed</span>
                   <Fill text={c.changed} />
                 </p>
               </div>

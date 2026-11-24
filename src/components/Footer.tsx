@@ -25,7 +25,7 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
   ];
 
   return (
-    <footer className="relative bg-[#1F1F1F] text-[#FFFDF2] overflow-hidden border-t border-[#FFFDF2]/10">
+    <footer className="relative bg-ng-charcoal text-ng-offwhite overflow-hidden border-t border-ng-offwhite/10">
       {/* Faint looping fishing-line pattern */}
       <svg
         aria-hidden="true"
@@ -44,9 +44,9 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 pt-14 sm:pt-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
           <div className="lg:col-span-7 flex flex-col items-start">
-            <h2 className="text-5xl sm:text-7xl mb-8 font-display font-black uppercase tracking-tight leading-[0.9]">{heading}</h2>
+            <h2 className="text-5xl sm:text-7xl mb-8 font-display font-extrabold uppercase tracking-tight leading-[0.9]">{heading}</h2>
             <FitButton tone="orange" where="footer" className="mb-8" />
-            <p className="text-base sm:text-lg font-medium leading-relaxed text-[#FFFDF2]/70 max-w-lg">
+            <p className="text-base sm:text-lg font-medium leading-relaxed text-ng-offwhite/70 max-w-lg">
               Ads, creative and retention for D2C brands, run as one P&amp;L. Backed and funded by the Indian School of
               Business (ISB) through its I-Venture Immersive programme.
             </p>
@@ -54,11 +54,11 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
 
           <div className="lg:col-span-5 grid grid-cols-2 gap-8">
             <div>
-              <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#FF4B00] mb-5">Services</div>
+              <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange mb-5">Services</div>
               <ul className="space-y-3 text-lg sm:text-xl font-bold">
                 {services.map((l) => (
                   <li key={l.label}>
-                    <SmartLink href={l.href} className="hover:text-[#FF4B00] transition-colors">
+                    <SmartLink href={l.href} className="hover:text-ng-orange transition-colors">
                       {l.label}
                     </SmartLink>
                   </li>
@@ -67,10 +67,10 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
             </div>
 
             <div>
-              <div className="text-xs font-bold uppercase tracking-[0.18em] text-[#FF4B00] mb-5">Contact</div>
+              <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange mb-5">Contact</div>
               <ul className="space-y-3 text-lg sm:text-xl font-bold">
                 <li>
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#FF4B00] transition-colors break-all text-base sm:text-lg">
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-ng-orange transition-colors break-all text-base sm:text-lg">
                     {CONTACT_EMAIL}
                   </a>
                 </li>
@@ -81,14 +81,14 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
                         href={s.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 hover:text-[#FF4B00] transition-colors group"
+                        className="inline-flex items-center gap-1.5 hover:text-ng-orange transition-colors group"
                       >
                         <span>{s.label}</span>
                         <ArrowUpRight className="w-4 h-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </a>
                     ) : (
                       // Social URL not set yet (src/lib/content.ts → SOCIAL)
-                      <span className="text-[#FFFDF2]/40">{s.label}</span>
+                      <span className="text-ng-offwhite/40">{s.label}</span>
                     )}
                   </li>
                 ))}
@@ -98,20 +98,20 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
         </div>
 
         {/* Legal line */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mt-14 sm:mt-16 pt-6 border-t border-[#FFFDF2]/10 text-xs font-bold text-[#FFFDF2]/60">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mt-14 sm:mt-16 pt-6 border-t border-ng-offwhite/10 text-xs font-bold text-ng-offwhite/60">
           <p className="max-w-3xl leading-relaxed">
             © 2026 NorthGauge · Est. 2022 · Mumbai · Working with D2C brands in India, the US, UK, Middle East and
             Australia.{" "}
             <R india="Fees exclude 18% GST." global="International fees are billed in USD." />
           </p>
           <div className="flex items-center gap-5 shrink-0">
-            <button onClick={onOpenPrivacy} className="hover:text-[#FF4B00] transition-colors cursor-pointer">
+            <button onClick={onOpenPrivacy} className="hover:text-ng-orange transition-colors cursor-pointer">
               Privacy policy
             </button>
-            <span className="text-[#FFFDF2]/40">·</span>
+            <span className="text-ng-offwhite/40">·</span>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="inline-flex items-center gap-1.5 hover:text-[#FF4B00] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 hover:text-ng-orange transition-colors cursor-pointer"
             >
               <span>Back to top</span>
               <ArrowUp className="w-3.5 h-3.5" />
@@ -125,7 +125,7 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
         <div
           role="img"
           aria-label="NorthGauge"
-          className="w-full aspect-[1440/365] bg-[#FCF5CD]"
+          className="w-full aspect-[1440/365] bg-ng-cream"
           style={{
             maskImage: "url(/northgauge-wordmark.svg)",
             WebkitMaskImage: "url(/northgauge-wordmark.svg)",

@@ -12,6 +12,21 @@
   /* Move accents: Hook = orange, Reel = sun, Keep = lilac */
   --color-ng-sun: #FFC83D;
   --color-ng-lilac: #B9A6FF;
+  /* Text-safe orange: small text on cream/off-white (5.07:1 on #FFFDF2, 4.70:1 on #FCF5CD).
+     #FF4B00 stays for fills, large display type and text on charcoal (4.91:1). */
+  --color-ng-orange-ink: #C83A00;
+  /* Muted text on light surfaces (5.41:1 on #FFFDF2) */
+  --color-ng-muted: #6E685E;
+  /* Loss/negative figures on charcoal (5.94:1) and form errors on light surfaces (6.5:1) */
+  --color-ng-loss: #FF6B6B;
+  --color-ng-error: #B42318;
+
+  /* Shape and depth scale */
+  --radius-panel: 20px;
+  --radius-card: 28px;
+  --shadow-tile: 0 18px 40px -20px rgba(31, 31, 31, 0.45);
+  --shadow-card: 0 24px 60px -24px rgba(31, 31, 31, 0.35);
+  --shadow-raised: 0 30px 70px -30px rgba(31, 31, 31, 0.55);
 
   --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-bricolage), "Syne", -apple-system, sans-serif;
@@ -93,13 +108,12 @@ body {
   background-color: #1F1F1F;
   color: #FFFDF2;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22), 0 3px 8px rgba(0, 0, 0, 0.12);
   border: none !important;
-  outline: none;
   user-select: none;
   cursor: pointer;
   will-change: transform, box-shadow, background-color;
@@ -140,6 +154,34 @@ body {
 .animate-marquee-slow:hover {
   animation-play-state: paused;
 }
+
+/* Keyboard focus: one high-contrast ring everywhere (orange is 3:1+ on cream and charcoal).
+   On orange surfaces the ring switches to charcoal. */
+:focus-visible {
+  outline: 3px solid var(--color-ng-orange);
+  outline-offset: 3px;
+}
+.bg-ng-orange :focus-visible,
+.bg-ng-orange:focus-visible,
+.ng-on-orange :focus-visible {
+  outline-color: var(--color-ng-charcoal);
+}
+/* Containers that only receive programmatic focus (dialogs, quiz headings) don't need a ring. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* Modal / banner entrances (replaces tw-animate classes that were never installed) */
+@keyframes ng-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ng-rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.ng-fade-in { animation: ng-fade-in 180ms ease-out both; }
+.ng-rise-in { animation: ng-rise-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
 /* Custom text selection */
 ::selection {

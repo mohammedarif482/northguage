@@ -51,7 +51,7 @@ export function AuditFindings() {
   }, []);
 
   return (
-    <section id="findings" data-marker className="relative bg-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
+    <section id="findings" data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="What we find in the audit"
@@ -72,12 +72,12 @@ export function AuditFindings() {
             <article
               key={f.n}
               data-find
-              className={`shrink-0 w-[86%] sm:w-[60%] lg:w-auto snap-start rounded-[28px] p-7 sm:p-9 flex flex-col shadow-[0_24px_60px_-24px_rgba(31,31,31,0.35)] ${
-                i === 0 ? "bg-[#FF4B00] text-[#FFFDF2]" : i === 1 ? "bg-[#1F1F1F] text-[#FFFDF2]" : "bg-[#FCF5CD] text-[#1F1F1F]"
+              className={`shrink-0 w-[86%] sm:w-[60%] lg:w-auto snap-start rounded-card p-7 sm:p-9 flex flex-col shadow-card ${
+                i === 0 ? "bg-ng-orange text-ng-offwhite" : i === 1 ? "bg-ng-charcoal text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"
               }`}
             >
               <span className="font-serif italic text-3xl leading-none">{f.n}</span>
-              <h3 className="mt-4 font-display font-black uppercase text-3xl sm:text-4xl tracking-tight leading-[0.92]">{f.title}</h3>
+              <h3 className="mt-4 font-display font-extrabold uppercase text-3xl sm:text-4xl tracking-tight leading-[0.92]">{f.title}</h3>
               <p className="mt-4 text-base leading-relaxed opacity-85">{f.body}</p>
               <p className="mt-auto pt-6 text-sm font-bold border-t border-current/20">
                 <D v={f.seen} />
@@ -139,7 +139,7 @@ export function GrowthPlan() {
   }, []);
 
   return (
-    <section id="plan" data-marker className="relative bg-[#FCF5CD] py-24 sm:py-32 overflow-hidden">
+    <section id="plan" data-marker className="relative bg-ng-cream py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="The growth plan"
@@ -154,24 +154,24 @@ export function GrowthPlan() {
 
         <div ref={ref} className="relative">
           {/* Rail fills as you scroll */}
-          <div className="hidden lg:block absolute left-0 right-0 top-[22px] h-[3px] bg-[#1F1F1F]/12 rounded-full">
-            <div data-rail className="h-full bg-[#FF4B00] rounded-full" />
+          <div className="hidden lg:block absolute left-0 right-0 top-[22px] h-[3px] bg-ng-charcoal/12 rounded-full">
+            <div data-rail className="h-full bg-ng-orange rounded-full" />
           </div>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
             {phases.map((p, i) => (
               <li key={p.name} data-phase className="relative">
-                <span className="relative z-10 w-11 h-11 rounded-full bg-[#1F1F1F] text-[#FFFDF2] font-serif italic text-lg flex items-center justify-center border-4 border-[#FCF5CD]">
+                <span className="relative z-10 w-11 h-11 rounded-full bg-ng-charcoal text-ng-offwhite font-serif italic text-lg flex items-center justify-center border-4 border-ng-cream">
                   {i + 1}
                 </span>
-                <div className="mt-5 rounded-[24px] bg-[#FFFDF2] p-6 sm:p-7 h-[calc(100%-4rem)] flex flex-col shadow-[0_18px_40px_-24px_rgba(31,31,31,0.35)]">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#1F1F1F]/55">{p.when}</span>
-                  <h3 className="mt-1 font-display font-black uppercase text-3xl tracking-tight leading-none">{p.name}</h3>
-                  <p className="mt-4 text-sm leading-relaxed text-[#1F1F1F]/75">{p.what}</p>
-                  <div className="mt-5 rounded-xl bg-[#FF4B00] text-[#FFFDF2] px-4 py-3">
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.18em] opacity-80">Gate</span>
+                <div className="mt-5 rounded-card bg-ng-offwhite p-6 sm:p-7 h-[calc(100%-4rem)] flex flex-col shadow-tile">
+                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/55">{p.when}</span>
+                  <h3 className="mt-1 font-display font-extrabold uppercase text-3xl tracking-tight leading-none">{p.name}</h3>
+                  <p className="mt-4 text-sm leading-relaxed text-ng-charcoal/75">{p.what}</p>
+                  <div className="mt-5 rounded-xl bg-ng-orange text-ng-offwhite px-4 py-3">
+                    <span className="block text-xs font-bold uppercase tracking-[0.18em] opacity-80">Gate</span>
                     <span className="text-sm font-bold leading-snug">{p.gate}</span>
                   </div>
-                  <p className="mt-auto pt-5 text-xs font-bold text-[#1F1F1F]/70">
+                  <p className="mt-auto pt-5 text-xs font-bold text-ng-charcoal/70">
                     <D v={p.seen} />
                   </p>
                 </div>
@@ -207,7 +207,7 @@ export function Structure() {
   }, []);
 
   return (
-    <section id="structure" data-marker className="relative bg-[#1F1F1F] text-[#FFFDF2] py-24 sm:py-32 overflow-hidden">
+    <section id="structure" data-marker className="relative bg-ng-charcoal text-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           dark
@@ -221,7 +221,7 @@ export function Structure() {
           className="mb-12 sm:mb-16"
         />
 
-        <div className="hidden md:grid grid-cols-12 gap-4 px-7 mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFFDF2]/50">
+        <div className="hidden md:grid grid-cols-12 gap-4 px-7 mb-3 text-xs font-bold uppercase tracking-[0.18em] text-ng-offwhite/50">
           <span className="col-span-3">Layer</span>
           <span className="col-span-5">Meta</span>
           <span className="col-span-4">Google</span>
@@ -231,20 +231,20 @@ export function Structure() {
             <div
               key={l.layer}
               data-layer
-              className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center rounded-[22px] px-6 sm:px-7 py-5 sm:py-6"
+              className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center rounded-card px-6 sm:px-7 py-5 sm:py-6"
               style={{
                 background: ["#FF4B00", "#E04200", "#3A3936", "#2C2B29"][i],
                 marginLeft: `${i * 1.25}%`,
                 marginRight: `${(3 - i) * 1.25}%`,
               }}
             >
-              <span className="md:col-span-3 font-display font-black uppercase text-3xl sm:text-4xl tracking-tight leading-none">{l.layer}</span>
+              <span className="md:col-span-3 font-display font-extrabold uppercase text-3xl sm:text-4xl tracking-tight leading-none">{l.layer}</span>
               <p className="md:col-span-5 text-sm sm:text-base font-semibold leading-snug">
-                <span className="md:hidden text-[10px] font-bold uppercase tracking-[0.18em] opacity-60 block mb-0.5">Meta</span>
+                <span className="md:hidden text-xs font-bold uppercase tracking-[0.18em] opacity-60 block mb-0.5">Meta</span>
                 {l.meta}
               </p>
-              <p className="md:col-span-4 text-sm sm:text-base font-medium leading-snug text-[#FFFDF2]/80">
-                <span className="md:hidden text-[10px] font-bold uppercase tracking-[0.18em] opacity-60 block mb-0.5">Google</span>
+              <p className="md:col-span-4 text-sm sm:text-base font-medium leading-snug text-ng-offwhite/80">
+                <span className="md:hidden text-xs font-bold uppercase tracking-[0.18em] opacity-60 block mb-0.5">Google</span>
                 {l.google}
               </p>
             </div>

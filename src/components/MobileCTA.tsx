@@ -57,10 +57,10 @@ export default function MobileCTA() {
         href="#audit"
         tabIndex={show ? 0 : -1}
         onClick={() => track("cta_click", { where: "mobile_sticky" })}
-        className="flex items-center justify-between pl-6 pr-2 py-2 rounded-full bg-[#1F1F1F] text-[#FFFDF2] text-xs font-bold uppercase tracking-wider shadow-[0_16px_40px_-12px_rgba(31,31,31,0.6)]"
+        className="flex items-center justify-between pl-6 pr-2 py-2 rounded-full bg-ng-charcoal text-ng-offwhite text-xs font-bold uppercase tracking-wider shadow-[0_16px_40px_-12px_rgba(31,31,31,0.6)]"
       >
         <span>See if you&rsquo;re a fit</span>
-        <span className="w-10 h-10 rounded-full bg-[#FF4B00] flex items-center justify-center">
+        <span className="w-10 h-10 rounded-full bg-ng-orange flex items-center justify-center">
           <ArrowUpRight className="w-4 h-4" />
         </span>
       </a>

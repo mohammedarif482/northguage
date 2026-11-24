@@ -36,7 +36,7 @@ export default function SiteShell({
     <SplashContext.Provider value={splashDone}>
       {splash && <SplashScreen onComplete={() => setSplashDone(true)} />}
       <SmoothScroll>
-        <div data-shell className="relative min-h-screen flex flex-col bg-[#FFFDF2] text-[#1F1F1F]">
+        <div data-shell className="relative min-h-screen flex flex-col bg-ng-offwhite text-ng-charcoal">
           <Header page={page} />
           <ScrollHookMarker />
           <main id="main" className="grow">

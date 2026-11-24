@@ -81,22 +81,22 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
   return (
     <div
       ref={containerRef}
-      className="ng-splash fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FF4B00] text-[#FCF5CD] select-none"
+      className="ng-splash fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ng-orange text-ng-cream select-none"
     >
       {/* Curved trailing edge: makes the lift feel like fabric being pulled up from the middle */}
       <div
         ref={edgeRef}
         aria-hidden="true"
-        className="absolute top-full -left-[10%] -right-[10%] h-[16vh] bg-[#FF4B00] rounded-b-[50%] origin-top"
+        className="absolute top-full -left-[10%] -right-[10%] h-[16vh] bg-ng-orange rounded-b-[50%] origin-top"
       />
 
       <div className="flex flex-col items-center px-6">
         {/* Animated Northgauge Hook Emblem, hanging on its line */}
-        <div ref={hookRef} data-splash-anim className="relative w-28 h-36 sm:w-36 sm:h-48 mb-8 text-[#FCF5CD]">
+        <div ref={hookRef} data-splash-anim className="relative w-28 h-36 sm:w-36 sm:h-48 mb-8 text-ng-cream">
           <div
             ref={lineRef}
             aria-hidden="true"
-            className="absolute bottom-[calc(100%-6px)] left-[56%] w-[3px] h-[100vh] bg-[#FCF5CD] rounded-full"
+            className="absolute bottom-[calc(100%-6px)] left-[56%] w-[3px] h-[100vh] bg-ng-cream rounded-full"
           />
           <svg
             viewBox="647.80 4.36 203.66 357.03"
@@ -112,7 +112,7 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
         </div>
 
         {/* Wordmark Logo */}
-        <div ref={wordmarkRef} data-splash-anim className="relative w-[80vw] max-w-[560px] aspect-[1440/365] text-[#FCF5CD]">
+        <div ref={wordmarkRef} data-splash-anim className="relative w-[80vw] max-w-[560px] aspect-[1440/365] text-ng-cream">
           <svg
             viewBox="0 0 1440 365"
             className="w-full h-full fill-current"

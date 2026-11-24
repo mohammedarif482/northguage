@@ -79,22 +79,22 @@ function Calc({ region }: { region: Region }) {
 
   const field = (k: Key, label: string, hint: string) => (
     <label className="block">
-      <span className="block text-xs font-bold uppercase tracking-wider text-[#1F1F1F]/70 mb-1.5">{label}</span>
+      <span className="block text-xs font-bold uppercase tracking-wider text-ng-charcoal/70 mb-1.5">{label}</span>
       <input
         type="number"
         inputMode="decimal"
         min={0}
         value={v[k]}
         onChange={(e) => set(k, e.target.value)}
-        className="w-full px-4 py-3 rounded-lg border border-[#1F1F1F]/20 focus:border-[#FF4B00] focus-visible:ring-2 focus-visible:ring-[#FF4B00]/30 outline-hidden text-sm bg-white font-semibold tabular-nums"
+        className="w-full px-4 py-3 rounded-lg border border-ng-charcoal/20 focus:border-ng-orange focus-visible:ring-2 focus-visible:ring-ng-orange/30 outline-hidden text-sm bg-white font-semibold tabular-nums"
       />
-      <span className="block text-[11px] text-[#1F1F1F]/55 mt-1">{hint}</span>
+      <span className="block text-xs text-ng-charcoal/55 mt-1">{hint}</span>
     </label>
   );
 
   const chips = (k: "spend" | "rev", list: number[], label: string) => (
     <div>
-      <span className="block text-xs font-bold uppercase tracking-wider text-[#1F1F1F]/70 mb-2">{label}</span>
+      <span className="block text-xs font-bold uppercase tracking-wider text-ng-charcoal/70 mb-2">{label}</span>
       <div className="flex flex-wrap gap-2 mb-2">
         {list.map((c) => (
           <button
@@ -103,7 +103,7 @@ function Calc({ region }: { region: Region }) {
             aria-pressed={n(k) === c}
             onClick={() => set(k, String(c))}
             className={`px-3.5 py-2 rounded-full text-xs font-bold border transition-colors ${
-              n(k) === c ? "bg-[#1F1F1F] text-[#FFFDF2] border-[#1F1F1F]" : "bg-white border-[#1F1F1F]/15 hover:border-[#1F1F1F]/35"
+              n(k) === c ? "bg-ng-charcoal text-ng-offwhite border-ng-charcoal" : "bg-white border-ng-charcoal/15 hover:border-ng-charcoal/35"
             }`}
           >
             {fmt(c, region)}
@@ -117,14 +117,14 @@ function Calc({ region }: { region: Region }) {
         aria-label={`${label}, custom amount`}
         value={v[k]}
         onChange={(e) => set(k, e.target.value)}
-        className="w-full px-4 py-3 rounded-lg border border-[#1F1F1F]/20 focus:border-[#FF4B00] focus-visible:ring-2 focus-visible:ring-[#FF4B00]/30 outline-hidden text-sm bg-white font-semibold tabular-nums"
+        className="w-full px-4 py-3 rounded-lg border border-ng-charcoal/20 focus:border-ng-orange focus-visible:ring-2 focus-visible:ring-ng-orange/30 outline-hidden text-sm bg-white font-semibold tabular-nums"
       />
     </div>
   );
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-7 rounded-[28px] bg-[#FFFDF2] border border-[#1F1F1F]/10 p-6 sm:p-8 space-y-6">
+      <div className="lg:col-span-7 rounded-card bg-ng-offwhite border border-ng-charcoal/10 p-6 sm:p-8 space-y-6">
         {chips("spend", d.spendChips, "Monthly ad spend")}
         {chips("rev", d.revChips, "Monthly website revenue")}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
@@ -136,25 +136,25 @@ function Calc({ region }: { region: Region }) {
         </div>
       </div>
 
-      <div className="lg:col-span-5 rounded-[28px] bg-[#1F1F1F] text-[#FFFDF2] p-6 sm:p-8 flex flex-col" aria-live="polite">
-        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#FFFDF2]/65">What your ads leave in the bank each month</span>
-        <output className={`mt-3 font-display font-black text-6xl sm:text-7xl tracking-tight leading-none tabular-nums ${bad ? "text-[#FF6B6B]" : "text-[#FF4B00]"}`}>
+      <div className="lg:col-span-5 rounded-card bg-ng-charcoal text-ng-offwhite p-6 sm:p-8 flex flex-col" aria-live="polite">
+        <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-offwhite/65">What your ads leave in the bank each month</span>
+        <output className={`mt-3 font-display font-extrabold text-6xl sm:text-7xl tracking-tight leading-none tabular-nums ${bad ? "text-ng-loss" : "text-ng-orange"}`}>
           {fmt(profit, region)}
         </output>
-        <dl className="mt-8 grid grid-cols-3 gap-3 border-y border-[#FFFDF2]/12 py-5">
+        <dl className="mt-8 grid grid-cols-3 gap-3 border-y border-ng-offwhite/12 py-5">
           {[
             ["Break-even ROAS", isFinite(be) ? `${be.toFixed(2)}x` : "Loss"],
             ["Your ROAS now", spend > 0 ? `${now.toFixed(2)}x` : "–"],
             ["Margin before ads", `${(mPct * 100).toFixed(1)}%`],
           ].map(([k, val]) => (
             <div key={k}>
-              <dt className="text-[11px] font-bold uppercase tracking-wider text-[#FFFDF2]/55">{k}</dt>
+              <dt className="text-xs font-bold uppercase tracking-wider text-ng-offwhite/55">{k}</dt>
               <dd className="mt-1 text-2xl font-extrabold tabular-nums">{val}</dd>
             </div>
           ))}
         </dl>
-        <p className={`mt-5 text-base font-bold leading-snug ${bad ? "text-[#FF8A80]" : ""}`}>{verdict}</p>
-        <p className="mt-4 text-xs text-[#FFFDF2]/60 leading-relaxed">
+        <p className={`mt-5 text-base font-bold leading-snug ${bad ? "text-ng-loss" : ""}`}>{verdict}</p>
+        <p className="mt-4 text-xs text-ng-offwhite/60 leading-relaxed">
           Your ROAS here is all website revenue over all ad spend, so it is what your bank account sees, not what Meta reports.
         </p>
         <div className="mt-auto pt-6">
@@ -168,7 +168,7 @@ function Calc({ region }: { region: Region }) {
 export default function Calculator() {
   const region = useRegion();
   return (
-    <section id="calculator" data-marker className="relative bg-[#FFFDF2] py-24 sm:py-32">
+    <section id="calculator" data-marker className="relative bg-ng-offwhite py-24 sm:py-32">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="Free tool"
