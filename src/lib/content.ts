@@ -23,6 +23,20 @@ export const CAL = {
   hookOs: process.env.NEXT_PUBLIC_CAL_LINK_HOOK_OS || process.env.NEXT_PUBLIC_CAL_LINK || "",
 };
 
+/* ---------- Spend bands: one source for the hero line, the leak test and the fit gauge ---------- */
+export const SPEND_BANDS = {
+  india: {
+    fitFrom: "₹8 lakh+",
+    gauge: { notYet: "under ₹5 L", plan: "₹5 to 8 L", fit: "₹8 L+" },
+    quiz: ["Under ₹5 lakh", "₹5 to 8 lakh", "₹8 to 30 lakh", "₹30 lakh+"],
+  },
+  global: {
+    fitFrom: "$50k+",
+    gauge: { notYet: "under $50k", fit: "$50k+" },
+    quiz: ["Under $50k", "$50k to 100k", "$100k to 250k", "$250k+"],
+  },
+};
+
 /* ---------- Headline numbers (top bar, hero proof row, stats) ---------- */
 export const STATS = {
   brandsGrown: "{{48}}",

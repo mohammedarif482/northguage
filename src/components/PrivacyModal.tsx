@@ -29,18 +29,18 @@ export default function PrivacyModal({ isOpen, onClose }: PrivacyModalProps) {
       >
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 p-2 rounded-full hover:bg-stone-200 text-ng-charcoal transition-colors"
+          className="absolute top-5 right-5 w-11 h-11 flex items-center justify-center rounded-full hover:bg-ng-charcoal/10 text-ng-charcoal transition-colors"
           aria-label="Close privacy policy"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink mb-2">
-          COMPLIANCE
+          Compliance
         </div>
-        <h3 id="privacy-title" className="text-2xl font-extrabold text-ng-charcoal mb-6">
+        <h2 id="privacy-title" className="text-2xl font-extrabold text-ng-charcoal mb-6">
           Privacy Policy
-        </h3>
+        </h2>
 
         <div className="space-y-4 text-xs sm:text-sm text-ng-charcoal/80 leading-relaxed">
           <p>
@@ -69,7 +69,7 @@ export default function PrivacyModal({ isOpen, onClose }: PrivacyModalProps) {
         <div className="mt-8 pt-6 hairline-t flex justify-end">
           <button
             onClick={onClose}
-            className="px-6 py-2 rounded-full bg-ng-charcoal text-white text-xs font-bold uppercase tracking-wider"
+            className="min-h-11 px-6 rounded-full bg-ng-charcoal text-ng-offwhite text-xs font-bold uppercase tracking-wider"
           >
             Close
           </button>

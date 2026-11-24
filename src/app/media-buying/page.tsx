@@ -13,7 +13,7 @@ import FAQ from "@/components/FAQ";
 import FishingLine from "@/components/FishingLine";
 import { MB_FAQ } from "@/components/faqs";
 import { Hi, R } from "@/components/ui";
-import { CAL } from "@/lib/content";
+import { CAL, SPEND_BANDS } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Media buying",
@@ -40,7 +40,7 @@ export default function MediaBuyingPage() {
         lines={[{ text: "Buy media by margin." }, { text: "Not by ROAS.", ink: "charcoal" }]}
         body={
           <>
-            For D2C brands spending <R india="₹8 lakh+" global="$50k+" /> a month whose ROAS drops every time they push spend.
+            For D2C brands spending <R india={SPEND_BANDS.india.fitFrom} global={SPEND_BANDS.global.fitFrom} /> a month whose ROAS drops every time they push spend.
             Meta leads, the other channels follow, and every rupee and dollar is judged on contribution margin from kept orders.
           </>
         }

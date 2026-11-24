@@ -42,7 +42,7 @@ export default function SiteShell({
           <main id="main" className="grow">
             {children}
           </main>
-          <MobileCTA />
+          <MobileCTA page={page} />
           <Footer page={page} heading={footerHeading} onOpenPrivacy={() => setPrivacyOpen(true)} />
           <CookieBanner onOpenPrivacy={() => setPrivacyOpen(true)} />
           <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { heroEntrance } from "@/lib/hero";
-import { HERO_ADS, STATS } from "@/lib/content";
+import { HERO_ADS, SPEND_BANDS, STATS } from "@/lib/content";
 import { useSplashDone } from "../SiteShell";
 import SpinBadge from "../SpinBadge";
 import Media from "../Media";
@@ -71,7 +71,7 @@ export default function Hero() {
 
       <div className="max-w-7xl mx-auto px-6 sm:px-10 w-full relative z-10 text-center flex flex-col items-center">
         <p data-hero-anim data-hero-fade className="font-serif italic text-xl sm:text-2xl text-ng-charcoal/80 leading-tight mb-4 sm:mb-6">
-          For D2C brands spending <R india="₹8 lakh+" global="$50k+" /> a month
+          For D2C brands spending <R india={SPEND_BANDS.india.fitFrom} global={SPEND_BANDS.global.fitFrom} /> a month
         </p>
 
         <div className="relative inline-block max-w-full">

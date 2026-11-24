@@ -8,7 +8,10 @@ import RegionSwitch from "./RegionSwitch";
 import { FitButton, Fill, SmartLink } from "./ui";
 import { STATS } from "@/lib/content";
 
-export type PageKey = "main" | "media-buying" | "hook-os";
+export type PageKey = "main" | "media-buying" | "hook-os" | "other";
+
+/** Where "See if you're a fit" points: this page's booking section, or the home page's. */
+export const bookHref = (page: PageKey) => (page === "other" ? "/#audit" : "#audit");
 
 export function navLinks(page: PageKey) {
   return [
@@ -97,7 +100,7 @@ export default function Header({ page }: { page: PageKey }) {
               <RegionSwitch className="hidden md:inline-flex" />
               <RegionSwitch compact className="inline-flex md:hidden" />
               <span className="hidden sm:inline-flex">
-                <FitButton size="sm" where="header" />
+                <FitButton size="sm" where="header" href={bookHref(page)} />
               </span>
               <button
                 type="button"

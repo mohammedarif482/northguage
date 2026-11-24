@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import { SectionHead, SmartLink } from "../ui";
+import { GhostButton, SectionHead } from "../ui";
 
 const engines = [
   {
@@ -160,15 +159,9 @@ export default function TwoEngines() {
                     </li>
                   ))}
                 </ul>
-                <SmartLink
-                  href={e.link.href}
-                  className="mt-8 inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-ng-charcoal text-ng-offwhite text-xs font-bold uppercase tracking-wider group"
-                >
-                  <span>{e.link.label}</span>
-                  <span className="w-8 h-8 rounded-full bg-ng-orange flex items-center justify-center transition-transform group-hover:rotate-45">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </span>
-                </SmartLink>
+                <GhostButton href={e.link.href} className="mt-8">
+                  {e.link.label}
+                </GhostButton>
               </article>
             </div>
           ))}

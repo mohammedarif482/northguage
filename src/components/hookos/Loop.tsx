@@ -1,5 +1,7 @@
 "use client";
 
+import { findVisible } from "@/lib/dom";
+
 import { useState } from "react";
 import { HOOK_OS_LOOP_CENTRE } from "@/lib/content";
 import Fascinate from "../Fascinate";
@@ -78,6 +80,16 @@ const TILES = 8;
 
 export function HookLoop() {
   const [active, setActive] = useState(0);
+  // ARIA tabs pattern: arrow keys move between stations, only the active tab is in the Tab order.
+  const onKey = (e: React.KeyboardEvent) => {
+    const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"];
+    if (!keys.includes(e.key)) return;
+    e.preventDefault();
+    const fwd = e.key === "ArrowRight" || e.key === "ArrowDown";
+    const next = (active + (fwd ? 1 : STATIONS.length - 1)) % STATIONS.length;
+    setActive(next);
+    findVisible(`#station-${STATIONS[next].k}`)?.focus();
+  };
   const s = STATIONS[active];
   const c = HOOK_OS_LOOP_CENTRE;
 
@@ -117,16 +129,16 @@ export function HookLoop() {
                 <span className="font-display font-extrabold text-2xl sm:text-3xl leading-none">
                   Week <Fill text={c.week} />
                 </span>
-                <span className="mt-2 text-xs font-bold leading-snug text-ng-offwhite/80">
+                <span className="hidden sm:block mt-2 text-xs font-bold leading-snug text-ng-offwhite/80">
                   <Fill text={c.variantsLive} /> variants live
                   <br />
                   <Fill text={c.winnersScaled} /> winners scaled
                 </span>
-                <span className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-ng-orange">Illustrative</span>
+                <span className="hidden sm:block mt-2 text-xs font-bold uppercase tracking-[0.18em] text-ng-orange">Illustrative</span>
               </div>
 
               {/* Stations */}
-              <div role="tablist" aria-label="Hook OS stations">
+              <div role="tablist" aria-label="Hook OS stations" onKeyDown={onKey}>
                 {STATIONS.map((st, i) => (
                   <button
                     key={st.k}
@@ -134,6 +146,7 @@ export function HookLoop() {
                     type="button"
                     role="tab"
                     aria-selected={active === i}
+                    tabIndex={active === i ? 0 : -1}
                     aria-controls="station-card"
                     onClick={() => setActive(i)}
                     className={`absolute ${st.pos} z-10 min-h-11 px-4 sm:px-5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-lg transition-all ${

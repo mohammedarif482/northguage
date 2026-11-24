@@ -5,7 +5,7 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { SOCIAL } from "@/lib/content";
 import { FitButton, R, SmartLink } from "./ui";
-import type { PageKey } from "./Header";
+import { bookHref, type PageKey } from "./Header";
 
 interface FooterProps {
   page: PageKey;
@@ -45,7 +45,7 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
           <div className="lg:col-span-7 flex flex-col items-start">
             <h2 className="text-5xl sm:text-7xl mb-8 font-display font-extrabold uppercase tracking-tight leading-[0.9]">{heading}</h2>
-            <FitButton tone="orange" where="footer" className="mb-8" />
+            <FitButton tone="orange" where="footer" href={bookHref(page)} className="mb-8" />
             <p className="text-base sm:text-lg font-medium leading-relaxed text-ng-offwhite/70 max-w-lg">
               Ads, creative and retention for D2C brands, run as one P&amp;L. Backed and funded by the Indian School of
               Business (ISB) through its I-Venture Immersive programme.

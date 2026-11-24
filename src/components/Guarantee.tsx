@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef } from "react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import { Hi } from "./ui";
+import { Hi, SectionHead } from "./ui";
 
 /** Creative count guarantee, with a rotating seal. Same on every page. */
 export default function Guarantee() {
@@ -67,14 +67,16 @@ export default function Guarantee() {
         </div>
 
         <div className="md:col-span-8">
-          <p className="font-serif italic text-xl sm:text-2xl text-ng-orange leading-none mb-4">Our guarantee</p>
-          <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.92] text-4xl sm:text-6xl lg:text-7xl">
-            Miss the count, <Hi>and you don&rsquo;t pay for it.</Hi>
-          </h2>
-          <p className="mt-6 text-base sm:text-xl font-medium leading-relaxed text-ng-offwhite/75 max-w-2xl">
-            If we ship fewer tested creatives in a month than your contract states, the shortfall is credited against your
-            next invoice, pro rata. No arguments, no small print.
-          </p>
+          <SectionHead
+            dark
+            eyebrow="Our guarantee"
+            title={
+              <>
+                Miss the count, <Hi>and you don&rsquo;t pay for it.</Hi>
+              </>
+            }
+            body="If we ship fewer tested creatives in a month than your contract states, the shortfall is credited against your next invoice, pro rata. No arguments, no small print."
+          />
         </div>
       </div>
     </section>

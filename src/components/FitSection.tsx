@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef } from "react";
 import { Check, X } from "lucide-react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
+import { SPEND_BANDS } from "@/lib/content";
 import { FitButton, Hi, SectionHead } from "./ui";
 
 /* ---------- Spend gauge geometry: a half dial from 180° (left) to 0° (right) ---------- */
@@ -25,13 +26,13 @@ function arc(from: number, to: number) {
 type Zone = { from: number; to: number; color: string; name: string; band: string };
 
 const GLOBAL: Zone[] = [
-  { from: 180, to: 110, color: "#B7B2A7", name: "Not yet", band: "under $50k" },
-  { from: 110, to: 0, color: "#FF4B00", name: "Fit", band: "$50k+" },
+  { from: 180, to: 110, color: "#B7B2A7", name: "Not yet", band: SPEND_BANDS.global.gauge.notYet },
+  { from: 110, to: 0, color: "#FF4B00", name: "Fit", band: SPEND_BANDS.global.gauge.fit },
 ];
 const INDIA: Zone[] = [
-  { from: 180, to: 128, color: "#B7B2A7", name: "Not yet", band: "under ₹5 L" },
-  { from: 128, to: 88, color: "#1F1F1F", name: "With a 90-day plan", band: "₹5 to 8 L" },
-  { from: 88, to: 0, color: "#FF4B00", name: "Fit", band: "₹8 L+" },
+  { from: 180, to: 128, color: "#B7B2A7", name: "Not yet", band: SPEND_BANDS.india.gauge.notYet },
+  { from: 128, to: 88, color: "#1F1F1F", name: "With a 90-day plan", band: SPEND_BANDS.india.gauge.plan },
+  { from: 88, to: 0, color: "#FF4B00", name: "Fit", band: SPEND_BANDS.india.gauge.fit },
 ];
 
 function ZoneGroup({ zones, className }: { zones: Zone[]; className: string }) {

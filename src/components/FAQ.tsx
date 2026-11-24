@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { Plus, Minus } from "lucide-react";
-import { Hi } from "./ui";
+import { Hi, SectionHead } from "./ui";
 
 export type FaqItem = { q: string; a: ReactNode };
 
@@ -13,10 +13,14 @@ export default function FAQ({ items }: { items: FaqItem[] }) {
     <section id="faq" data-marker className="py-24 sm:py-36 bg-ng-offwhite hairline-b">
       <div className="max-w-4xl mx-auto px-6 sm:px-10">
         <div className="pb-10 hairline-b mb-6 sm:mb-10">
-          <p className="font-serif italic text-xl sm:text-2xl text-ng-orange-ink leading-none mb-3">Before you ask</p>
-          <h2 className="text-5xl sm:text-7xl text-ng-charcoal font-display font-extrabold uppercase tracking-tight leading-[0.9]">
-            Fair <Hi>questions.</Hi>
-          </h2>
+          <SectionHead
+            eyebrow="Before you ask"
+            title={
+              <>
+                Fair <Hi>questions.</Hi>
+              </>
+            }
+          />
         </div>
 
         <div className="divide-y divide-ng-charcoal/15">
@@ -30,7 +34,7 @@ export default function FAQ({ items }: { items: FaqItem[] }) {
                   type="button"
                   id={`${id}-q`}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full py-7 text-left flex items-start justify-between gap-6 group"
+                  className="w-full pt-7 pb-6 text-left flex items-start justify-between gap-6 group"
                   aria-expanded={isOpen}
                   aria-controls={id}
                 >
@@ -56,7 +60,7 @@ export default function FAQ({ items }: { items: FaqItem[] }) {
                   className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                 >
                   <div className="overflow-hidden">
-                    <div className="pb-7 -mt-3 pl-11 pr-6 text-base text-ng-charcoal/80 leading-relaxed">{faq.a}</div>
+                    <div className="pb-7 pl-11 pr-6 text-base text-ng-charcoal/80 leading-relaxed">{faq.a}</div>
                   </div>
                 </div>
               </div>

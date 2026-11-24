@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { track } from "@/lib/track";
 import { shellOf } from "@/lib/dom";
+import { FitButton } from "./ui";
+import { bookHref, type PageKey } from "./Header";
 
 /**
  * Sticky phone button. Appears after 700px of scroll and steps aside
  * while the booking section or footer is on screen.
  */
-export default function MobileCTA() {
+export default function MobileCTA({ page }: { page: PageKey }) {
   const [past, setPast] = useState(false);
   const [nearEnd, setNearEnd] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -53,17 +53,7 @@ export default function MobileCTA() {
       }`}
       style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }}
     >
-      <a
-        href="#audit"
-        tabIndex={show ? 0 : -1}
-        onClick={() => track("cta_click", { where: "mobile_sticky" })}
-        className="flex items-center justify-between pl-6 pr-2 py-2 rounded-full bg-ng-charcoal text-ng-offwhite text-xs font-bold uppercase tracking-wider shadow-[0_16px_40px_-12px_rgba(31,31,31,0.6)]"
-      >
-        <span>See if you&rsquo;re a fit</span>
-        <span className="w-10 h-10 rounded-full bg-ng-orange flex items-center justify-center">
-          <ArrowUpRight className="w-4 h-4" />
-        </span>
-      </a>
+      <FitButton size="lg" block href={bookHref(page)} where="mobile_sticky" tabIndex={show ? 0 : -1} className="shadow-[0_16px_40px_-12px_rgba(31,31,31,0.6)]" />
     </div>
   );
 }

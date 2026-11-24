@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import SwipeHint from "../SwipeHint";
-import { Hi, R } from "../ui";
+import { Hi, R, SectionHead } from "../ui";
 
 type Leak = { n: string; quote: ReactNode; what: string; answer: ReactNode };
 
@@ -159,14 +159,20 @@ export default function TenLeaks() {
         {/* Header: heading left, context right, kept compact so the ledger fits the pinned screen */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
           <div className="lg:col-span-7">
-            <p className="font-serif italic text-xl sm:text-2xl text-ng-orange leading-none mb-4">Where the money goes</p>
-            <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.92] text-4xl sm:text-6xl">
-              Ten ways a{" "}
-              <Hi>
-                <R india="₹10 lakh" global="$100k" />
-              </Hi>{" "}
-              ad budget leaks.
-            </h2>
+            <SectionHead
+              dark
+              size="md"
+              eyebrow="Where the money goes"
+              title={
+                <>
+                  Ten ways a{" "}
+                  <Hi>
+                    <R india="₹10 lakh" global="$100k" />
+                  </Hi>{" "}
+                  ad budget leaks.
+                </>
+              }
+            />
           </div>
           <p className="lg:col-span-5 text-sm sm:text-base font-medium leading-relaxed text-ng-offwhite/70">
             Since 2022 we&rsquo;ve been inside D2C ad accounts across India and abroad, and the same ten leaks show up

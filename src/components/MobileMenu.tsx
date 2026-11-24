@@ -2,13 +2,13 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
-import { ArrowUpRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useModal } from "@/lib/useModal";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { CONTACT_EMAIL } from "@/lib/site";
-import { navLinks, type PageKey } from "./Header";
+import { bookHref, navLinks, type PageKey } from "./Header";
 import RegionSwitch from "./RegionSwitch";
-import { SmartLink } from "./ui";
+import { FitButton, SmartLink } from "./ui";
 
 interface MobileMenuProps {
   page: PageKey;
@@ -86,16 +86,7 @@ export default function MobileMenu({ page, open, onClose }: MobileMenuProps) {
       </nav>
 
       <div data-menu-foot className="px-6 pb-[calc(env(safe-area-inset-bottom,0px)+24px)] pt-6 space-y-4">
-        <a
-          href="#audit"
-          onClick={onClose}
-          className="w-full inline-flex items-center justify-between pl-6 pr-2 py-2 rounded-full bg-ng-charcoal text-ng-offwhite text-sm font-bold uppercase tracking-wider"
-        >
-          <span>See if you&rsquo;re a fit</span>
-          <span className="w-11 h-11 rounded-full bg-ng-orange flex items-center justify-center">
-            <ArrowUpRight className="w-5 h-5" />
-          </span>
-        </a>
+        <FitButton size="lg" block href={bookHref(page)} where="mobile_menu" onClick={onClose} />
         <div className="flex items-center justify-between text-xs font-bold text-ng-charcoal/65">
           <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4">
             {CONTACT_EMAIL}

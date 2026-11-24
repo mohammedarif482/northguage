@@ -6,24 +6,15 @@ import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { prefillBooking } from "@/lib/prefill";
 import { useRegion, type Region } from "@/lib/region";
 import { track } from "@/lib/track";
-import { FitButton, Hi } from "../ui";
+import { SPEND_BANDS } from "@/lib/content";
+import { FitButton, Hi, SectionHead } from "../ui";
 
 /* ---------- Copy: edit here only ---------- */
 type Opt = [label: string, key: string];
 
 const SPEND: Record<Region, Opt[]> = {
-  in: [
-    ["Under ₹5 lakh", "low"],
-    ["₹5 to 12 lakh", "a"],
-    ["₹12 to 30 lakh", "b"],
-    ["₹30 lakh+", "c"],
-  ],
-  gl: [
-    ["$50k and under", "a"],
-    ["$50k to 100k", "a"],
-    ["$100k to 250k", "b"],
-    ["$250k+", "c"],
-  ],
+  in: SPEND_BANDS.india.quiz.map((label, i) => [label, ["low", "plan", "b", "c"][i]] as Opt),
+  gl: SPEND_BANDS.global.quiz.map((label, i) => [label, ["low", "a", "b", "c"][i]] as Opt),
 };
 
 const Q: { q: string; key: "spend" | "pain" | "cm"; opts: Opt[] | null }[] = [
@@ -275,13 +266,16 @@ export default function LeakTest() {
 
       <div className="relative max-w-7xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div className="lg:col-span-5">
-          <p className="font-serif italic text-xl sm:text-2xl text-ng-orange leading-none mb-4">Free · 30 seconds</p>
-          <h2 className="font-display font-extrabold uppercase text-5xl sm:text-7xl tracking-tight leading-[0.9] mb-6">
-            Where is your <Hi>margin leaking?</Hi>
-          </h2>
-          <p className="text-base sm:text-lg text-ng-offwhite/75 font-medium max-w-md">
-            Three questions. You get a diagnosis and three fixes you can run this week, whether or not you ever speak to us.
-          </p>
+          <SectionHead
+            dark
+            eyebrow="Free · 30 seconds"
+            title={
+              <>
+                Where is your <Hi>margin leaking?</Hi>
+              </>
+            }
+            body="Three questions. You get a diagnosis and three fixes you can run this week, whether or not you ever speak to us."
+          />
         </div>
         <div className="lg:col-span-7 relative">
           {/* Region change restarts the quiz with the right spend bands */}

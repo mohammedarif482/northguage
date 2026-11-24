@@ -2,7 +2,7 @@
 
 import { HOOK_OS_PROOF } from "@/lib/content";
 import Fascinate from "../Fascinate";
-import { Counter, Fill, FitButton, GhostButton, Hi } from "../ui";
+import { Counter, Fill, FitButton, GhostButton, Hi, SectionHead } from "../ui";
 
 export default function HookOsEdge() {
   return (
@@ -10,16 +10,16 @@ export default function HookOsEdge() {
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-7">
-            <p className="font-serif italic text-xl sm:text-2xl text-ng-orange leading-none mb-4">Our edge · Built by an ISB-backed team</p>
-            <h2 className="font-display font-extrabold uppercase tracking-tight leading-[0.92] text-4xl sm:text-6xl lg:text-7xl">
-              Most agencies guess what will work. <Hi>We start from ads that already did.</Hi>
-            </h2>
-            <p className="mt-6 text-base sm:text-lg font-medium leading-relaxed text-ng-offwhite/75 max-w-2xl">
-              Hook OS is the system we built to make ads at the speed they die. Every brief starts from a library of
-              15,000+ winning ads, ads we&rsquo;ve run and ads we&rsquo;ve reverse-engineered, broken down into the hooks,
-              angles and formats that made them work. FASCINATE turns that library into creative for your brand, tested
-              every week.
-            </p>
+            <SectionHead
+              dark
+              eyebrow="Our edge · Built by an ISB-backed team"
+              title={
+                <>
+                  Most agencies guess what will work. <Hi>We start from ads that already did.</Hi>
+                </>
+              }
+              body="Hook OS is the system we built to make ads at the speed they die. Every brief starts from a library of 15,000+ winning ads, ads we’ve run and ads we’ve reverse-engineered, broken down into the hooks, angles and formats that made them work. FASCINATE turns that library into creative for your brand, tested every week."
+            />
             {/* Filled = book, ghost = learn more (same rule as every other section). */}
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
               <FitButton tone="orange" where="hook_os_edge" />
