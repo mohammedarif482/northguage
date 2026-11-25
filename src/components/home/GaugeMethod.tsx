@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { Hi, R, SectionHead } from "../ui";
 
@@ -80,45 +80,63 @@ const stages: Stage[] = [
 
 /* ---------- The line through the four stages ---------- */
 
-const RIBBON_TEXT = "MEASURE  ✦  MAKE  ✦  SCALE  ✦  KEEP  ✦  ONE P&L  ✦  ";
 /** Resting tilt of each card (the entrance animation settles here, not at 0). */
 const TILT = [-1.6, 1.3, 1.1, -1.4];
 
 type Box = { x: number; y: number; w: number; h: number };
 
+const K = 0.5523; // cubic-bezier circle constant
+
 /**
- * Builds the ribbon path from the card positions: in from the left above card 01, down the gutter,
- * a loop where the four corners meet, down again, and out to the right under card 04. It runs behind
- * the cards, so it shows in the margins and gutters and reads as a thread woven through the deck.
+ * A loop on a line travelling horizontally: from (x, y) heading `dir` (1 = right, -1 = left) the line
+ * swings up round a circle of radius r and comes back down, crossing itself just ahead of where it began.
+ */
+function loop(x: number, y: number, r: number, dir: 1 | -1) {
+  const cy = y - r;
+  const e = x + dir * r * 0.55; // lands a little ahead, so the loop crosses itself like a drawn line
+  return [
+    `C ${x + dir * K * r} ${y}, ${x + dir * r} ${cy + K * r}, ${x + dir * r} ${cy}`,
+    `C ${x + dir * r} ${cy - K * r}, ${x + dir * K * r} ${cy - r}, ${x} ${cy - r}`,
+    `C ${x - dir * K * r} ${cy - r}, ${x - dir * r} ${cy - K * r}, ${x - dir * r} ${cy}`,
+    `C ${x - dir * r} ${cy + K * r * 1.6}, ${e - dir * r * 0.5} ${y + r * 0.35}, ${e} ${y + r * 0.2}`,
+  ];
+}
+
+/**
+ * Hand-drawn style line (after the loose squiggles in the reference): in from the left with a curl,
+ * behind row one, a loop in the right margin, back along the gap between the rows with a loop where
+ * the four cards meet, a curl in the left margin, behind row two, and out to the right with a last loop.
+ * It runs behind the cards, so only the margins and gaps show: it reads as one line threading 01 → 04.
  */
 function ribbonPath(c: Box[], W: number) {
-  const [c1, , c3, c4] = c;
-  const mx = W / 2;
-  const my = (c1.y + c1.h + c3.y) / 2;
-  const top = c1.y - 44;
-  const bottom = c4.y + c4.h + 44;
-  const ax = c1.x + c1.w * 0.5;
-  const bx = c4.x + c4.w * 0.5;
-  const r = 58;
+  const [c1, , c3] = c;
+  const yA = c1.y + c1.h * 0.42;
+  const yB = c3.y + c3.h * 0.55;
+  const gap = (c1.y + c1.h + c3.y) / 2 + 10;
+  const xL = -38;
+  const xR = W + 38;
+  const r = 34;
   return [
-    `M ${-180} ${top + 70}`,
-    `C ${-20} ${top + 70}, ${ax - 220} ${top}, ${ax} ${top}`,
-    `C ${ax + 200} ${top}, ${mx} ${c1.y + 20}, ${mx} ${c1.y + c1.h * 0.5}`,
-    `L ${mx} ${my - r}`,
-    // the loop at the crossing
-    `C ${mx} ${my + r * 0.6}, ${mx + r * 1.5} ${my + r}, ${mx + r * 1.5} ${my}`,
-    `C ${mx + r * 1.5} ${my - r * 1.2}, ${mx - r * 1.5} ${my - r * 1.2}, ${mx - r * 1.5} ${my}`,
-    `C ${mx - r * 1.5} ${my + r}, ${mx} ${my + r * 0.6}, ${mx} ${my + r * 1.6}`,
-    `L ${mx} ${c3.y + c3.h * 0.5}`,
-    `C ${mx} ${bottom}, ${bx - 200} ${bottom}, ${bx} ${bottom}`,
-    `C ${bx + 220} ${bottom}, ${W + 20} ${bottom - 70}, ${W + 180} ${bottom - 70}`,
+    `M ${xL - 170} ${yA - 110}`,
+    `C ${xL - 90} ${yA - 110}, ${xL - 60} ${yA}, ${xL} ${yA}`,
+    ...loop(xL, yA, r, 1),
+    `C ${W * 0.3} ${yA + 50}, ${W * 0.7} ${yA - 50}, ${xR} ${yA}`,
+    ...loop(xR, yA, r, 1),
+    `C ${xR + 90} ${yA + 10}, ${xR + 70} ${gap}, ${W - 20} ${gap}`,
+    `C ${W * 0.75} ${gap - 14}, ${W * 0.62} ${gap + 14}, ${W / 2 + 10} ${gap}`,
+    ...loop(W / 2 + 10, gap, 20, -1),
+    `C ${W * 0.38} ${gap + 14}, ${W * 0.22} ${gap - 14}, ${20} ${gap}`,
+    `C ${xL - 70} ${gap}, ${xL - 90} ${yB - 10}, ${xL} ${yB}`,
+    ...loop(xL, yB, r, 1),
+    `C ${W * 0.3} ${yB - 50}, ${W * 0.7} ${yB + 50}, ${xR} ${yB}`,
+    ...loop(xR, yB, r, 1),
+    `C ${xR + 70} ${yB + 20}, ${xR + 100} ${yB + 80}, ${xR + 190} ${yB + 100}`,
   ].join(" ");
 }
 
 function GaugeRibbon({ deckRef }: { deckRef: React.RefObject<HTMLDivElement | null> }) {
-  const id = `gauge-line-${useId().replace(/:/g, "")}`;
   const [geo, setGeo] = useState<{ w: number; h: number; d: string } | null>(null);
-  const textRef = useRef<SVGTextPathElement>(null);
+  const pathRef = useRef<SVGPathElement>(null);
 
   // Layout boxes (offset*, unaffected by the cards' transforms), recomputed whenever the deck resizes.
   useEffect(() => {
@@ -127,7 +145,7 @@ function GaugeRibbon({ deckRef }: { deckRef: React.RefObject<HTMLDivElement | nu
     const measure = () => {
       const cards = Array.from(deck.querySelectorAll<HTMLElement>("[data-stage]"));
       if (cards.length !== 4 || getComputedStyle(deck).gridTemplateColumns.split(" ").length < 2) {
-        setGeo(null); // single column on phones: no ribbon
+        setGeo(null); // single column on phones: no line
         return;
       }
       const boxes = cards.map((el) => ({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight }));
@@ -139,16 +157,17 @@ function GaugeRibbon({ deckRef }: { deckRef: React.RefObject<HTMLDivElement | nu
     return () => ro.disconnect();
   }, [deckRef]);
 
-  // The words drift along the line as you scroll (scroll-linked, so it stops when you stop).
+  // The line draws itself as you scroll through the deck (scroll-linked: it stops when you stop).
   useEffect(() => {
-    const tp = textRef.current;
+    const path = pathRef.current;
     const deck = deckRef.current;
-    if (!geo || !tp || !deck || prefersReducedMotion()) return;
+    if (!geo || !path || !deck || prefersReducedMotion()) return;
     const { gsap } = getGsap();
+    const len = path.getTotalLength();
     const tw = gsap.fromTo(
-      tp,
-      { attr: { startOffset: "0%" } },
-      { attr: { startOffset: "-30%" }, ease: "none", scrollTrigger: { trigger: deck, start: "top bottom", end: "bottom top", scrub: 0.6 } }
+      path,
+      { strokeDasharray: len, strokeDashoffset: len },
+      { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: deck, start: "top 85%", end: "bottom 60%", scrub: 0.8 } }
     );
     return () => {
       tw.scrollTrigger?.kill();
@@ -165,15 +184,7 @@ function GaugeRibbon({ deckRef }: { deckRef: React.RefObject<HTMLDivElement | nu
       height={geo.h}
       viewBox={`0 0 ${geo.w} ${geo.h}`}
     >
-      <defs>
-        <path id={id} d={geo.d} />
-      </defs>
-      <path d={geo.d} fill="none" stroke="#1F1F1F" strokeWidth={40} strokeLinecap="round" strokeLinejoin="round" />
-      <text fill="#FFFDF2" fontSize={14} fontWeight={800} letterSpacing="2.5" dominantBaseline="central" style={{ fontFamily: "var(--font-sans)" }}>
-        <textPath ref={textRef} href={`#${id}`} startOffset="0%">
-          {RIBBON_TEXT.repeat(14)}
-        </textPath>
-      </text>
+      <path ref={pathRef} d={geo.d} fill="none" stroke="#FF4B00" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -217,12 +228,12 @@ export default function GaugeMethod() {
               </>
             }
             body="Most agencies run on people and spreadsheets. We run every account through four systems we built ourselves, so the work gets sharper with every client."
-            className="mb-14 sm:mb-20 md:mb-28"
+            className="mb-14 sm:mb-20"
           />
         </div>
 
-        {/* Wider gutters on md+ so the line threading through the deck is visible between the cards. */}
-        <div ref={deckRef} className="relative grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 md:gap-x-12 md:gap-y-14">
+        {/* A taller gap between the rows on md+ so the line running between them shows. */}
+        <div ref={deckRef} className="relative grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 md:gap-x-8 md:gap-y-16">
           <GaugeRibbon deckRef={deckRef} />
           {stages.map((s, i) => (
             <article
@@ -252,7 +263,7 @@ export default function GaugeMethod() {
           ))}
         </div>
 
-        <p className="mt-12 sm:mt-16 md:mt-28 text-center text-lg sm:text-2xl font-bold leading-snug max-w-3xl mx-auto">
+        <p className="mt-12 sm:mt-16 md:mt-20 text-center text-lg sm:text-2xl font-bold leading-snug max-w-3xl mx-auto">
           Every system feeds the next. What Measure finds sets the briefs. What Hook OS makes, we scale.{" "}
           <span className="text-ng-orange-ink">What we scale, Keep brings back.</span>
         </p>
