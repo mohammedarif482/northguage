@@ -5,7 +5,7 @@ import { findVisible } from "@/lib/dom";
 import { useState } from "react";
 import { HOOK_OS_LOOP_CENTRE } from "@/lib/content";
 import Fascinate from "../Fascinate";
-import { Fill, SectionHead } from "../ui";
+import { Fill, SectionHead, Watermark } from "../ui";
 
 /* ---------------- The problem ---------------- */
 
@@ -31,7 +31,10 @@ export function HookProblem() {
         />
         <div className="grid grid-cols-1 md:grid-cols-3 border-t border-ng-offwhite/20">
           {cards.map((c) => (
-            <article key={c.n} className="py-8 md:pr-8 md:[&:not(:first-child)]:pl-8 md:[&:not(:first-child)]:border-l border-b md:border-b-0 border-ng-offwhite/15">
+            <article key={c.n} className="relative isolate overflow-hidden py-8 md:pr-8 md:[&:not(:first-child)]:pl-8 md:[&:not(:first-child)]:border-l border-b md:border-b-0 border-ng-offwhite/15">
+              <Watermark tone="onDark" className="right-0 top-[-1rem]">
+                {c.n}
+              </Watermark>
               <span className="font-serif italic text-3xl leading-none text-ng-orange">{c.n}</span>
               <h3 className="mt-4 font-display font-extrabold uppercase text-3xl tracking-tight leading-[0.95]">{c.t}</h3>
               <p className="mt-4 text-base leading-relaxed opacity-80">{c.b}</p>

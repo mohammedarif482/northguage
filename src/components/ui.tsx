@@ -1,8 +1,19 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Award,
+  BadgePercent,
+  CalendarClock,
+  Clock,
+  FileCheck,
+  KeyRound,
+  TrendingUp,
+  UserRound,
+} from "lucide-react";
 import type { Dual } from "@/lib/content";
 import { track } from "@/lib/track";
 
@@ -215,29 +226,125 @@ export function GhostButton({
 }
 
 /* ------------------------------------------------------------------ */
-/* Ticks row */
+/* Ticks: the promises, shown as stamps */
 /* ------------------------------------------------------------------ */
 
 export type Tick = string | { text: string; only: "india" | "global" };
 
+/** Icon for a promise, picked from its wording (order matters: "Senior lead … hours" is about hours). */
+function TickIcon({ text, className }: { text: string; className?: string }) {
+  const t = text.toLowerCase();
+  const p = { className, strokeWidth: 2.2 };
+  if (t.includes("hours")) return <Clock {...p} />;
+  if (t.includes("lead")) return <UserRound {...p} />;
+  if (t.includes("own")) return <KeyRound {...p} />;
+  if (t.includes("markup") || t.includes("fee")) return <BadgePercent {...p} />;
+  if (t.includes("exit")) return <CalendarClock {...p} />;
+  if (t.includes("contract")) return <FileCheck {...p} />;
+  if (t.includes("winner")) return <TrendingUp {...p} />;
+  return <Award {...p} />;
+}
+
+const STAMP_FILLS = ["#FFFDF2", "#FFC83D", "#FFFDF2", "#B9A6FF", "#FFFDF2"];
+const STAMP_TILT = [-6, 4, -3, 5, -4];
+
+/** Circular stamp: the promise runs round the ring, its icon sits in the middle. */
+function Stamp({ text, index }: { text: string; index: number }) {
+  const id = `stamp-${useId().replace(/:/g, "")}`;
+  // Short promises repeat round the ring so the stamp never has a half-empty edge.
+  const unit = `${text.toUpperCase()}  ✦  `;
+  const ring = unit.length < 22 ? unit.repeat(2) : unit;
+  const R = 47;
+  const C = 2 * Math.PI * R;
+  // Size the type to the ring: long promises get a touch smaller, never below ~10px rendered.
+  const fs = Math.max(8.6, Math.min(10.5, (C / ring.length - 0.5) / 0.74));
+  return (
+    <span
+      className="relative block w-28 h-28 lg:w-32 lg:h-32 transition-transform duration-300 hover:rotate-0 hover:scale-105"
+      style={{ rotate: `${STAMP_TILT[index % STAMP_TILT.length]}deg` }}
+    >
+      <svg viewBox="0 0 120 120" className="absolute inset-0 w-full h-full drop-shadow-[0_8px_14px_rgba(31,31,31,0.16)]" aria-hidden="true">
+        <defs>
+          <path id={id} d={`M60,60 m-${R},0 a${R},${R} 0 1,1 ${R * 2},0 a${R},${R} 0 1,1 -${R * 2},0`} />
+        </defs>
+        <circle cx="60" cy="60" r="58" fill={STAMP_FILLS[index % STAMP_FILLS.length]} stroke="#1F1F1F" strokeWidth="2" />
+        <circle cx="60" cy="60" r="36" fill="none" stroke="#1F1F1F" strokeOpacity="0.35" strokeWidth="1.2" strokeDasharray="3 3" />
+        <text fontSize={fs} fontWeight="800" letterSpacing="0.5" fill="#1F1F1F" style={{ fontFamily: "var(--font-sans)" }}>
+          <textPath href={`#${id}`} textLength={C - 6} lengthAdjust="spacingAndGlyphs">
+            {ring}
+          </textPath>
+        </text>
+      </svg>
+      <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <span className="w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-ng-charcoal text-ng-orange flex items-center justify-center">
+          <TickIcon text={text} className="w-5 h-5" />
+        </span>
+      </span>
+    </span>
+  );
+}
+
+/**
+ * The promise row (ownership, fees, exit terms…). Stamps from `sm` up; on phones, where ring text
+ * would be too small to read, the same items become a two-column icon list.
+ */
 export function Ticks({ items, dark = false, className = "" }: { items: Tick[]; dark?: boolean; className?: string }) {
   return (
-    <ul className={`flex flex-wrap justify-center gap-x-0 gap-y-1.5 text-xs font-bold uppercase tracking-[0.18em] ${dark ? "text-ng-offwhite/70" : "text-ng-charcoal/65"} ${className}`}>
+    <ul className={`grid grid-cols-2 gap-x-4 gap-y-3 text-left sm:flex sm:flex-wrap sm:justify-center sm:gap-4 lg:gap-5 ${className}`}>
       {items.map((t, i) => {
         const text = typeof t === "string" ? t : t.text;
         const only = typeof t === "string" ? "" : t.only === "india" ? "r-inr" : "r-usd";
         return (
-          <li key={text} className={`${only} inline-flex items-center`}>
-            {i > 0 && (
-              <span aria-hidden="true" className="mx-3 text-ng-orange">
-                /
+          <li key={text} className={only}>
+            <span className="sr-only">{text}</span>
+            <span aria-hidden="true" className="hidden sm:block">
+              <Stamp text={text} index={i} />
+            </span>
+            <span
+              aria-hidden="true"
+              className={`flex items-center gap-2.5 sm:hidden text-xs font-bold uppercase tracking-[0.1em] leading-snug ${
+                dark ? "text-ng-offwhite/80" : "text-ng-charcoal/80"
+              }`}
+            >
+              <span className="w-8 h-8 shrink-0 rounded-full bg-ng-charcoal text-ng-orange flex items-center justify-center">
+                <TickIcon text={text} className="w-4 h-4" />
               </span>
-            )}
-            {text}
+              {text}
+            </span>
           </li>
         );
       })}
     </ul>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Card watermark: an oversized faded number behind a card's content */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Decorative only. The card needs `relative isolate overflow-hidden`; the watermark sits at z -1, so it
+ * paints over the card's background but under all of its content. `tone` is the colour that RAISES text
+ * contrast on that card: light on orange (charcoal text), dark on light cards, faint light on charcoal.
+ */
+export function Watermark({
+  children,
+  tone,
+  className = "",
+}: {
+  children: ReactNode;
+  tone: "onOrange" | "onLight" | "onDark";
+  className?: string;
+}) {
+  const colour = { onOrange: "rgba(255,253,242,0.24)", onLight: "rgba(31,31,31,0.07)", onDark: "rgba(255,253,242,0.06)" }[tone];
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none select-none absolute -z-10 font-display font-extrabold leading-none tracking-tighter text-[11rem] sm:text-[13rem] ${className}`}
+      style={{ color: colour }}
+    >
+      {children}
+    </span>
   );
 }
 

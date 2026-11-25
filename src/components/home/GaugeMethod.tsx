@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { Hi, R, SectionHead } from "../ui";
 
@@ -77,6 +77,107 @@ const stages: Stage[] = [
   },
 ];
 
+
+/* ---------- The line through the four stages ---------- */
+
+const RIBBON_TEXT = "MEASURE  ✦  MAKE  ✦  SCALE  ✦  KEEP  ✦  ONE P&L  ✦  ";
+/** Resting tilt of each card (the entrance animation settles here, not at 0). */
+const TILT = [-1.6, 1.3, 1.1, -1.4];
+
+type Box = { x: number; y: number; w: number; h: number };
+
+/**
+ * Builds the ribbon path from the card positions: in from the left above card 01, down the gutter,
+ * a loop where the four corners meet, down again, and out to the right under card 04. It runs behind
+ * the cards, so it shows in the margins and gutters and reads as a thread woven through the deck.
+ */
+function ribbonPath(c: Box[], W: number) {
+  const [c1, , c3, c4] = c;
+  const mx = W / 2;
+  const my = (c1.y + c1.h + c3.y) / 2;
+  const top = c1.y - 44;
+  const bottom = c4.y + c4.h + 44;
+  const ax = c1.x + c1.w * 0.5;
+  const bx = c4.x + c4.w * 0.5;
+  const r = 58;
+  return [
+    `M ${-180} ${top + 70}`,
+    `C ${-20} ${top + 70}, ${ax - 220} ${top}, ${ax} ${top}`,
+    `C ${ax + 200} ${top}, ${mx} ${c1.y + 20}, ${mx} ${c1.y + c1.h * 0.5}`,
+    `L ${mx} ${my - r}`,
+    // the loop at the crossing
+    `C ${mx} ${my + r * 0.6}, ${mx + r * 1.5} ${my + r}, ${mx + r * 1.5} ${my}`,
+    `C ${mx + r * 1.5} ${my - r * 1.2}, ${mx - r * 1.5} ${my - r * 1.2}, ${mx - r * 1.5} ${my}`,
+    `C ${mx - r * 1.5} ${my + r}, ${mx} ${my + r * 0.6}, ${mx} ${my + r * 1.6}`,
+    `L ${mx} ${c3.y + c3.h * 0.5}`,
+    `C ${mx} ${bottom}, ${bx - 200} ${bottom}, ${bx} ${bottom}`,
+    `C ${bx + 220} ${bottom}, ${W + 20} ${bottom - 70}, ${W + 180} ${bottom - 70}`,
+  ].join(" ");
+}
+
+function GaugeRibbon({ deckRef }: { deckRef: React.RefObject<HTMLDivElement | null> }) {
+  const id = `gauge-line-${useId().replace(/:/g, "")}`;
+  const [geo, setGeo] = useState<{ w: number; h: number; d: string } | null>(null);
+  const textRef = useRef<SVGTextPathElement>(null);
+
+  // Layout boxes (offset*, unaffected by the cards' transforms), recomputed whenever the deck resizes.
+  useEffect(() => {
+    const deck = deckRef.current;
+    if (!deck) return;
+    const measure = () => {
+      const cards = Array.from(deck.querySelectorAll<HTMLElement>("[data-stage]"));
+      if (cards.length !== 4 || getComputedStyle(deck).gridTemplateColumns.split(" ").length < 2) {
+        setGeo(null); // single column on phones: no ribbon
+        return;
+      }
+      const boxes = cards.map((el) => ({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight }));
+      setGeo({ w: deck.offsetWidth, h: deck.offsetHeight, d: ribbonPath(boxes, deck.offsetWidth) });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(deck);
+    return () => ro.disconnect();
+  }, [deckRef]);
+
+  // The words drift along the line as you scroll (scroll-linked, so it stops when you stop).
+  useEffect(() => {
+    const tp = textRef.current;
+    const deck = deckRef.current;
+    if (!geo || !tp || !deck || prefersReducedMotion()) return;
+    const { gsap } = getGsap();
+    const tw = gsap.fromTo(
+      tp,
+      { attr: { startOffset: "0%" } },
+      { attr: { startOffset: "-30%" }, ease: "none", scrollTrigger: { trigger: deck, start: "top bottom", end: "bottom top", scrub: 0.6 } }
+    );
+    return () => {
+      tw.scrollTrigger?.kill();
+      tw.revert();
+    };
+  }, [geo, deckRef]);
+
+  if (!geo) return null;
+  return (
+    <svg
+      aria-hidden="true"
+      className="absolute left-0 top-0 z-0 pointer-events-none overflow-visible"
+      width={geo.w}
+      height={geo.h}
+      viewBox={`0 0 ${geo.w} ${geo.h}`}
+    >
+      <defs>
+        <path id={id} d={geo.d} />
+      </defs>
+      <path d={geo.d} fill="none" stroke="#1F1F1F" strokeWidth={40} strokeLinecap="round" strokeLinejoin="round" />
+      <text fill="#FFFDF2" fontSize={14} fontWeight={800} letterSpacing="2.5" dominantBaseline="central" style={{ fontFamily: "var(--font-sans)" }}>
+        <textPath ref={textRef} href={`#${id}`} startOffset="0%">
+          {RIBBON_TEXT.repeat(14)}
+        </textPath>
+      </text>
+    </svg>
+  );
+}
+
 export default function GaugeMethod() {
   const deckRef = useRef<HTMLDivElement>(null);
 
@@ -116,16 +217,19 @@ export default function GaugeMethod() {
               </>
             }
             body="Most agencies run on people and spreadsheets. We run every account through four systems we built ourselves, so the work gets sharper with every client."
-            className="mb-14 sm:mb-20"
+            className="mb-14 sm:mb-20 md:mb-28"
           />
         </div>
 
-        <div ref={deckRef} className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          {stages.map((s) => (
+        {/* Wider gutters on md+ so the line threading through the deck is visible between the cards. */}
+        <div ref={deckRef} className="relative grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 md:gap-x-12 md:gap-y-14">
+          <GaugeRibbon deckRef={deckRef} />
+          {stages.map((s, i) => (
             <article
               key={s.move}
               data-stage
-              className={`relative rounded-card p-7 sm:p-10 flex flex-col shadow-card ${s.bg} ${s.ink}`}
+              style={{ rotate: `${TILT[i]}deg` }}
+              className={`relative z-10 rounded-card p-7 sm:p-10 flex flex-col shadow-card ${s.bg} ${s.ink}`}
             >
               <div className="flex items-start justify-between gap-4 mb-4">
                 <span className="font-serif italic text-3xl leading-none">{s.num}</span>
@@ -148,7 +252,7 @@ export default function GaugeMethod() {
           ))}
         </div>
 
-        <p className="mt-12 sm:mt-16 text-center text-lg sm:text-2xl font-bold leading-snug max-w-3xl mx-auto">
+        <p className="mt-12 sm:mt-16 md:mt-28 text-center text-lg sm:text-2xl font-bold leading-snug max-w-3xl mx-auto">
           Every system feeds the next. What Measure finds sets the briefs. What Hook OS makes, we scale.{" "}
           <span className="text-ng-orange-ink">What we scale, Keep brings back.</span>
         </p>

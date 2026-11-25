@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { MB_AUDIT_CASES, MB_PHASE_CASES } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import SwipeHint from "../SwipeHint";
-import { D, R, SectionHead } from "../ui";
+import { D, R, SectionHead, Watermark } from "../ui";
 
 /* ---------------- What we find in the audit ---------------- */
 
@@ -72,10 +72,13 @@ export function AuditFindings() {
             <article
               key={f.n}
               data-find
-              className={`shrink-0 w-[86%] sm:w-[60%] lg:w-auto snap-start rounded-card p-7 sm:p-9 flex flex-col shadow-card ${
+              className={`relative isolate overflow-hidden shrink-0 w-[86%] sm:w-[60%] lg:w-auto snap-start rounded-card p-7 sm:p-9 flex flex-col shadow-card ${
                 i === 0 ? "bg-ng-orange text-ng-charcoal" : i === 1 ? "bg-ng-charcoal text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"
               }`}
             >
+              <Watermark tone={i === 0 ? "onOrange" : i === 1 ? "onDark" : "onLight"} className="right-[-1rem] top-[-1.75rem]">
+                {f.n}
+              </Watermark>
               <span className="font-serif italic text-3xl leading-none">{f.n}</span>
               <h3 className="mt-4 font-display font-extrabold uppercase text-3xl sm:text-4xl tracking-tight leading-[0.92]">{f.title}</h3>
               <p className="mt-4 text-base leading-relaxed opacity-85">{f.body}</p>

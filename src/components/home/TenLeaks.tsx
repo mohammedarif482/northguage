@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import SwipeHint from "../SwipeHint";
-import { Hi, R, SectionHead } from "../ui";
+import { Hi, R, SectionHead, Watermark } from "../ui";
 
 type Leak = { n: string; quote: ReactNode; what: string; answer: ReactNode };
 
@@ -216,7 +216,7 @@ export default function TenLeaks() {
             return (
               <article
                 key={l.n}
-                className={`group/card snap-start shrink-0 w-[80vw] sm:w-[360px] lg:w-[370px] mr-4 lg:mr-5 rounded-card p-3 flex flex-col min-h-[400px] lg:min-h-0 lg:h-[min(400px,50vh)] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] transition-[transform,box-shadow,opacity] duration-300 ease-out lg:group-hover/track:opacity-60 lg:hover:!opacity-100 hover:-translate-y-2.5 hover:shadow-[0_40px_70px_-26px_rgba(0,0,0,0.85)]`}
+                className={`group/card relative isolate overflow-hidden snap-start shrink-0 w-[80vw] sm:w-[360px] lg:w-[370px] mr-4 lg:mr-5 rounded-card p-3 flex flex-col min-h-[400px] lg:min-h-0 lg:h-[min(400px,50vh)] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] transition-[transform,box-shadow,opacity] duration-300 ease-out lg:group-hover/track:opacity-60 lg:hover:!opacity-100 hover:-translate-y-2.5 hover:shadow-[0_40px_70px_-26px_rgba(0,0,0,0.85)]`}
                 style={
                   {
                     background: t.card,
@@ -228,6 +228,9 @@ export default function TenLeaks() {
                   } as React.CSSProperties
                 }
               >
+                <Watermark tone={l.band === "Measurement" ? "onOrange" : "onLight"} className="right-[-0.75rem] top-14">
+                  {l.n}
+                </Watermark>
                 <div className="px-3 pt-2 flex items-center justify-between">
                   <span
                     className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-ng-offwhite"
