@@ -1,4 +1,5 @@
 import SiteShell from "@/components/SiteShell";
+import { faqLd, JsonLd } from "@/lib/seo";
 import Hero from "@/components/home/Hero";
 import FishingLine from "@/components/FishingLine";
 import LogoRows from "@/components/LogoRows";
@@ -21,6 +22,8 @@ import { CAL } from "@/lib/content";
 
 export default function Home() {
   return (
+    <>
+      <JsonLd data={faqLd(MAIN_FAQ)} />
     <SiteShell
       page="main"
       splash
@@ -66,5 +69,6 @@ export default function Home() {
       />
       <FAQ items={MAIN_FAQ} />
     </SiteShell>
+    </>
   );
 }

@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Bricolage_Grotesque, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { REGION_SCRIPT } from "@/lib/region-script";
+import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -31,6 +32,13 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
+  applicationName: SITE_NAME,
+  category: "Marketing agency",
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: "website",
     url: "/",
@@ -50,20 +58,6 @@ export const viewport: Viewport = {
   themeColor: "#FCF5CD",
 };
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: SITE_NAME,
-  url: SITE_URL,
-  logo: `${SITE_URL}/northgauge-wordmark.svg`,
-  image: `${SITE_URL}/opengraph-image`,
-  description: SITE_DESCRIPTION,
-  email: CONTACT_EMAIL,
-  foundingDate: "2022",
-  address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
-  areaServed: ["India", "United States", "United Kingdom", "United Arab Emirates", "Saudi Arabia", "Australia"],
-  knowsAbout: ["Performance marketing", "Media buying", "Meta ads", "Creative strategy", "Retention marketing", "D2C growth"],
-};
 
 export default function RootLayout({
   children,
@@ -88,10 +82,8 @@ export default function RootLayout({
             __html: `try{var d=document.documentElement,r=matchMedia("(prefers-reduced-motion: reduce)").matches;if(r)d.dataset.motion="reduce";if(r||sessionStorage.getItem("ng_splash_seen"))d.dataset.splash="skip"}catch(e){}`,
           }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
+        <JsonLd data={organizationLd} />
+        <JsonLd data={websiteLd} />
         <noscript>
           <style>{`[data-hero-anim]{opacity:1!important}.ng-splash{display:none!important}`}</style>
         </noscript>

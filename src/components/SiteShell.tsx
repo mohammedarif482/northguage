@@ -5,7 +5,8 @@ import SmoothScroll from "./SmoothScroll";
 import SplashScreen from "./SplashScreen";
 import Header, { type PageKey } from "./Header";
 import ScrollHookMarker from "./ScrollHookMarker";
-import MobileCTA from "./MobileCTA";
+// import MobileCTA from "./MobileCTA"; // floating CTA off for now (see below)
+import AskAI from "./AskAI";
 import Footer from "./Footer";
 import CookieBanner from "./CookieBanner";
 import PrivacyModal from "./PrivacyModal";
@@ -42,7 +43,9 @@ export default function SiteShell({
           <main id="main" className="grow">
             {children}
           </main>
-          <MobileCTA page={page} />
+          {/* Floating CTA switched off for now: the sticky header already carries "See if you're a fit".
+              <MobileCTA page={page} /> */}
+          <AskAI />
           <Footer page={page} heading={footerHeading} onOpenPrivacy={() => setPrivacyOpen(true)} />
           <CookieBanner onOpenPrivacy={() => setPrivacyOpen(true)} />
           <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />

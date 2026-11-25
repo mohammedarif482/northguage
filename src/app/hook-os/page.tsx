@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
+import { faqLd, JsonLd, serviceLd } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import LogoRows from "@/components/LogoRows";
 import FishingLine from "@/components/FishingLine";
@@ -14,16 +15,24 @@ import { HOOK_FAQ } from "@/components/faqs";
 import { Counter, Hi } from "@/components/ui";
 import { CAL } from "@/lib/content";
 
+const HOOK_DESCRIPTION =
+  "Hook OS makes content that doubles as ad tests, built from 15,000+ winning ads and scored on FASCINATE. Shipped every week, reported on hook rate and cost per purchase.";
+
 export const metadata: Metadata = {
   title: "Hook OS",
-  description:
-    "Hook OS makes content that doubles as ad tests, built from 15,000+ winning ads and scored on FASCINATE. Shipped every week, reported on hook rate and cost per purchase.",
+  description: HOOK_DESCRIPTION,
   alternates: { canonical: "/hook-os" },
-  openGraph: { url: "/hook-os", title: "Hook OS | NorthGauge" },
+  openGraph: { description: HOOK_DESCRIPTION, url: "/hook-os", title: "Hook OS | NorthGauge", images: "/opengraph-image" },
+  twitter: { card: "summary_large_image", title: "Hook OS | NorthGauge", description: HOOK_DESCRIPTION, images: "/twitter-image" },
 };
 
 export default function HookOsPage() {
   return (
+    <>
+      {serviceLd({ name: "Hook OS", path: "/hook-os", description: HOOK_DESCRIPTION }).map((d, i) => (
+        <JsonLd key={i} data={d} />
+      ))}
+      <JsonLd data={faqLd(HOOK_FAQ)} />
     <SiteShell
       page="hook-os"
       footerHeading={
@@ -80,5 +89,6 @@ export default function HookOsPage() {
       />
       <FAQ items={HOOK_FAQ} />
     </SiteShell>
+    </>
   );
 }

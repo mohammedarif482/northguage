@@ -48,7 +48,7 @@ export default function MobileCTA({ page }: { page: PageKey }) {
     <div
       ref={rootRef}
       aria-hidden={!show}
-      className={`fixed inset-x-3 lg:inset-x-auto lg:right-8 z-40 transition-all duration-300 ${
+      className={`fixed right-3 left-[calc(0.75rem+3.75rem+0.5rem)] lg:left-auto lg:right-8 z-40 transition-all duration-300 ${
         show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6 pointer-events-none"
       }`}
       style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 16px)" }}

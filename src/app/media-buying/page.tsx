@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
+import { faqLd, JsonLd, serviceLd } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import FeaturedCase from "@/components/media/FeaturedCase";
 import LogoRows from "@/components/LogoRows";
@@ -15,16 +16,24 @@ import { MB_FAQ } from "@/components/faqs";
 import { Hi, R } from "@/components/ui";
 import { CAL, SPEND_BANDS } from "@/lib/content";
 
+const MB_DESCRIPTION =
+  "Meta-led media buying across Google, quick commerce and DSP, bought by contribution margin from kept orders. Flat fee, zero markup on spend, you own the ad accounts.";
+
 export const metadata: Metadata = {
   title: "Media buying",
-  description:
-    "Meta-led media buying across Google, quick commerce and DSP, bought by contribution margin from kept orders. Flat fee, zero markup on spend, you own the ad accounts.",
+  description: MB_DESCRIPTION,
   alternates: { canonical: "/media-buying" },
-  openGraph: { url: "/media-buying", title: "Media buying | NorthGauge" },
+  openGraph: { description: MB_DESCRIPTION, url: "/media-buying", title: "Media buying | NorthGauge", images: "/opengraph-image" },
+  twitter: { card: "summary_large_image", title: "Media buying | NorthGauge", description: MB_DESCRIPTION, images: "/twitter-image" },
 };
 
 export default function MediaBuyingPage() {
   return (
+    <>
+      {serviceLd({ name: "Media buying", path: "/media-buying", description: MB_DESCRIPTION }).map((d, i) => (
+        <JsonLd key={i} data={d} />
+      ))}
+      <JsonLd data={faqLd(MB_FAQ)} />
     <SiteShell
       page="media-buying"
       footerHeading={
@@ -85,5 +94,6 @@ export default function MediaBuyingPage() {
       />
       <FAQ items={MB_FAQ} />
     </SiteShell>
+    </>
   );
 }
