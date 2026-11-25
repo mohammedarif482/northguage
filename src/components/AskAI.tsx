@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { prefersReducedMotion } from "@/lib/motion";
 import { SITE_URL } from "@/lib/site";
 import { track } from "@/lib/track";
@@ -132,11 +132,19 @@ export default function AskAI() {
         aria-controls="ask-ai-menu"
         aria-label="Ask AI about NorthGauge"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center justify-center gap-2.5 w-[3.75rem] h-[3.75rem] lg:w-auto lg:h-auto lg:min-h-12 lg:pl-4 lg:pr-3 rounded-full bg-ng-offwhite text-ng-charcoal border border-ng-charcoal/10 shadow-[0_16px_40px_-14px_rgba(31,31,31,0.5)] hover:shadow-[0_20px_44px_-14px_rgba(31,31,31,0.6)] transition-shadow"
+        className="group flex items-center justify-center gap-2.5 w-[3.75rem] h-[3.75rem] lg:w-auto lg:h-auto lg:min-h-12 lg:pl-4 lg:pr-2 rounded-full bg-ng-offwhite text-ng-charcoal border border-ng-charcoal/10 shadow-[0_16px_40px_-14px_rgba(31,31,31,0.5)] hover:shadow-[0_20px_44px_-14px_rgba(31,31,31,0.6)] transition-shadow"
       >
         <LogoCycle paused={open || !visible} />
         <span className="hidden lg:inline text-sm font-bold">Ask AI about NorthGauge</span>
-        <Plus className={`hidden lg:block w-4 h-4 text-ng-charcoal/70 transition-transform ${open ? "rotate-45" : ""}`} />
+        {/* Same arrow dot as the header CTA. Hover turns it like the CTA; open points it up at the menu. */}
+        <span
+          className={`hidden lg:flex w-8 h-8 shrink-0 rounded-full bg-ng-orange text-ng-offwhite items-center justify-center transition-transform ${
+            open ? "-rotate-45" : "group-hover:rotate-45"
+          }`}
+          aria-hidden="true"
+        >
+          <ArrowUpRight className="w-4 h-4" />
+        </span>
       </button>
     </div>
   );
