@@ -7,8 +7,8 @@ import { prefersReducedMotion } from "@/lib/motion";
 import { SITE_URL } from "@/lib/site";
 import { track } from "@/lib/track";
 
-/** What the visitor's assistant is asked. It points at /llms.txt so the answer comes from our own copy. */
-const PROMPT = `I'm a D2C founder looking at NorthGauge (${SITE_URL}), a performance, creative and retention agency. Using their website and ${SITE_URL}/llms.txt, explain what they do, who they're a fit for, how they charge and what their terms are, and what I should ask before booking their free P&L audit.`;
+/** What the visitor's assistant is asked: neutral about who is asking. */
+const PROMPT = `I'm looking at NorthGauge (${SITE_URL}), a performance, creative and retention agency. Explain what they do, who they're a fit for, how they charge and what their terms are, and what I should ask before booking their free P&L audit.`;
 
 const q = encodeURIComponent(PROMPT);
 /** Logos in /public/ai (MIT, @lobehub/icons-static-svg; see LICENSE.txt there). */
