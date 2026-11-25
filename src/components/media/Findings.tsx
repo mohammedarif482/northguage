@@ -73,7 +73,7 @@ export function AuditFindings() {
               key={f.n}
               data-find
               className={`relative isolate overflow-hidden shrink-0 w-[86%] sm:w-[60%] lg:w-auto snap-start rounded-card p-7 sm:p-9 flex flex-col shadow-card ${
-                i === 0 ? "bg-ng-orange text-ng-charcoal" : i === 1 ? "bg-ng-charcoal text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"
+                i === 0 ? "bg-ng-orange text-ng-offwhite" : i === 1 ? "bg-ng-charcoal text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"
               }`}
             >
               <Watermark tone={i === 0 ? "onOrange" : i === 1 ? "onDark" : "onLight"} className="right-[-1rem] top-[-1.75rem]">
@@ -170,7 +170,7 @@ export function GrowthPlan() {
                   <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/55">{p.when}</span>
                   <h3 className="mt-1 font-display font-extrabold uppercase text-3xl tracking-tight leading-none">{p.name}</h3>
                   <p className="mt-4 text-sm leading-relaxed text-ng-charcoal/75">{p.what}</p>
-                  <div className="mt-5 rounded-xl bg-ng-orange text-ng-charcoal px-4 py-3">
+                  <div className="mt-5 rounded-xl bg-ng-orange text-ng-offwhite px-4 py-3">
                     <span className="block text-xs font-bold uppercase tracking-[0.18em] opacity-80">Gate</span>
                     <span className="text-sm font-bold leading-snug">{p.gate}</span>
                   </div>
@@ -236,8 +236,7 @@ export function Structure() {
               data-layer
               className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center rounded-card px-6 sm:px-7 py-5 sm:py-6"
               style={{
-                background: ["#FF4B00", "#FF6A2B", "#3A3936", "#2C2B29"][i],
-                color: i < 2 ? "#1F1F1F" : undefined,
+                background: ["#FF4B00", "#E04200", "#3A3936", "#2C2B29"][i],
                 marginLeft: `${i * 1.25}%`,
                 marginRight: `${(3 - i) * 1.25}%`,
               }}

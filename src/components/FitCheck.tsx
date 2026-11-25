@@ -100,7 +100,7 @@ export default function FitCheck({
     <section
       id="audit"
       data-marker
-      className={`relative py-24 sm:py-32 overflow-hidden ${orange ? "bg-ng-orange text-ng-charcoal" : "bg-ng-cream text-ng-charcoal"}`}
+      className={`relative py-24 sm:py-32 overflow-hidden ${orange ? "bg-ng-orange text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"}`}
     >
       <div className="absolute -bottom-28 -right-28 w-[450px] sm:w-[650px] h-[450px] sm:h-[650px] opacity-[0.06] pointer-events-none select-none">
         <Image src="/northgauge-hook.svg" alt="" fill className="object-contain brightness-0" />
@@ -165,22 +165,22 @@ export default function FitCheck({
                 )}
               </div>
             </div>
-            <p className={`text-center text-xs mt-5 font-medium leading-relaxed ${orange ? "text-ng-charcoal/80" : "text-ng-charcoal/65"}`}>
+            <p className={`text-center text-xs mt-5 font-medium leading-relaxed ${orange ? "text-ng-offwhite" : "text-ng-charcoal/65"}`}>
               {note}
             </p>
           </div>
         </div>
 
         {/* Steps: one horizontal row under the booking area */}
-        <ol className={`mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-10 border-t ${orange ? "border-ng-charcoal/20" : "border-ng-charcoal/12"}`}>
+        <ol className={`mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-10 border-t ${orange ? "border-ng-offwhite/25" : "border-ng-charcoal/12"}`}>
           {steps.map((s, i) => (
             <li
               key={s.title}
-              className={`rounded-card p-6 sm:p-7 ${orange ? "bg-ng-offwhite/25" : "bg-ng-offwhite"}`}
+              className={`rounded-card p-6 sm:p-7 ${orange ? "bg-ng-charcoal/15" : "bg-ng-offwhite"}`}
             >
-              <span className={`font-serif italic text-2xl leading-none ${orange ? "text-ng-charcoal" : "text-ng-orange-ink"}`}>0{i + 1}</span>
+              <span className={`font-serif italic text-2xl leading-none ${orange ? "text-ng-offwhite" : "text-ng-orange-ink"}`}>0{i + 1}</span>
               <h3 className="mt-3 text-lg font-extrabold">{s.title}</h3>
-              <p className={`mt-2 text-sm leading-relaxed ${orange ? "text-ng-charcoal/80" : "text-ng-charcoal/70"}`}>{s.body}</p>
+              <p className={`mt-2 text-sm leading-relaxed ${orange ? "text-ng-offwhite" : "text-ng-charcoal/70"}`}>{s.body}</p>
             </li>
           ))}
         </ol>

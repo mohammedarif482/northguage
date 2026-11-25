@@ -162,6 +162,7 @@ body {
   outline-offset: 3px;
 }
 .bg-ng-orange :focus-visible,
+.bg-ng-orange :focus-visible,
 .bg-ng-orange:focus-visible,
 .ng-on-orange :focus-visible {
   outline-color: var(--color-ng-charcoal);

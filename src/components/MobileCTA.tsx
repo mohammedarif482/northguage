@@ -6,8 +6,8 @@ import { FitButton } from "./ui";
 import { bookHref, type PageKey } from "./Header";
 
 /**
- * Sticky phone button. Appears after 700px of scroll and steps aside
- * while the booking section or footer is on screen.
+ * Floating "See if you're a fit" button: a full-width bar on phones, a pill bottom-right on desktop.
+ * Appears after 700px of scroll and steps aside while the booking section or footer is on screen.
  */
 export default function MobileCTA({ page }: { page: PageKey }) {
   const [past, setPast] = useState(false);
@@ -48,12 +48,20 @@ export default function MobileCTA({ page }: { page: PageKey }) {
     <div
       ref={rootRef}
       aria-hidden={!show}
-      className={`lg:hidden fixed inset-x-3 z-40 transition-all duration-300 ${
+      className={`fixed inset-x-3 lg:inset-x-auto lg:right-8 z-40 transition-all duration-300 ${
         show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6 pointer-events-none"
       }`}
-      style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }}
+      style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 16px)" }}
     >
-      <FitButton size="lg" block href={bookHref(page)} where="mobile_sticky" tabIndex={show ? 0 : -1} className="shadow-[0_16px_40px_-12px_rgba(31,31,31,0.6)]" />
+      {/* Phones: full-width bar. Desktop: a compact pill in the bottom-right corner. */}
+      <FitButton
+        size="lg"
+        block
+        href={bookHref(page)}
+        where="floating_cta"
+        tabIndex={show ? 0 : -1}
+        className="lg:inline-flex lg:w-auto lg:gap-4 shadow-[0_16px_40px_-12px_rgba(31,31,31,0.6)] hover:shadow-[0_20px_44px_-12px_rgba(31,31,31,0.7)]"
+      />
     </div>
   );
 }

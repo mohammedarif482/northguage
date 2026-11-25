@@ -96,7 +96,7 @@ const BANDS: { band: string; leaks: Leak[] }[] = [
 
 /** Each band gets a colour from the site palette; the rail and its cards share it. */
 const TONE: Record<string, { card: string; ink: string; muted: string; chip: string; dot: string }> = {
-  Measurement: { card: "#FF4B00", ink: "#1F1F1F", muted: "#1F1F1F", chip: "#1F1F1F", dot: "#FF4B00" },
+  Measurement: { card: "#FF4B00", ink: "#FFFDF2", muted: "#FFFDF2", chip: "#1F1F1F", dot: "#FF4B00" },
   "Creative and scale": { card: "#FFC83D", ink: "#1F1F1F", muted: "rgba(31,31,31,0.85)", chip: "#1F1F1F", dot: "#FFC83D" },
   Retention: { card: "#B9A6FF", ink: "#1F1F1F", muted: "rgba(31,31,31,0.85)", chip: "#1F1F1F", dot: "#B9A6FF" },
   "The agency itself": { card: "#FCF5CD", ink: "#1F1F1F", muted: "rgba(31,31,31,0.85)", chip: "#1F1F1F", dot: "#FCF5CD" },

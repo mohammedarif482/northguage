@@ -73,7 +73,7 @@ export default function Header({ page }: { page: PageKey }) {
                   key={l.label}
                   href={l.href}
                   aria-current={l.active ? "page" : undefined}
-                  className={`px-4 xl:px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-xs border transition-all duration-150 ${
+                  className={`px-4 xl:px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-all duration-150 ${
                     l.active
                       ? "bg-ng-charcoal text-ng-offwhite border-ng-charcoal"
                       : "bg-white text-ng-charcoal hover:text-ng-orange border-ng-charcoal/10 hover:border-ng-charcoal/30"

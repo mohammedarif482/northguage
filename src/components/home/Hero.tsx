@@ -123,7 +123,7 @@ export default function Hero() {
 
         {/* Ads strip (replaces the hero video) */}
         <div className="relative w-full max-w-4xl mt-14 sm:mt-16">
-          <span data-hero-anim data-hero-pop className="ng-sticker absolute -top-4 left-2 sm:left-6 z-20 -rotate-6 bg-ng-orange text-ng-charcoal">
+          <span data-hero-anim data-hero-pop className="ng-sticker absolute -top-4 left-2 sm:left-6 z-20 -rotate-6 bg-ng-orange text-ng-offwhite">
             ✦ Ads we&rsquo;ve made
           </span>
           <div className="flex items-end justify-center gap-2.5 sm:gap-5">

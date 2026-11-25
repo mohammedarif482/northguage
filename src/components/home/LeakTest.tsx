@@ -50,7 +50,7 @@ const LEAK: Record<string, { title: string; fixes: string[]; bg: string; ink: st
       "Judge campaigns on blended revenue over total ad spend for 14 days, not on in-platform ROAS.",
     ],
     bg: "bg-ng-orange",
-    ink: "text-ng-charcoal",
+    ink: "text-ng-offwhite",
   },
   creative: {
     title: "Your leak is creative fatigue.",

@@ -30,7 +30,7 @@ export default function RegionSwitch({ compact = false, className = "" }: { comp
     <div
       role="group"
       aria-label="Market"
-      className={`items-center p-1 rounded-full bg-white border border-ng-charcoal/10 shadow-xs ${className}`}
+      className={`items-center p-1 rounded-full bg-white border border-ng-charcoal/10 ${className}`}
     >
       {opts.map((o) => (
         <button

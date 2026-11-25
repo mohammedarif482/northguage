@@ -143,7 +143,7 @@ export function WeeklyRhythm() {
             <li
               key={d.day}
               className={`shrink-0 w-[70%] sm:w-[40%] lg:w-auto snap-start rounded-card p-6 flex flex-col min-h-[240px] ${
-                i === 4 ? "bg-ng-orange text-ng-charcoal" : "bg-ng-cream text-ng-charcoal"
+                i === 4 ? "bg-ng-orange text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"
               }`}
             >
               <span className="font-serif italic text-xl text-current opacity-80">{d.day}</span>
@@ -233,7 +233,7 @@ export function Channels() {
                 c.big
                   ? "sm:col-span-2 lg:row-span-2 bg-ng-charcoal text-ng-offwhite min-h-[320px]"
                   : c.name === "Blended P&L"
-                    ? "bg-ng-orange text-ng-charcoal"
+                    ? "bg-ng-orange text-ng-offwhite"
                     : "bg-ng-offwhite text-ng-charcoal"
               }`}
             >

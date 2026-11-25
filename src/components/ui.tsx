@@ -81,7 +81,7 @@ type SurfaceTone = "light" | "dark" | "orange";
 const HEAD_TONES: Record<SurfaceTone, { eyebrow: string; title: string; body: string }> = {
   light: { eyebrow: "text-ng-orange-ink", title: "text-ng-charcoal", body: "text-ng-charcoal/75" },
   dark: { eyebrow: "text-ng-orange", title: "text-ng-offwhite", body: "text-ng-offwhite/75" },
-  orange: { eyebrow: "text-ng-charcoal", title: "text-ng-charcoal", body: "text-ng-charcoal/85" },
+  orange: { eyebrow: "text-ng-offwhite", title: "text-ng-offwhite", body: "text-ng-offwhite" },
 };
 
 /** The one section header. `lg` for main sections, `md` for compact or secondary ones. */
@@ -173,7 +173,7 @@ export function FitButton({
 }) {
   const tones = {
     dark: { btn: "bg-ng-charcoal hover:bg-black text-ng-offwhite", dot: "bg-ng-orange text-ng-offwhite" },
-    orange: { btn: "bg-ng-orange hover:brightness-110 text-ng-charcoal", dot: "bg-ng-charcoal text-ng-offwhite" },
+    orange: { btn: "bg-ng-orange hover:bg-ng-orange-dark text-ng-offwhite", dot: "bg-ng-charcoal text-ng-offwhite" },
     light: { btn: "bg-ng-offwhite hover:bg-white text-ng-charcoal", dot: "bg-ng-orange text-ng-offwhite" },
   }[tone];
   const s = BUTTON_SIZES[size];
@@ -353,7 +353,7 @@ export function Watermark({
   tone: "onOrange" | "onLight" | "onDark";
   className?: string;
 }) {
-  const colour = { onOrange: "rgba(255,253,242,0.24)", onLight: "rgba(31,31,31,0.07)", onDark: "rgba(255,253,242,0.06)" }[tone];
+  const colour = { onOrange: "rgba(31,31,31,0.14)", onLight: "rgba(31,31,31,0.07)", onDark: "rgba(255,253,242,0.06)" }[tone];
   return (
     <span
       aria-hidden="true"

@@ -38,7 +38,7 @@ export default function Fascinate({ dark = false, line }: { dark?: boolean; line
               onClick={() => setActive(on ? null : i)}
               className={`group relative rounded-2xl aspect-[4/5] sm:aspect-[3/5] flex flex-col items-center justify-center gap-1 sm:gap-2 p-2 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-ng-orange ${
                 on
-                  ? "bg-ng-orange text-ng-charcoal -translate-y-1.5 -rotate-2 shadow-[0_18px_30px_-12px_rgba(255,75,0,0.55)]"
+                  ? "bg-ng-orange text-ng-offwhite -translate-y-1.5 -rotate-2 shadow-[0_18px_30px_-12px_rgba(255,75,0,0.55)]"
                   : dark
                     ? "bg-ng-offwhite/8 text-ng-offwhite hover:bg-ng-offwhite/12"
                     : "bg-ng-offwhite text-ng-charcoal border border-ng-charcoal/10 hover:border-ng-charcoal/25"

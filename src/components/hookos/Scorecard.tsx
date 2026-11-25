@@ -44,7 +44,7 @@ const sample = [
   { ad: "Ad C", verdict: "Kill", bars: [0.65, 0.4, 0.7, 0.15], lesson: "Discount-first messaging trains the wrong buyer" },
 ];
 const verdictTone: Record<string, string> = {
-  Scale: "bg-ng-orange text-ng-charcoal",
+  Scale: "bg-ng-orange text-ng-offwhite",
   Iterate: "bg-ng-sun text-ng-charcoal",
   Kill: "bg-ng-charcoal text-ng-offwhite",
 };

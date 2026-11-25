@@ -32,8 +32,8 @@ const stages: Stage[] = [
     get: "Attribution gap, break-even ROAS per SKU, your three biggest leaks ranked",
     answer: "Contribution margin per order",
     bg: "bg-ng-orange",
-    ink: "text-ng-charcoal",
-    muted: "text-ng-charcoal/85",
+    ink: "text-ng-offwhite",
+    muted: "text-ng-offwhite",
     chip: "bg-ng-charcoal text-ng-offwhite",
   },
   {
@@ -73,7 +73,7 @@ const stages: Stage[] = [
     bg: "bg-ng-charcoal",
     ink: "text-ng-offwhite",
     muted: "text-ng-offwhite/75",
-    chip: "bg-ng-orange text-ng-charcoal",
+    chip: "bg-ng-orange text-ng-offwhite",
   },
 ];
 

@@ -153,7 +153,7 @@ export function HookLoop() {
                     aria-controls="station-card"
                     onClick={() => setActive(i)}
                     className={`absolute ${st.pos} z-10 min-h-11 px-4 sm:px-5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-lg transition-all ${
-                      active === i ? "bg-ng-orange text-ng-charcoal scale-110" : "bg-ng-offwhite text-ng-charcoal hover:bg-white hover:scale-105"
+                      active === i ? "bg-ng-orange text-ng-offwhite scale-110" : "bg-ng-offwhite text-ng-charcoal hover:bg-white hover:scale-105"
                     }`}
                   >
                     {st.name}

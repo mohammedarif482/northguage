@@ -114,7 +114,7 @@ export default function FitSection() {
               {["Beauty and personal care", "Health and nutrition", "Fashion"].map((p, i) => (
                 <li
                   key={p}
-                  className={`ng-sticker shadow-none ${i === 0 ? "bg-ng-orange text-ng-charcoal" : i === 1 ? "bg-ng-charcoal text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"}`}
+                  className={`ng-sticker shadow-none ${i === 0 ? "bg-ng-orange text-ng-offwhite" : i === 1 ? "bg-ng-charcoal text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"}`}
                 >
                   {p}
                 </li>
@@ -153,7 +153,7 @@ export default function FitSection() {
         </div>
 
         <div className="mt-14 sm:mt-20 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          <div className="rounded-card bg-ng-orange text-ng-charcoal p-7 sm:p-10">
+          <div className="rounded-card bg-ng-orange text-ng-offwhite p-7 sm:p-10">
             <h3 className="font-display font-extrabold uppercase text-3xl sm:text-4xl tracking-tight leading-none mb-6">We are a fit if</h3>
             <ul className="space-y-4">
               {fitIf.map((t) => (
