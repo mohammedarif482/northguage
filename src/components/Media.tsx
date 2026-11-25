@@ -21,11 +21,14 @@ export default function Media({
   tone = "cream",
   className = "",
   sizes = "(min-width: 1024px) 25vw, 50vw",
+  radius = "rounded-2xl",
 }: {
   item: Creative;
   tone?: "cream" | "orange" | "sun" | "lilac" | "charcoal";
   className?: string;
   sizes?: string;
+  /** Corner radius class (smaller inside a Polaroid frame). */
+  radius?: string;
 }) {
   const box = `${aspectClass[item.aspect]} ${className}`;
   if (!item.src) {
@@ -34,14 +37,14 @@ export default function Media({
         label={`${item.label} ${item.aspect.replace("/", ":")}`}
         kind={item.aspect === "4/5" ? "image" : "video"}
         tone={tone}
-        className={box}
+        className={`${box} ${radius}`}
       />
     );
   }
   if (isVideo(item.src)) {
     return (
       <video
-        className={`${box} w-full object-cover rounded-2xl bg-ng-charcoal`}
+        className={`${box} w-full object-cover ${radius} bg-ng-charcoal`}
         src={item.src}
         poster={item.poster || undefined}
         muted
@@ -54,7 +57,7 @@ export default function Media({
     );
   }
   return (
-    <div className={`${box} relative overflow-hidden rounded-2xl`}>
+    <div className={`${box} relative overflow-hidden ${radius}`}>
       <Image src={item.src} alt={item.label} fill sizes={sizes} className="object-cover" loading="lazy" />
     </div>
   );

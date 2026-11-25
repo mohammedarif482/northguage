@@ -319,6 +319,23 @@ export function Ticks({ items, dark = false, className = "" }: { items: Tick[]; 
 }
 
 /* ------------------------------------------------------------------ */
+/* Polaroid: a white instant-photo frame with the format printed underneath */
+/* ------------------------------------------------------------------ */
+
+/** Frames a creative tile so it reads as a finished piece of work. Caption = the tile's existing label. */
+export function Polaroid({ caption, children, className = "" }: { caption: string; children: ReactNode; className?: string }) {
+  return (
+    <figure className={`bg-white p-1.5 pb-3 sm:p-2.5 sm:pb-1 rounded-lg shadow-tile ${className}`}>
+      {children}
+      <figcaption className="hidden sm:flex items-center justify-between gap-2 px-1 pt-2.5 pb-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-ng-charcoal">
+        <span className="truncate">{caption}</span>
+        <span className="w-2 h-2 shrink-0 rounded-full bg-ng-orange" aria-hidden="true" />
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Card watermark: an oversized faded number behind a card's content */
 /* ------------------------------------------------------------------ */
 

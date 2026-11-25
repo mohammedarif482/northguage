@@ -23,7 +23,7 @@ export default function Placeholder({ label, tone = "cream", kind = "image", cla
     <div
       role="img"
       aria-label={`Placeholder: ${label}`}
-      className={`ng-placeholder flex items-center justify-center rounded-2xl ${tones[tone]} ${className}`}
+      className={`ng-placeholder flex items-center justify-center ${tones[tone]} ${className.includes("rounded-") ? "" : "rounded-2xl"} ${className}`}
     >
       {/* faint hook watermark */}
       <div

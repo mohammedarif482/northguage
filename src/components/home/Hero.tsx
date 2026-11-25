@@ -6,7 +6,7 @@ import { HERO_ADS, SPEND_BANDS, STATS } from "@/lib/content";
 import { useSplashDone } from "../SiteShell";
 import SpinBadge from "../SpinBadge";
 import Media from "../Media";
-import { D, FitButton, GhostButton, IsbBadge, R, SmartLink, Ticks } from "../ui";
+import { D, FitButton, GhostButton, IsbBadge, Polaroid, R, SmartLink, Ticks } from "../ui";
 
 const pills = [
   { label: "Ads", href: "/media-buying", pos: "xl:-top-6 xl:right-[-6%]", rot: "-rotate-[4deg]" },
@@ -132,9 +132,11 @@ export default function Hero() {
                 key={i}
                 data-hero-anim
                 data-hero-card
-                className={`${ad.aspect === "9/16" ? "w-[21%]" : "w-[26%]"} rounded-2xl shadow-tile will-change-transform`}
+                className={`${ad.aspect === "9/16" ? "w-[21%]" : "w-[26%]"} will-change-transform`}
               >
-                <Media item={ad} tone={tileTones[i]} sizes="(min-width: 1024px) 240px, 25vw" />
+                <Polaroid caption={ad.label}>
+                  <Media item={ad} tone={tileTones[i]} radius="rounded-md" sizes="(min-width: 1024px) 240px, 25vw" />
+                </Polaroid>
               </div>
             ))}
           </div>

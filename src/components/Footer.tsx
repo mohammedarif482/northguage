@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { SOCIAL } from "@/lib/content";
@@ -14,6 +15,18 @@ interface FooterProps {
 }
 
 export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
+  const lineRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const line = lineRef.current;
+    if (!line || prefersReducedMotion()) return;
+    const { gsap } = getGsap();
+    const tw = gsap.from(line, { scaleY: 0, duration: 0.8, ease: "power2.out", scrollTrigger: { trigger: line, start: "top 95%" } });
+    return () => {
+      tw.scrollTrigger?.kill();
+      tw.revert();
+    };
+  }, []);
+
   const services = [
     { label: "Media buying", href: "/media-buying" },
     { label: "Hook OS", href: "/hook-os" },
@@ -96,7 +109,7 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
 
         {/* Legal line */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mt-14 sm:mt-16 pt-6 border-t border-ng-offwhite/10 text-xs font-bold text-ng-offwhite/60">
-          <p className="max-w-3xl leading-relaxed">
+          <p className="max-w-3xl lg:max-w-xl leading-relaxed">
             © 2026 NorthGauge · Est. 2022 · Mumbai · Working with D2C brands in India, the US, UK, Middle East and
             Australia.{" "}
             <R india="Fees exclude 18% GST." global="International fees are billed in USD." />
@@ -114,8 +127,9 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
         </div>
       </div>
 
-      {/* Giant bleeding wordmark */}
+      {/* Giant bleeding wordmark. On desktop a line drops onto its hook "g", the same move as the splash. */}
       <div className="relative z-10 px-4 sm:px-6 mt-4 -mb-[6%]">
+        <div ref={lineRef} aria-hidden="true" className="hidden lg:block absolute left-[calc(1.5rem+(100%-3rem)*0.528)] bottom-[96.6%] -translate-x-1/2 w-[3px] h-20 rounded-full bg-ng-cream origin-top" />
         <div
           role="img"
           aria-label="NorthGauge"

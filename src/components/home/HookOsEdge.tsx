@@ -1,8 +1,61 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { Play } from "lucide-react";
+import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { HOOK_OS_PROOF } from "@/lib/content";
 import Fascinate from "../Fascinate";
 import { Counter, Fill, FitButton, GhostButton, Hi, SectionHead } from "../ui";
+
+
+/**
+ * A trail of faded ad cards behind the "15,000+" library claim: one live ad in front, the library
+ * fanning out behind it. The cards slide out of the front card once as the section scrolls in.
+ */
+function AdTrail() {
+  const ref = useRef<HTMLDivElement>(null);
+  const ghosts = [0.05, 0.08, 0.12, 0.17, 0.24];
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    const { gsap } = getGsap();
+    const ctx = gsap.context(() => {
+      gsap.from("[data-ghost]", {
+        x: (i: number) => (ghosts.length - i) * 44,
+        opacity: 0,
+        duration: 0.9,
+        ease: "power3.out",
+        stagger: { each: 0.06, from: "end" },
+        scrollTrigger: { trigger: el, start: "top 85%" },
+      });
+    }, el);
+    return () => ctx.revert();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <div ref={ref} aria-hidden="true" className="flex items-end mb-6 sm:mb-8 pl-1">
+      {ghosts.map((o, i) => (
+        <span
+          key={i}
+          data-ghost
+          className="w-14 h-[4.5rem] sm:w-20 sm:h-24 rounded-xl border border-ng-offwhite/10 -ml-9 first:ml-0 sm:-ml-12"
+          style={{ background: `rgba(255,253,242,${o})` }}
+        />
+      ))}
+      <span className="relative w-14 h-[4.5rem] sm:w-20 sm:h-24 rounded-xl bg-ng-orange -ml-9 sm:-ml-12 shadow-[0_14px_30px_-12px_rgba(255,75,0,0.6)] flex flex-col justify-between p-2">
+        <span className="w-6 h-6 rounded-full bg-ng-charcoal text-ng-orange flex items-center justify-center">
+          <Play className="w-3 h-3 translate-x-[1px]" fill="currentColor" />
+        </span>
+        <span className="space-y-1">
+          <span className="block h-1 rounded-full bg-ng-charcoal/60 w-4/5" />
+          <span className="block h-1 rounded-full bg-ng-charcoal/40 w-3/5" />
+        </span>
+      </span>
+    </div>
+  );
+}
 
 export default function HookOsEdge() {
   return (
@@ -31,6 +84,7 @@ export default function HookOsEdge() {
 
           {/* Typographic: the number is the visual */}
           <div className="lg:col-span-5">
+            <AdTrail />
             <div className="font-display font-extrabold text-ng-orange leading-[0.85] tracking-tighter text-[clamp(4.5rem,11vw,10rem)] lg:text-[clamp(5rem,9vw,9.5rem)]">
               <Counter to={15000} />
             </div>

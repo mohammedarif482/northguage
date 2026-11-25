@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Minus } from "lucide-react";
 import { CREATIVE_COUNT, HOOK_OS_WORK } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import Media from "../Media";
-import { Fill, FitButton, R, SectionHead } from "../ui";
+import { Fill, FitButton, Polaroid, R, SectionHead } from "../ui";
 
 /* ---------------- What ships every month ---------------- */
 
@@ -147,8 +147,10 @@ export function WorkGrid() {
         />
         <div ref={ref} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 items-end">
           {HOOK_OS_WORK.map((w, i) => (
-            <div key={i} data-work className="rounded-2xl shadow-tile">
-              <Media item={w} tone={tones[i]} sizes="(min-width: 1024px) 16vw, 45vw" />
+            <div key={i} data-work style={{ rotate: `${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg` }}>
+              <Polaroid caption={w.label}>
+                <Media item={w} tone={tones[i]} radius="rounded-md" sizes="(min-width: 1024px) 16vw, 45vw" />
+              </Polaroid>
             </div>
           ))}
         </div>
@@ -160,6 +162,7 @@ export function WorkGrid() {
 /* ---------------- Built for your category ---------------- */
 
 export function Categories() {
+  const [open, setOpen] = useState<number | null>(0);
   const cats = [
     {
       name: "Beauty and personal care",
@@ -206,22 +209,66 @@ export function Categories() {
           body="A skincare brand and an apparel brand should never get the same creative plan. Here is where we start for each."
           className="mb-12 sm:mb-16"
         />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {cats.map((c) => (
-            <article key={c.name} className={`rounded-card p-7 sm:p-9 flex flex-col ${c.bg}`}>
-              <span className="self-start text-xs font-bold uppercase tracking-[0.18em] opacity-70">{c.tag}</span>
-              <h3 className="mt-5 font-display font-extrabold uppercase text-3xl sm:text-4xl tracking-tight leading-[0.92]">{c.name}</h3>
-              <p className="mt-4 text-lg font-extrabold leading-snug">{c.line}</p>
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {c.formats.map((f, i) => (
-                  <li key={i} className={`px-3 py-1.5 rounded-full text-xs font-bold ${c.chip}`}>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+        {/* One open row at a time: a pick-one choice, so it reads as a list, not three more cards. */}
+        <ul className="border-t border-ng-charcoal/15">
+          {cats.map((c, i) => {
+            const on = open === i;
+            const id = `category-${i}`;
+            return (
+              <li key={c.name} className="border-b border-ng-charcoal/15">
+                <h3>
+                  <button
+                    type="button"
+                    id={`${id}-btn`}
+                    aria-expanded={on}
+                    aria-controls={id}
+                    onClick={() => setOpen(on ? null : i)}
+                    className="group w-full flex items-center gap-4 sm:gap-8 py-5 sm:py-7 text-left"
+                  >
+                    <span
+                      className={`shrink-0 inline-flex items-center justify-center min-w-14 h-8 px-3 rounded-full border text-sm font-bold tabular-nums transition-colors ${
+                        on ? `${c.bg} border-transparent` : "border-ng-charcoal/25 text-ng-charcoal/70"
+                      }`}
+                    >
+                      0{i + 1}/
+                    </span>
+                    <span
+                      className={`flex-1 font-display font-extrabold uppercase tracking-tight leading-[0.9] text-3xl sm:text-5xl lg:text-7xl transition-colors duration-300 ${
+                        on ? "text-ng-charcoal" : "text-ng-charcoal/50 group-hover:text-ng-charcoal/80"
+                      }`}
+                    >
+                      {c.name}
+                    </span>
+                    <span className="hidden sm:block shrink-0 text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 text-right">
+                      {c.tag}
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id={id}
+                  role="region"
+                  aria-labelledby={`${id}-btn`}
+                  inert={!on}
+                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="pb-7 sm:pl-[5.5rem]">
+                      <span className="sm:hidden block text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 mb-2">{c.tag}</span>
+                      <p className="text-lg sm:text-xl font-extrabold leading-snug">{c.line}</p>
+                      <ul className="mt-4 flex flex-wrap gap-2">
+                        {c.formats.map((f, j) => (
+                          <li key={j} className="px-3 py-1.5 rounded-full text-xs font-bold bg-ng-charcoal/8">
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
