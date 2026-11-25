@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -245,72 +245,24 @@ function TickIcon({ text, className }: { text: string; className?: string }) {
   return <Award {...p} />;
 }
 
-const STAMP_FILLS = ["#FFFDF2", "#FFC83D", "#FFFDF2", "#B9A6FF", "#FFFDF2"];
-const STAMP_TILT = [-6, 4, -3, 5, -4];
-
-/** Circular stamp: the promise runs round the ring, its icon sits in the middle. */
-function Stamp({ text, index }: { text: string; index: number }) {
-  const id = `stamp-${useId().replace(/:/g, "")}`;
-  // Short promises repeat round the ring so the stamp never has a half-empty edge.
-  const unit = `${text.toUpperCase()}  ✦  `;
-  const ring = unit.length < 22 ? unit.repeat(2) : unit;
-  const R = 47;
-  const C = 2 * Math.PI * R;
-  // Size the type to the ring: long promises get a touch smaller, never below ~10px rendered.
-  const fs = Math.max(8.6, Math.min(10.5, (C / ring.length - 0.5) / 0.74));
-  return (
-    <span
-      className="relative block w-28 h-28 lg:w-32 lg:h-32 transition-transform duration-300 hover:rotate-0 hover:scale-105"
-      style={{ rotate: `${STAMP_TILT[index % STAMP_TILT.length]}deg` }}
-    >
-      <svg viewBox="0 0 120 120" className="absolute inset-0 w-full h-full drop-shadow-[0_8px_14px_rgba(31,31,31,0.16)]" aria-hidden="true">
-        <defs>
-          <path id={id} d={`M60,60 m-${R},0 a${R},${R} 0 1,1 ${R * 2},0 a${R},${R} 0 1,1 -${R * 2},0`} />
-        </defs>
-        <circle cx="60" cy="60" r="58" fill={STAMP_FILLS[index % STAMP_FILLS.length]} stroke="#1F1F1F" strokeWidth="2" />
-        <circle cx="60" cy="60" r="36" fill="none" stroke="#1F1F1F" strokeOpacity="0.35" strokeWidth="1.2" strokeDasharray="3 3" />
-        <text fontSize={fs} fontWeight="800" letterSpacing="0.5" fill="#1F1F1F" style={{ fontFamily: "var(--font-sans)" }}>
-          <textPath href={`#${id}`} textLength={C - 6} lengthAdjust="spacingAndGlyphs">
-            {ring}
-          </textPath>
-        </text>
-      </svg>
-      <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-        <span className="w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-ng-charcoal text-ng-orange flex items-center justify-center">
-          <TickIcon text={text} className="w-5 h-5" />
-        </span>
-      </span>
-    </span>
-  );
-}
-
-/**
- * The promise row (ownership, fees, exit terms…). Stamps from `sm` up; on phones, where ring text
- * would be too small to read, the same items become a two-column icon list.
- */
+/** The promise row (ownership, fees, exit terms…): each one an icon chip plus its words, set straight. */
 export function Ticks({ items, dark = false, className = "" }: { items: Tick[]; dark?: boolean; className?: string }) {
   return (
-    <ul className={`grid grid-cols-2 gap-x-4 gap-y-3 text-left sm:flex sm:flex-wrap sm:justify-center sm:gap-4 lg:gap-5 ${className}`}>
-      {items.map((t, i) => {
+    <ul className={`grid grid-cols-2 gap-x-4 gap-y-3 text-left sm:flex sm:flex-wrap sm:justify-center sm:gap-x-7 sm:gap-y-3 ${className}`}>
+      {items.map((t) => {
         const text = typeof t === "string" ? t : t.text;
         const only = typeof t === "string" ? "" : t.only === "india" ? "r-inr" : "r-usd";
         return (
-          <li key={text} className={only}>
-            <span className="sr-only">{text}</span>
-            <span aria-hidden="true" className="hidden sm:block">
-              <Stamp text={text} index={i} />
+          <li
+            key={text}
+            className={`${only} flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.1em] leading-snug ${
+              dark ? "text-ng-offwhite/80" : "text-ng-charcoal/80"
+            }`}
+          >
+            <span aria-hidden="true" className="w-8 h-8 shrink-0 rounded-full bg-ng-charcoal text-ng-orange flex items-center justify-center">
+              <TickIcon text={text} className="w-4 h-4" />
             </span>
-            <span
-              aria-hidden="true"
-              className={`flex items-center gap-2.5 sm:hidden text-xs font-bold uppercase tracking-[0.1em] leading-snug ${
-                dark ? "text-ng-offwhite/80" : "text-ng-charcoal/80"
-              }`}
-            >
-              <span className="w-8 h-8 shrink-0 rounded-full bg-ng-charcoal text-ng-orange flex items-center justify-center">
-                <TickIcon text={text} className="w-4 h-4" />
-              </span>
-              {text}
-            </span>
+            {text}
           </li>
         );
       })}
