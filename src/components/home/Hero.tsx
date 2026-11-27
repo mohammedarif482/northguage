@@ -2,16 +2,18 @@
 
 import { useEffect, useRef } from "react";
 import { heroEntrance } from "@/lib/hero";
+import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { HERO_ADS, SPEND_BANDS, STATS } from "@/lib/content";
 import { useSplashDone } from "../SiteShell";
 import SpinBadge from "../SpinBadge";
 import Media from "../Media";
 import { D, FitButton, GhostButton, IsbBadge, Polaroid, R, SmartLink, Ticks } from "../ui";
 
+/** Service stickers tucked against the headline lines, as in v1. `rot` is the resting tilt in degrees. */
 const pills = [
-  { label: "Ads", href: "/media-buying", pos: "xl:-top-6 xl:right-[-6%]", rot: "-rotate-[4deg]" },
-  { label: "Creative", href: "/hook-os", pos: "xl:top-[42%] xl:left-[-12%]", rot: "rotate-[3deg]" },
-  { label: "Retention", href: "#method", pos: "xl:bottom-[-2%] xl:right-[-13%]", rot: "-rotate-[3deg]" },
+  { label: "Ads", href: "/media-buying", pos: "lg:-top-5 lg:right-[-6%]", rot: -3.5 },
+  { label: "Creative", href: "/hook-os", pos: "lg:top-[47%] lg:left-[-8%]", rot: 3 },
+  { label: "Retention", href: "#method", pos: "lg:bottom-[6%] lg:right-[-4%]", rot: -2.5 },
 ];
 
 const tileTones = ["orange", "charcoal", "sun", "lilac"] as const;
@@ -23,6 +25,80 @@ export default function Hero() {
   useEffect(() => {
     if (!ready || !rootRef.current) return;
     return heroEntrance(rootRef.current);
+  }, [ready]);
+
+  // v1 sticker behaviour on desktop: a gentle idle bob, a magnetic lift on hover (straightens, grows,
+  // goes black and follows the cursor a little) and an elastic snap back. Off for touch and reduced motion.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!ready || !root || prefersReducedMotion()) return;
+    const { gsap } = getGsap();
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px) and (hover: hover)", () => {
+      const els = Array.from(root.querySelectorAll<HTMLElement>("[data-hero-pill]"));
+      const cleanups = els.map((el, i) => {
+        const base = Number(el.dataset.rot ?? 0);
+        // The resting tilt is a CSS `rotate`, so GSAP's rotation here is an offset from it.
+        const float = gsap.to(el, {
+          y: i % 2 === 0 ? -4 : 4,
+          rotation: i % 2 === 0 ? 1 : -1,
+          duration: 2.2 + i * 0.4,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          delay: 1.4 + i * 0.25,
+        });
+        const enter = () => {
+          float.pause();
+          gsap.to(el, {
+            scale: 1.14,
+            rotation: -base,
+            backgroundColor: "#000000",
+            boxShadow: "0 18px 40px rgba(0, 0, 0, 0.35)",
+            duration: 0.35,
+            ease: "back.out(2.2)",
+            overwrite: "auto",
+          });
+        };
+        const move = (e: MouseEvent) => {
+          const r = el.getBoundingClientRect();
+          gsap.to(el, {
+            x: (e.clientX - (r.left + r.width / 2)) * 0.32,
+            y: (e.clientY - (r.top + r.height / 2)) * 0.32,
+            duration: 0.25,
+            ease: "power2.out",
+            overwrite: "auto",
+          });
+        };
+        const leave = () => {
+          gsap.to(el, {
+            x: 0,
+            y: 0,
+            scale: 1,
+            rotation: 0,
+            backgroundColor: "#1F1F1F",
+            boxShadow: "0 10px 25px rgba(0, 0, 0, 0.22)",
+            duration: 0.7,
+            ease: "elastic.out(1.1, 0.4)",
+            onComplete: () => {
+              float.restart(true);
+            },
+          });
+        };
+        el.addEventListener("mouseenter", enter);
+        el.addEventListener("mousemove", move);
+        el.addEventListener("mouseleave", leave);
+        return () => {
+          el.removeEventListener("mouseenter", enter);
+          el.removeEventListener("mousemove", move);
+          el.removeEventListener("mouseleave", leave);
+          float.kill();
+          gsap.set(el, { clearProps: "x,y,scale,rotation,backgroundColor,boxShadow" });
+        };
+      });
+      return () => cleanups.forEach((c) => c());
+    });
+    return () => mm.revert();
   }, [ready]);
 
   return (
@@ -94,14 +170,17 @@ export default function Hero() {
           </h1>
 
           {/* Service stickers: Ads · Creative · Retention */}
-          <div className="flex justify-center gap-2 mt-5 xl:mt-0">
+          <div className="flex justify-center gap-2 mt-5 lg:mt-0">
             {pills.map((p) => (
               <SmartLink
                 key={p.label}
                 href={p.href}
                 data-hero-anim
                 data-hero-pop
-                className={`hero-sticker-pill static xl:absolute min-h-11 xl:min-h-0 text-xs px-4 sm:text-sm sm:px-5 xl:py-[9px] transition-transform hover:scale-110 hover:rotate-0 hover:bg-black ${p.pos} ${p.rot}`}
+                data-hero-pill
+                data-rot={p.rot}
+                style={{ rotate: `${p.rot}deg` }}
+                className={`hero-sticker-pill static lg:absolute min-h-11 lg:min-h-0 text-xs px-4 lg:text-[13px] lg:px-5 lg:py-[9px] ${p.pos}`}
               >
                 {p.label}
               </SmartLink>
