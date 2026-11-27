@@ -1,16 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import Script from "next/script";
 import { X } from "lucide-react";
 
 const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN ?? "";
 
-interface CookieBannerProps {
-  onOpenPrivacy: () => void;
-}
-
-export default function CookieBanner({ onOpenPrivacy }: CookieBannerProps) {
+export default function CookieBanner() {
   const [show, setShow] = useState(false);
   const [consented, setConsented] = useState(false);
 
@@ -71,12 +68,9 @@ export default function CookieBanner({ onOpenPrivacy }: CookieBannerProps) {
       <p className="text-xs text-ng-charcoal/70 leading-relaxed mb-4">
         We&apos;d like to use privacy-friendly, cookieless analytics to see which pages
         are useful. Nothing loads unless you accept.{" "}
-        <button
-          onClick={onOpenPrivacy}
-          className="text-ng-orange-ink underline font-semibold"
-        >
-          Privacy Policy
-        </button>
+        <Link href="/privacy" className="text-ng-orange-ink underline font-semibold">
+          Privacy policy
+        </Link>
         .
       </p>
 

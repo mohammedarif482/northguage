@@ -11,10 +11,9 @@ import { bookHref, type PageKey } from "./Header";
 interface FooterProps {
   page: PageKey;
   heading: ReactNode;
-  onOpenPrivacy: () => void;
 }
 
-export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
+export default function Footer({ page, heading }: FooterProps) {
   const lineRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const line = lineRef.current;
@@ -115,9 +114,13 @@ export default function Footer({ page, heading, onOpenPrivacy }: FooterProps) {
             <R india="Fees exclude 18% GST." global="International fees are billed in USD." />
           </p>
           <div className="flex items-center gap-5 shrink-0">
-            <button type="button" onClick={onOpenPrivacy} className="py-3.5 hover:text-ng-orange transition-colors cursor-pointer">
+            <SmartLink href="/privacy" className="py-3.5 hover:text-ng-orange transition-colors">
               Privacy policy
-            </button>
+            </SmartLink>
+            <span className="text-ng-offwhite/40" aria-hidden="true">·</span>
+            <SmartLink href="/terms" className="py-3.5 hover:text-ng-orange transition-colors">
+              Terms
+            </SmartLink>
             <span className="text-ng-offwhite/40">·</span>
             <a href="#top" className="inline-flex items-center gap-1.5 py-3.5 hover:text-ng-orange transition-colors">
               <span>Back to top</span>

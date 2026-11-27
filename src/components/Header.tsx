@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Menu, X } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import RegionSwitch from "./RegionSwitch";
 import { FitButton, Fill, SmartLink } from "./ui";
 import { STATS } from "@/lib/content";
+import { shellOf } from "@/lib/dom";
 
 export type PageKey = "main" | "media-buying" | "hook-os" | "other";
 
@@ -24,6 +25,14 @@ export function navLinks(page: PageKey) {
 export default function Header({ page }: { page: PageKey }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  // The nav row starts hidden (data-hero-anim) so the hero entrance can reveal it. Pages without a hero
+  // (privacy, terms, 404) have nothing to reveal it, so show it straight away there.
+  const rowRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = rowRef.current;
+    if (row && !shellOf(row).querySelector("[data-hero-line]")) row.style.opacity = "1";
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -65,7 +74,7 @@ export default function Header({ page }: { page: PageKey }) {
               : "py-4 sm:py-5 bg-transparent border-b border-transparent"
           }`}
         >
-          <div data-hero-anim data-header-row className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+          <div ref={rowRef} data-hero-anim data-header-row className="max-w-7xl mx-auto flex items-center justify-between gap-4">
             {/* Left: nav pills */}
             <nav aria-label="Main" className="hidden lg:flex items-center gap-2 flex-1">
               {navLinks(page).map((l) => (

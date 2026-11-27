@@ -9,7 +9,6 @@ import ScrollHookMarker from "./ScrollHookMarker";
 import AskAI from "./AskAI";
 import Footer from "./Footer";
 import CookieBanner from "./CookieBanner";
-import PrivacyModal from "./PrivacyModal";
 
 const SplashContext = createContext(true);
 
@@ -18,7 +17,7 @@ export function useSplashDone() {
   return useContext(SplashContext);
 }
 
-/** Shared frame for every page: header, smooth scroll, sticky mobile button, footer, cookie + privacy. */
+/** Shared frame for every page: header, smooth scroll, sticky mobile button, footer, cookie banner. */
 export default function SiteShell({
   page,
   footerHeading,
@@ -30,7 +29,6 @@ export default function SiteShell({
   splash?: boolean;
   children: ReactNode;
 }) {
-  const [privacyOpen, setPrivacyOpen] = useState(false);
   const [splashDone, setSplashDone] = useState(!splash);
 
   return (
@@ -46,9 +44,8 @@ export default function SiteShell({
           {/* Floating CTA switched off for now: the sticky header already carries "See if you're a fit".
               <MobileCTA page={page} /> */}
           <AskAI />
-          <Footer page={page} heading={footerHeading} onOpenPrivacy={() => setPrivacyOpen(true)} />
-          <CookieBanner onOpenPrivacy={() => setPrivacyOpen(true)} />
-          <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+          <Footer page={page} heading={footerHeading} />
+          <CookieBanner />
         </div>
       </SmoothScroll>
     </SplashContext.Provider>
