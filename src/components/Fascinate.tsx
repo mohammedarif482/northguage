@@ -9,7 +9,7 @@ export const FASCINATE = [
   { l: "C", name: "Controversy", d: "Take a side the category avoids, so people stop to agree or argue." },
   { l: "I", name: "Insight", d: "Something true about their problem they hadn’t put into words." },
   { l: "N", name: "Novel visual", d: "An image the feed hasn’t shown them a hundred times today." },
-  { l: "A", name: "Actionable value", d: "Something useful before asking for anything." },
+  { l: "A", name: "Actionable", d: "Something useful before asking for anything." },
   { l: "T", name: "Tension", d: "Open a promise early, pay it off late, so they watch to the end." },
   { l: "E", name: "Editing", d: "Cuts, captions and pacing built to stop the thumb." },
 ];

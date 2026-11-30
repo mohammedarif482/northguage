@@ -81,7 +81,7 @@ export const HOOK_FAQ: FaqItem[] = [
   },
   {
     q: "What is FASCINATE?",
-    a: "Our nine-part standard for an ad that stops the scroll: Famous face, Authority, Stakes, Controversy, Insight, Novel visual, Actionable value, Tension and Editing. Every ad is scored against it before it goes live.",
+    a: "Our nine-part standard for an ad that stops the scroll: Famous face, Authority, Stakes, Controversy, Insight, Novel visual, Actionable, Tension and Editing. Every ad is scored against it before it goes live.",
   },
   {
     q: "Will you run our Instagram page?",
