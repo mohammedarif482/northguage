@@ -5,7 +5,7 @@ import PageHero from "@/components/PageHero";
 import LogoRows from "@/components/LogoRows";
 import FishingLine from "@/components/FishingLine";
 import { HookLoop, HookProblem } from "@/components/hookos/Loop";
-import { Categories, WhatShips, WorkGrid } from "@/components/hookos/Offer";
+import { WhatShips, WorkGrid } from "@/components/hookos/Offer";
 import { InAtCost, Scorecard } from "@/components/hookos/Scorecard";
 import Guarantee from "@/components/Guarantee";
 import FitSection from "@/components/FitSection";
@@ -68,7 +68,6 @@ export default function HookOsPage() {
       <HookLoop />
       <WhatShips />
       <WorkGrid />
-      <Categories />
       <Scorecard />
       <InAtCost />
       <Guarantee />
@@ -80,11 +79,6 @@ export default function HookOsPage() {
         eyebrow="Free creative teardown"
         heading="Find out why your ads die."
         body="We pull your last 90 days of ads and your competitors' live ads, run them against FASCINATE, and show you on a 30-minute call where the creative is breaking."
-        steps={[
-          { title: "Fatigue map", body: "How long your winners last, and how many new concepts you actually shipped." },
-          { title: "FASCINATE score", body: "Your top ads scored on all nine elements, with the gaps marked." },
-          { title: "Five hooks to test", body: "Written for your product from the 15,000+ library. Yours to keep." },
-        ]}
         note="Reply within one working day. ISB-backed · You own every file."
       />
       <FAQ items={HOOK_FAQ} />

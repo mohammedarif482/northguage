@@ -124,7 +124,7 @@ export const STAGE_PREVIEW = [25, 50, 25];
 
 /* ---------- Media: videos and ad creatives ----------
  * `src` is a path in /public (e.g. "/media/testimonial-1.mp4") or a full URL. Empty = placeholder tile. */
-export type Creative = { label: string; aspect: "9/16" | "4/5" | "16/9"; src: string; poster?: string };
+export type Creative = { label: string; aspect: "9/16" | "4/5" | "1/1" | "16/9"; src: string; poster?: string; alt?: string };
 
 /** STOCK PLACEHOLDER images (Unsplash, unbranded) so previews look finished. Replace every
  *  `stock(...)` with real client creative before launch: search this file for "stock(". */
@@ -133,11 +133,12 @@ const stock = (id: string, w: number, h: number) =>
 const tall = (id: string) => stock(id, 540, 960);
 const portrait = (id: string) => stock(id, 640, 800);
 
+// Shown under "Ads we've made": only work NorthGauge made, with the brand's written OK.
 export const HERO_ADS: Creative[] = [
-  { label: "UGC video", aspect: "9/16", src: tall("1515886657613-9f3515b0c78f") },
-  { label: "Static", aspect: "4/5", src: portrait("1617897903246-719242758050") },
-  { label: "Carousel", aspect: "4/5", src: portrait("1596462502278-27bfdc403348") },
-  { label: "Reel", aspect: "9/16", src: tall("1544367567-0f2fcb009e0b") },
+  { label: "Reel", aspect: "9/16", src: "/ads/french-crown-reel.mp4", poster: "/ads/french-crown-reel-poster.webp", alt: "French Crown reel ad" },
+  { label: "Static", aspect: "1/1", src: "/ads/cumin-co-static.webp", alt: "Cumin Co. static ad for the Treble pressure cooker" },
+  { label: "UGC video", aspect: "9/16", src: "/ads/andamen-ugc.mp4", poster: "/ads/andamen-ugc-poster.webp", alt: "Andamen video ad" },
+  { label: "Static", aspect: "9/16", src: "/ads/caresmith-static.webp", alt: "Caresmith static ad for the leg compression massager" },
 ];
 
 export const HOOK_OS_WORK: Creative[] = [
@@ -242,18 +243,6 @@ export const MB_PHASE_CASES = {
 };
 
 export const MB_RETENTION_CASE = "Seen at [Client]: repeat rate at 90 days {{14}}% → {{29}}% after flows went live";
-
-/** Channel case lines. Set `live: true` once a real case exists; cards without one are hidden when SHOW_EMPTY_SLOTS is false. */
-export const MB_CHANNEL_CASES = {
-  meta: { live: false, line: { india: "[Client]: {{3.4}}x blended ROAS at ₹{{22}} L monthly spend", global: "[Client]: {{3.4}}x blended ROAS at ${{80}}k monthly spend" } as Dual },
-  google: { live: false, line: "[Client]: {{+24%}} blended revenue in {{90}} days" },
-  quickCommerce: { live: false, line: "[Client]: Blinkit at {{2.8}}x ROAS by month {{2}}" },
-  tiktok: { live: false, line: "[Client]: CPA {{19}}% below Meta in {{6}} weeks" },
-  dsp: { live: false, line: "[Client]: retargeting ROAS of {{4.1}}x" },
-};
-
-/** Before launch, flip to false: channel cards with no real case are then hidden, as the spec asks. */
-export const SHOW_EMPTY_SLOTS = true;
 
 export const MB_CASES: {
   id: string;

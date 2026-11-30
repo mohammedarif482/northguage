@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Check, Minus } from "lucide-react";
 import { CREATIVE_COUNT, HOOK_OS_WORK } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
@@ -154,121 +154,6 @@ export function WorkGrid() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Built for your category ---------------- */
-
-export function Categories() {
-  const [open, setOpen] = useState<number | null>(0);
-  const cats = [
-    {
-      name: "Beauty and personal care",
-      tag: "Lead category",
-      line: "Creative burns fastest here, so volume wins.",
-      formats: ["Before and after video", "Ingredient education", "Dermatologist and expert formats", "UGC as the native format"],
-      bg: "bg-ng-orange text-ng-offwhite",
-      chip: "bg-ng-offwhite/15",
-    },
-    {
-      name: "Health and nutrition",
-      tag: "Biggest budgets",
-      line: "Large spends make the second order matter.",
-      formats: [
-        "Testimonial video",
-        "UGC with science framing",
-        "Routine and results content",
-        <>
-          Replenishment flows on <R india="WhatsApp" global="SMS and email" />
-        </>,
-      ],
-      bg: "bg-ng-sun text-ng-charcoal",
-      chip: "bg-ng-charcoal/10",
-    },
-    {
-      name: "Fashion",
-      tag: "Largest by sales",
-      line: "Catalogue drives revenue; returns decide profit.",
-      formats: ["Catalogue ad creative and overlays", "Fit and fabric explainers", "Styling Reels", "Reporting net of returns"],
-      bg: "bg-ng-lilac text-ng-charcoal",
-      chip: "bg-ng-charcoal/10",
-    },
-  ];
-  return (
-    <section id="categories" data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        <SectionHead
-          eyebrow="Built for your category"
-          title={
-            <>
-              Different categories buy differently.
-            </>
-          }
-          body="A skincare brand and an apparel brand should never get the same creative plan. Here is where we start for each."
-          className="mb-12 sm:mb-16"
-        />
-        {/* One open row at a time: a pick-one choice, so it reads as a list, not three more cards. */}
-        <ul className="border-t border-ng-charcoal/15">
-          {cats.map((c, i) => {
-            const on = open === i;
-            const id = `category-${i}`;
-            return (
-              <li key={c.name} className="border-b border-ng-charcoal/15">
-                <h3>
-                  <button
-                    type="button"
-                    id={`${id}-btn`}
-                    aria-expanded={on}
-                    aria-controls={id}
-                    onClick={() => setOpen(on ? null : i)}
-                    className="group w-full flex items-center gap-4 sm:gap-8 py-5 sm:py-7 text-left"
-                  >
-                    <span
-                      className={`shrink-0 inline-flex items-center justify-center min-w-14 h-8 px-3 rounded-full border text-sm font-bold tabular-nums transition-colors ${
-                        on ? `${c.bg} border-transparent` : "border-ng-charcoal/25 text-ng-charcoal/70"
-                      }`}
-                    >
-                      0{i + 1}/
-                    </span>
-                    <span
-                      className={`flex-1 font-display font-extrabold uppercase tracking-tight leading-[0.9] text-3xl sm:text-5xl lg:text-7xl transition-colors duration-300 ${
-                        on ? "text-ng-charcoal" : "text-ng-charcoal/50 group-hover:text-ng-charcoal/80"
-                      }`}
-                    >
-                      {c.name}
-                    </span>
-                    <span className="hidden sm:block shrink-0 text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 text-right">
-                      {c.tag}
-                    </span>
-                  </button>
-                </h3>
-                <div
-                  id={id}
-                  role="region"
-                  aria-labelledby={`${id}-btn`}
-                  inert={!on}
-                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
-                >
-                  <div className="overflow-hidden">
-                    <div className="pb-7 sm:pl-[5.5rem]">
-                      <span className="sm:hidden block text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 mb-2">{c.tag}</span>
-                      <p className="text-lg sm:text-xl font-extrabold leading-snug">{c.line}</p>
-                      <ul className="mt-4 flex flex-wrap gap-2">
-                        {c.formats.map((f, j) => (
-                          <li key={j} className="px-3 py-1.5 rounded-full text-xs font-bold bg-ng-charcoal/8">
-                            {f}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
       </div>
     </section>
   );

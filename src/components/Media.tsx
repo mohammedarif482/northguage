@@ -7,6 +7,7 @@ import Placeholder from "./Placeholder";
 const aspectClass: Record<Creative["aspect"], string> = {
   "9/16": "aspect-[9/16]",
   "4/5": "aspect-[4/5]",
+  "1/1": "aspect-square",
   "16/9": "aspect-[16/9]",
 };
 
@@ -35,7 +36,7 @@ export default function Media({
     return (
       <Placeholder
         label={`${item.label} ${item.aspect.replace("/", ":")}`}
-        kind={item.aspect === "4/5" ? "image" : "video"}
+        kind={item.aspect === "4/5" || item.aspect === "1/1" ? "image" : "video"}
         tone={tone}
         className={`${box} ${radius}`}
       />
@@ -52,13 +53,13 @@ export default function Media({
         autoPlay
         playsInline
         preload="none"
-        aria-label={item.label}
+        aria-label={item.alt ?? item.label}
       />
     );
   }
   return (
     <div className={`${box} relative overflow-hidden ${radius}`}>
-      <Image src={item.src} alt={item.label} fill sizes={sizes} className="object-cover" loading="lazy" />
+      <Image src={item.src} alt={item.alt ?? item.label} fill sizes={sizes} className="object-cover" loading="lazy" />
     </div>
   );
 }

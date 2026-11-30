@@ -19,7 +19,7 @@ export type FitCheckProps = {
   eyebrow: string;
   heading: ReactNode;
   body: string;
-  steps: { title: string; body: string }[];
+  steps?: { title: string; body: string }[];
   note: string;
   founderVideo?: boolean;
   tone?: "cream" | "orange";
@@ -35,7 +35,7 @@ export default function FitCheck({
   eyebrow,
   heading,
   body,
-  steps,
+  steps = [],
   note,
   founderVideo = false,
   tone = "cream",
@@ -172,6 +172,7 @@ export default function FitCheck({
         </div>
 
         {/* Steps: one horizontal row under the booking area */}
+        {steps.length > 0 && (
         <ol className={`mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-10 border-t ${orange ? "border-ng-offwhite/25" : "border-ng-charcoal/12"}`}>
           {steps.map((s, i) => (
             <li
@@ -184,6 +185,7 @@ export default function FitCheck({
             </li>
           ))}
         </ol>
+        )}
       </div>
     </section>
   );

@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { MB_CHANNEL_CASES, MB_RETENTION_CASE, SHOW_EMPTY_SLOTS } from "@/lib/content";
+import { MB_RETENTION_CASE } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import SwipeHint from "../SwipeHint";
-import { D, Fill, SectionHead } from "../ui";
+import { Fill, SectionHead } from "../ui";
 
 /* ---------------- Media buying with retention (animated loop) ---------------- */
 
@@ -152,100 +152,6 @@ export function WeeklyRhythm() {
             </li>
           ))}
         </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Growth across channels ---------------- */
-
-type Channel = { name: string; role: string; copy: string; caseLine: React.ReactNode; live: boolean; only?: "india" | "global"; big?: boolean };
-
-export function Channels() {
-  const channels: Channel[] = [
-    {
-      name: "Meta",
-      role: "Where growth starts",
-      copy: "Prospecting, creative testing and scaling on Facebook and Instagram, with Hook OS feeding new variants every week.",
-      caseLine: <D v={MB_CHANNEL_CASES.meta.line} />,
-      live: MB_CHANNEL_CASES.meta.live,
-      big: true,
-    },
-    {
-      name: "Google",
-      role: "Capture demand",
-      copy: "Search, Shopping, Performance Max and YouTube, for the people who come looking.",
-      caseLine: <Fill text={MB_CHANNEL_CASES.google.line} />,
-      live: MB_CHANNEL_CASES.google.live,
-    },
-    {
-      name: "Quick commerce",
-      role: "Be there in 10 minutes",
-      copy: "Blinkit, Zepto and Instamart ads, sized against your D2C margin so the channels don’t cannibalise each other.",
-      caseLine: <Fill text={MB_CHANNEL_CASES.quickCommerce.line} />,
-      live: MB_CHANNEL_CASES.quickCommerce.live,
-      only: "india",
-    },
-    {
-      name: "TikTok",
-      role: "Second social channel",
-      copy: "Added once Meta creative is proven, using the same Hook OS variants.",
-      caseLine: <Fill text={MB_CHANNEL_CASES.tiktok.line} />,
-      live: MB_CHANNEL_CASES.tiktok.live,
-      only: "global",
-    },
-    {
-      name: "DSP",
-      role: "Reach beyond the feed",
-      copy: "Amazon DSP and programmatic display for retargeting and reach at scale.",
-      caseLine: <Fill text={MB_CHANNEL_CASES.dsp.line} />,
-      live: MB_CHANNEL_CASES.dsp.live,
-    },
-    {
-      name: "Blended P&L",
-      role: "One report",
-      copy: "Every channel judged on the same number: contribution margin from kept orders.",
-      caseLine: "One number across every channel.",
-      live: true,
-    },
-  ];
-  // Hide any channel card that has no case yet (once SHOW_EMPTY_SLOTS is switched off for launch).
-  const shown = channels.filter((c) => c.live || SHOW_EMPTY_SLOTS);
-
-  return (
-    <section id="channels" data-marker className="relative bg-ng-cream py-24 sm:py-32 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        <SectionHead
-          eyebrow="Growth across channels"
-          title={
-            <>
-              Meta first. Then everywhere it pays.
-            </>
-          }
-          body="Most D2C brands win or lose on Meta first, so that is where we start. Every channel after it is added one at a time, under one report."
-          className="mb-12 sm:mb-16"
-        />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {shown.map((c) => (
-            <article
-              key={c.name}
-              className={`${c.only === "india" ? "r-inr" : c.only === "global" ? "r-usd" : ""} rounded-card p-6 sm:p-8 flex flex-col ${
-                c.big
-                  ? "sm:col-span-2 lg:row-span-2 bg-ng-charcoal text-ng-offwhite min-h-[320px]"
-                  : c.name === "Blended P&L"
-                    ? "bg-ng-orange text-ng-offwhite"
-                    : "bg-ng-offwhite text-ng-charcoal"
-              }`}
-            >
-              <span className={`text-xs font-bold uppercase tracking-[0.18em] ${c.big ? "text-ng-orange" : "opacity-60"}`}>{c.role}</span>
-              <h3 className={`mt-2 font-display font-extrabold uppercase tracking-tight leading-none ${c.big ? "text-6xl sm:text-8xl" : "text-3xl sm:text-4xl"}`}>
-                {c.name}
-              </h3>
-              <p className={`mt-4 leading-relaxed opacity-85 ${c.big ? "text-lg max-w-md" : "text-sm"}`}>{c.copy}</p>
-              <p className={`mt-auto pt-5 font-bold ${c.big ? "text-base" : "text-sm"}`}>{c.caseLine}</p>
-            </article>
-          ))}
-        </div>
       </div>
     </section>
   );

@@ -5,7 +5,7 @@ import PageHero from "@/components/PageHero";
 import FeaturedCase from "@/components/media/FeaturedCase";
 import LogoRows from "@/components/LogoRows";
 import { AuditFindings, GrowthPlan, Structure } from "@/components/media/Findings";
-import { Channels, RetentionLoop, WeeklyRhythm } from "@/components/media/Channels";
+import { RetentionLoop, WeeklyRhythm } from "@/components/media/Channels";
 import { CaseTabs, ReportTable } from "@/components/media/Cases";
 import Guarantee from "@/components/Guarantee";
 import FitSection from "@/components/FitSection";
@@ -70,7 +70,6 @@ export default function MediaBuyingPage() {
       <Structure />
       <RetentionLoop />
       <WeeklyRhythm />
-      <Channels />
       <CaseTabs />
       <ReportTable />
       <Guarantee />

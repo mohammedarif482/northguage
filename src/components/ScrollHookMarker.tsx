@@ -33,11 +33,9 @@ const LABELS: Record<string, string> = {
   scorecard: "Scorecard",
   costs: "What's included",
   ships: "Monthly output",
-  categories: "Categories",
   // Media buying
   retention: "Retention",
   process: "Our process",
-  channels: "Channels",
   findings: "Audit findings",
   plan: "Growth plan",
   structure: "Our structure",
