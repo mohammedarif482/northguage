@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { heroEntrance } from "@/lib/hero";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { HERO_ADS, SPEND_BANDS, STATS } from "@/lib/content";
 import { useSplashDone } from "../SiteShell";
 import SpinBadge from "../SpinBadge";
+import AdLightbox from "../AdLightbox";
 import Media from "../Media";
 import { D, FitButton, GhostButton, IsbBadge, Polaroid, R, SmartLink, Ticks } from "../ui";
 
@@ -21,6 +22,7 @@ const tileTones = ["orange", "charcoal", "sun", "lilac"] as const;
 export default function Hero() {
   const ready = useSplashDone();
   const rootRef = useRef<HTMLElement>(null);
+  const [openAd, setOpenAd] = useState<number | null>(null);
 
   useEffect(() => {
     if (!ready || !rootRef.current) return;
@@ -213,13 +215,23 @@ export default function Hero() {
                 data-hero-card
                 className={`${ad.aspect === "9/16" ? "w-[21%]" : "w-[26%]"} will-change-transform`}
               >
-                <Polaroid caption={ad.label}>
-                  <Media item={ad} tone={tileTones[i]} radius="rounded-md" sizes="(min-width: 1024px) 240px, 25vw" />
-                </Polaroid>
+                <button
+                  type="button"
+                  onClick={() => setOpenAd(i)}
+                  aria-haspopup="dialog"
+                  aria-label={`Open full ad: ${ad.alt ?? ad.label}`}
+                  className="block w-full text-left cursor-pointer rounded-lg transition-transform duration-300 hover:-translate-y-2 motion-reduce:transform-none"
+                >
+                  <Polaroid caption={ad.label}>
+                    <Media item={ad} tone={tileTones[i]} radius="rounded-md" sizes="(min-width: 1024px) 240px, 25vw" />
+                  </Polaroid>
+                </button>
               </div>
             ))}
           </div>
         </div>
+
+        {openAd !== null && <AdLightbox ad={HERO_ADS[openAd]} onClose={() => setOpenAd(null)} />}
 
         {/* Proof row */}
         <div data-hero-anim data-hero-fade className="w-full mt-14 sm:mt-16 pt-8 border-t border-ng-charcoal/12">

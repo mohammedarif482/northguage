@@ -124,7 +124,7 @@ export const STAGE_PREVIEW = [25, 50, 25];
 
 /* ---------- Media: videos and ad creatives ----------
  * `src` is a path in /public (e.g. "/media/testimonial-1.mp4") or a full URL. Empty = placeholder tile. */
-export type Creative = { label: string; aspect: "9/16" | "4/5" | "1/1" | "16/9"; src: string; poster?: string; alt?: string };
+export type Creative = { label: string; aspect: "9/16" | "4/5" | "1/1" | "16/9"; src: string; poster?: string; alt?: string; /** Full-size file for the click-to-open view. */ full?: string };
 
 /** STOCK PLACEHOLDER images (Unsplash, unbranded) so previews look finished. Replace every
  *  `stock(...)` with real client creative before launch: search this file for "stock(". */
@@ -135,10 +135,10 @@ const portrait = (id: string) => stock(id, 640, 800);
 
 // Shown under "Ads we've made": only work NorthGauge made, with the brand's written OK.
 export const HERO_ADS: Creative[] = [
-  { label: "Reel", aspect: "9/16", src: "/ads/french-crown-reel.mp4", poster: "/ads/french-crown-reel-poster.webp", alt: "French Crown reel ad" },
-  { label: "Static", aspect: "1/1", src: "/ads/cumin-co-static.webp", alt: "Cumin Co. static ad for the Treble pressure cooker" },
-  { label: "UGC video", aspect: "9/16", src: "/ads/andamen-ugc.mp4", poster: "/ads/andamen-ugc-poster.webp", alt: "Andamen video ad" },
-  { label: "Static", aspect: "9/16", src: "/ads/caresmith-static.webp", alt: "Caresmith static ad for the leg compression massager" },
+  { label: "Reel", aspect: "9/16", src: "/ads/french-crown-reel.mp4", full: "/ads/full/french-crown-reel.mp4", poster: "/ads/french-crown-reel-poster.webp", alt: "French Crown reel ad" },
+  { label: "Static", aspect: "1/1", src: "/ads/cumin-co-static.webp", full: "/ads/full/cumin-co-static.webp", alt: "Cumin Co. static ad for the Treble pressure cooker" },
+  { label: "UGC video", aspect: "9/16", src: "/ads/andamen-ugc.mp4", full: "/ads/full/andamen-ugc.mp4", poster: "/ads/andamen-ugc-poster.webp", alt: "Andamen video ad" },
+  { label: "Static", aspect: "9/16", src: "/ads/caresmith-static.webp", full: "/ads/full/caresmith-static.webp", alt: "Caresmith static ad for the leg compression massager" },
 ];
 
 export const HOOK_OS_WORK: Creative[] = [
