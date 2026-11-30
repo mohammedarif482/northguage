@@ -52,13 +52,56 @@ export const HOOK_OS_PROOF = {
   daysBriefToLive: "{{5}}",
 };
 
-/* ---------- Logo rows: 3 rows of 10 ----------
- * A name shows as text; a path ending .svg/.png shows the logo (put files in /public/logos);
- * "[Logo]" is an empty slot. Getto and Ecosys need written OK before launch. */
-export const LOGOS: string[][] = [
-  ["KM20", "Label Aaina", "Getto", "Kuhl Teen", "Zoci", "[Logo]", "[Logo]", "[Logo]", "[Logo]", "[Logo]"],
-  ["Ecosys", "Teaquila", "Gut2Go", "[Logo]", "[Logo]", "[Logo]", "[Logo]", "[Logo]", "[Logo]", "[Logo]"],
-  ["[Logo]", "[Logo]", "[Logo]", "[Logo]", "[Logo]", "[Logo]", "[Logo]", "[Logo]", "[Logo]", "[Logo]"],
+/* ---------- Logo rows: 3 scrolling rows ----------
+ * `src` shows a logo (2400:1100 transparent artwork in /public/logos, sized to fill the card);
+ * no `src` shows the name as text. Every brand here needs to be a real client with written OK
+ * before launch, including Getto and Ecosys. */
+export type BrandLogo = { name: string; src?: string };
+export const LOGOS: BrandLogo[][] = [
+  [
+    { name: "KM20" },
+    { name: "Label Aaina" },
+    { name: "Getto" },
+    { name: "Kuhl Teen" },
+    { name: "Zoci" },
+    { name: "Aramya", src: "/logos/aramya.webp" },
+    { name: "Dermatouch", src: "/logos/dermatouch.webp" },
+    { name: "Zavya", src: "/logos/zavya.webp" },
+    { name: "Sheopal's", src: "/logos/sheopals.webp" },
+    { name: "Cureveda", src: "/logos/cureveda.webp" },
+    { name: "Powerlook", src: "/logos/powerlook.webp" },
+    { name: "Insight Cosmetics", src: "/logos/insight-cosmetics.webp" },
+    { name: "Kimirica", src: "/logos/kimirica.webp" },
+  ],
+  [
+    { name: "Ecosys" },
+    { name: "Teaquila" },
+    { name: "Gut2Go" },
+    { name: "Nestasia", src: "/logos/nestasia.webp" },
+    { name: "The Indian Garage Co.", src: "/logos/the-indian-garage-co.webp" },
+    { name: "French Crown", src: "/logos/french-crown.webp" },
+    { name: "Mylo", src: "/logos/mylo.webp" },
+    { name: "DaMENSCH", src: "/logos/damensch.webp" },
+    { name: "Flo Mattress", src: "/logos/flo-mattress.webp" },
+    { name: "Femmella", src: "/logos/femmella.webp" },
+    { name: "Mother Sparsh", src: "/logos/mother-sparsh.webp" },
+    { name: "Sanfe", src: "/logos/sanfe.webp" },
+    { name: "AS-IT-IS Nutrition", src: "/logos/as-it-is-nutrition.webp" },
+  ],
+  [
+    { name: "Caresmith", src: "/logos/caresmith.webp" },
+    { name: "Bombay Shirt Company", src: "/logos/bombay-shirt-company.webp" },
+    { name: "The Mom Store", src: "/logos/the-mom-store.webp" },
+    { name: "Cumin Co.", src: "/logos/cumin-co.webp" },
+    { name: "Brillare", src: "/logos/brillare.webp" },
+    { name: "The Bear House", src: "/logos/the-bear-house.webp" },
+    { name: "Beyoung", src: "/logos/beyoung.webp" },
+    { name: "Ambrane", src: "/logos/ambrane.webp" },
+    { name: "Zapvi", src: "/logos/zapvi.webp" },
+    { name: "Krishna's Herbal & Ayurveda", src: "/logos/krishnas-herbal-ayurveda.webp" },
+    { name: "Typsy Beauty", src: "/logos/typsy-beauty.webp" },
+    { name: "Andamen", src: "/logos/andamen.webp" },
+  ],
 ];
 
 /* ---------- Portfolio donuts: real current client counts only. null = not filled in ---------- */

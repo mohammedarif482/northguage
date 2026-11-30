@@ -148,7 +148,7 @@ body {
 .animate-marquee-slow {
   display: flex;
   width: max-content;
-  animation: marquee-steady 36s linear infinite;
+  animation: marquee-steady 47s linear infinite;
 }
 
 .animate-marquee-slow:hover {
@@ -297,12 +297,12 @@ html:not(.global) .r-usd {
 .animate-marquee-rev {
   display: flex;
   width: max-content;
-  animation: marquee-steady 42s linear infinite reverse;
+  animation: marquee-steady 55s linear infinite reverse;
 }
 .animate-marquee-slower {
   display: flex;
   width: max-content;
-  animation: marquee-steady 54s linear infinite;
+  animation: marquee-steady 65s linear infinite;
 }
 .ng-logo-row:hover > div,
 .ng-logo-row:focus-within > div {

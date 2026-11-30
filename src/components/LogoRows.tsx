@@ -2,30 +2,32 @@
 
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
-import { LOGOS, STATS } from "@/lib/content";
+import { LOGOS, STATS, type BrandLogo } from "@/lib/content";
 import { D } from "./ui";
 
-function Cell({ name }: { name: string }) {
-  const base = "shrink-0 h-20 sm:h-24 w-44 sm:w-52 mx-2 rounded-2xl flex items-center justify-center px-4";
-  if (/\.(svg|png|webp|jpg)$/i.test(name)) {
+function Cell({ brand, duplicate }: { brand: BrandLogo; duplicate: boolean }) {
+  const base = "shrink-0 h-20 sm:h-24 w-44 sm:w-52 mx-2 rounded-2xl flex items-center justify-center bg-ng-offwhite";
+  if (brand.src) {
     return (
-      <div className={`${base} bg-ng-offwhite`}>
+      <div className={`${base} overflow-hidden`} aria-hidden={duplicate || undefined}>
+        {/* The artwork carries its own padding. brightness-75 keeps pale logos readable in greyscale. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={name} alt="" loading="lazy" className="max-h-10 max-w-[80%] object-contain grayscale hover:grayscale-0 transition" />
-      </div>
-    );
-  }
-  if (name === "[Logo]") {
-    return (
-      <div className={`${base} border-2 border-dashed border-ng-charcoal/15 text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/35`}>
-        [Logo]
+        <img
+          src={brand.src}
+          alt={duplicate ? "" : brand.name}
+          width={640}
+          height={293}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-contain grayscale brightness-75 hover:grayscale-0 hover:brightness-100 transition"
+        />
       </div>
     );
   }
   return (
-    <div className={`${base} bg-ng-offwhite`}>
+    <div className={`${base} px-4`} aria-hidden={duplicate || undefined}>
       <span className="text-base sm:text-lg font-extrabold tracking-[0.18em] uppercase text-ng-muted hover:text-ng-charcoal transition-colors text-center leading-tight">
-        {name}
+        {brand.name}
       </span>
     </div>
   );
@@ -67,7 +69,7 @@ export default function LogoRows({ stats = false }: { stats?: boolean }) {
           <div key={i} className="ng-logo-row overflow-hidden">
             <div className={`${anim[i % 3]} ${paused ? "[animation-play-state:paused]" : ""}`}>
               {[...row, ...row].map((n, j) => (
-                <Cell key={j} name={n} />
+                <Cell key={j} brand={n} duplicate={j >= row.length} />
               ))}
             </div>
           </div>
