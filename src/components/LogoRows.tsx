@@ -2,7 +2,7 @@ import { LOGOS, SHOW_SAMPLES, STATS, type BrandLogo } from "@/lib/content";
 import { D } from "./ui";
 
 function Cell({ brand, duplicate }: { brand: BrandLogo; duplicate: boolean }) {
-  const base = "shrink-0 h-20 sm:h-24 w-44 sm:w-52 mx-2 rounded-2xl flex items-center justify-center bg-ng-offwhite";
+  const base = "shrink-0 h-[4.5rem] sm:h-[5.5rem] w-40 sm:w-48 mx-1.5 sm:mx-2 rounded-2xl flex items-center justify-center bg-ng-offwhite";
   if (brand.src) {
     return (
       <div className={`${base} overflow-hidden`} aria-hidden={duplicate || undefined}>
@@ -15,7 +15,7 @@ function Cell({ brand, duplicate }: { brand: BrandLogo; duplicate: boolean }) {
           height={293}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-contain grayscale brightness-75 hover:grayscale-0 hover:brightness-100 transition"
+          className="w-[84%] h-[84%] object-contain grayscale brightness-75 hover:grayscale-0 hover:brightness-100 transition"
         />
       </div>
     );
@@ -55,8 +55,8 @@ export default function LogoRows({ stats = false }: { stats?: boolean }) {
       >
         {ROWS.map((row, i) => (
           <div key={i} className="ng-logo-row overflow-hidden">
-            <div className={anim[i % 3]} style={{ animationDuration: ["36s", "42s", "54s"][i] }}>
-              {[...row, ...row].map((n, j) => (
+            <div className={anim[i % 3]} style={{ animationDuration: ["67s", "78s", "100s"][i] }}>
+              {[...row, ...row, ...row, ...row].map((n, j) => (
                 <Cell key={j} brand={n} duplicate={j >= row.length} />
               ))}
             </div>
