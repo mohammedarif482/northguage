@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import LegalPage, { type LegalSection } from "@/components/LegalPage";
 import { CONTACT_EMAIL, PRIVACY_EMAIL, SITE_NAME } from "@/lib/site";
 
@@ -6,12 +7,7 @@ import { CONTACT_EMAIL, PRIVACY_EMAIL, SITE_NAME } from "@/lib/site";
 // and update it whenever a new tool (analytics, CRM, chat, ads pixel) is added.
 const UPDATED = "27 November 2026";
 
-export const metadata: Metadata = {
-  title: "Privacy policy",
-  description: `How ${SITE_NAME} collects, uses and protects the information you share through this website.`,
-  alternates: { canonical: "/privacy" },
-  openGraph: { url: "/privacy", title: `Privacy policy | ${SITE_NAME}`, images: "/opengraph-image" },
-};
+export const metadata: Metadata = pageMeta({ title: "Privacy policy", path: "/privacy", description: `How ${SITE_NAME} collects, uses and protects the information you share through this website.` });
 
 const mail = (e: string) => <a href={`mailto:${e}`}>{e}</a>;
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import LegalPage, { type LegalSection } from "@/components/LegalPage";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
@@ -7,12 +8,7 @@ import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 // Have a lawyer confirm the governing law, liability wording and company details before launch.
 const UPDATED = "27 November 2026";
 
-export const metadata: Metadata = {
-  title: "Terms and conditions",
-  description: `The terms for using the ${SITE_NAME} website, its tools and its content.`,
-  alternates: { canonical: "/terms" },
-  openGraph: { url: "/terms", title: `Terms and conditions | ${SITE_NAME}`, images: "/opengraph-image" },
-};
+export const metadata: Metadata = pageMeta({ title: "Terms and conditions", path: "/terms", description: `The terms for using the ${SITE_NAME} website, its tools and its content.` });
 
 const sections: LegalSection[] = [
   {

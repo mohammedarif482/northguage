@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
 
+// The address canonicals, sitemap and share images use: the explicit setting, else the project's production
+// domain on Vercel (picks up a custom domain by itself once one is connected), else the current address.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+  "https://northgauge-umber.vercel.app";
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_SITE_URL: siteUrl },
   cacheComponents: true,
   partialPrefetching: true,
   // Stock placeholder images (src/lib/content.ts). Remove once real creative is in /public.
