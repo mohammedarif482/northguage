@@ -11,6 +11,10 @@
  * every one with a real, approved figure before launch.
  * ===================================================================== */
 
+/** false = every sample figure, unconfirmed logo, placeholder case study, testimonial and stock-photo "work"
+ * section is hidden. Set to true only once each value below is real, evidenced and client-approved. */
+export const SHOW_SAMPLES: boolean = false;
+
 /** India / Global pair. Anything typed as `Dual` changes with the region switch. */
 export type Dual = { india: string; global: string };
 
@@ -57,6 +61,8 @@ export const HOOK_OS_PROOF = {
  * no `src` shows the name as text. Every brand here needs to be a real client with written OK
  * before launch, including Getto and Ecosys. */
 export type BrandLogo = { name: string; src?: string };
+/** Shown while SHOW_SAMPLES is false: existing client names only, as text. */
+export const EXISTING_BRANDS = ["KM20", "Label Aaina", "Kuhl Teen", "Zoci", "Teaquila", "Gut2Go"];
 export const LOGOS: BrandLogo[][] = [
   [
     { name: "KM20" },

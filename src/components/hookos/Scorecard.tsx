@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { SCORECARD_LINES } from "@/lib/content";
+import { SCORECARD_LINES, SHOW_SAMPLES } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { Fill, SectionHead } from "../ui";
 
@@ -98,7 +98,7 @@ export function Scorecard() {
                 <span className="md:col-span-3 font-extrabold text-lg">{r.m}</span>
                 <span className="md:col-span-4 text-sm text-ng-charcoal/70 leading-relaxed">{r.what}</span>
                 <span className="md:col-span-2 font-display font-extrabold text-xl text-ng-orange">
-                  <Fill text={r.line} />
+                  <Fill text={SHOW_SAMPLES || !r.line.includes("{{") ? r.line : "Set in week one"} />
                 </span>
                 <span className="md:col-span-3 text-sm font-semibold leading-relaxed">{r.below}</span>
               </li>

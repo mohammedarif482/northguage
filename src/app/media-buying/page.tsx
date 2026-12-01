@@ -14,7 +14,7 @@ import FAQ from "@/components/FAQ";
 import FishingLine from "@/components/FishingLine";
 import { MB_FAQ } from "@/components/faqs";
 import { Hi, R } from "@/components/ui";
-import { CAL, SPEND_BANDS } from "@/lib/content";
+import { CAL, SHOW_SAMPLES, SPEND_BANDS } from "@/lib/content";
 
 const MB_DESCRIPTION =
   "Meta-led media buying across Google, quick commerce and DSP, bought by contribution margin from kept orders. Flat fee, zero markup on spend, you own the ad accounts.";
@@ -53,8 +53,8 @@ export default function MediaBuyingPage() {
             Meta leads, the other channels follow, and every rupee and dollar is judged on contribution margin from kept orders.
           </>
         }
-        extra={<FeaturedCase />}
-        secondary={{ href: "#cases", label: "See the case studies" }}
+        extra={SHOW_SAMPLES ? <FeaturedCase /> : undefined}
+        secondary={SHOW_SAMPLES ? { href: "#cases", label: "See the case studies" } : { href: "#plan", label: "See the growth plan" }}
         ticks={[
           "Since 2022",
           "You own the ad accounts",
@@ -70,7 +70,7 @@ export default function MediaBuyingPage() {
       <Structure />
       <RetentionLoop />
       <WeeklyRhythm />
-      <CaseTabs />
+      {SHOW_SAMPLES && <CaseTabs />}
       <ReportTable />
       <Guarantee />
       <FitSection />

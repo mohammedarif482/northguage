@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { Check, Minus } from "lucide-react";
-import { CREATIVE_COUNT, HOOK_OS_WORK } from "@/lib/content";
+import { CREATIVE_COUNT, HOOK_OS_WORK, SHOW_SAMPLES } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import Media from "../Media";
 import { Fill, FitButton, Polaroid, R, SectionHead } from "../ui";
@@ -80,7 +80,7 @@ export function WhatShips() {
                   p.featured ? "border-ng-orange text-ng-offwhite" : "border-ng-charcoal/40"
                 }`}
               >
-                Creative count: <Fill text={p.count} /> a month, in writing
+                {SHOW_SAMPLES ? <>Creative count: <Fill text={p.count} /> a month, in writing</> : "Monthly creative count agreed in writing"}
               </div>
               <ul className="mt-7 space-y-3">
                 {p.included.map((item, i) => (

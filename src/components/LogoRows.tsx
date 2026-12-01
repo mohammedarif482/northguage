@@ -1,4 +1,4 @@
-import { LOGOS, STATS, type BrandLogo } from "@/lib/content";
+import { EXISTING_BRANDS, LOGOS, SHOW_SAMPLES, STATS, type BrandLogo } from "@/lib/content";
 import { D } from "./ui";
 
 function Cell({ brand, duplicate }: { brand: BrandLogo; duplicate: boolean }) {
@@ -41,6 +41,7 @@ export default function LogoRows({ stats = false }: { stats?: boolean }) {
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70">Backed by ISB · I-Venture Immersive</p>
       </div>
 
+      {SHOW_SAMPLES ? (
       <div
         className="space-y-3"
         style={{
@@ -58,8 +59,20 @@ export default function LogoRows({ stats = false }: { stats?: boolean }) {
           </div>
         ))}
       </div>
+      ) : (
+        <ul className="max-w-7xl mx-auto px-6 sm:px-10 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+          {EXISTING_BRANDS.map((name) => (
+            <li
+              key={name}
+              className="h-20 sm:h-24 px-3 rounded-2xl bg-ng-offwhite flex items-center justify-center text-center text-sm sm:text-lg font-extrabold uppercase tracking-[0.18em] leading-tight text-ng-charcoal/75"
+            >
+              {name}
+            </li>
+          ))}
+        </ul>
+      )}
 
-      {stats && (
+      {SHOW_SAMPLES && stats && (
         <div className="max-w-7xl mx-auto px-6 sm:px-10 mt-14 sm:mt-20">
           <dl className="grid grid-cols-2 lg:grid-cols-4 border-t border-ng-charcoal/12">
             {[

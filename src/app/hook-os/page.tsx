@@ -13,7 +13,7 @@ import FitCheck from "@/components/FitCheck";
 import FAQ from "@/components/FAQ";
 import { HOOK_FAQ } from "@/components/faqs";
 import { Counter, Hi } from "@/components/ui";
-import { CAL } from "@/lib/content";
+import { CAL, SHOW_SAMPLES } from "@/lib/content";
 
 const HOOK_DESCRIPTION =
   "Hook OS makes content that doubles as ad tests, built from 15,000+ winning ads and scored on FASCINATE. Shipped every week, reported on hook rate and cost per purchase.";
@@ -67,7 +67,7 @@ export default function HookOsPage() {
       <HookProblem />
       <HookLoop />
       <WhatShips />
-      <WorkGrid />
+      {SHOW_SAMPLES && <WorkGrid />}
       <Scorecard />
       <InAtCost />
       <Guarantee />

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { heroEntrance } from "@/lib/hero";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import { HERO_ADS, SPEND_BANDS, STATS } from "@/lib/content";
+import { HERO_ADS, SHOW_SAMPLES, SPEND_BANDS, STATS } from "@/lib/content";
 import { useSplashDone } from "../SiteShell";
 import SpinBadge from "../SpinBadge";
 import AdLightbox from "../AdLightbox";
@@ -240,6 +240,8 @@ export default function Hero() {
               <div className="font-display font-extrabold text-3xl sm:text-4xl text-ng-orange leading-none">Since 2022</div>
               <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 mt-1.5">Growing D2C brands</div>
             </div>
+            {SHOW_SAMPLES && (
+              <>
             <div className="text-left">
               <div className="font-display font-extrabold text-3xl sm:text-4xl text-ng-orange leading-none">
                 <D v={STATS.adSpend} />
@@ -252,6 +254,8 @@ export default function Hero() {
               </div>
               <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 mt-1.5">Agencies replaced</div>
             </div>
+              </>
+            )}
             <IsbBadge className="rotate-2" />
           </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { MB_RETENTION_CASE } from "@/lib/content";
+import { MB_RETENTION_CASE, SHOW_SAMPLES } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import SwipeHint from "../SwipeHint";
 import { Fill, SectionHead } from "../ui";
@@ -65,9 +65,11 @@ export function RetentionLoop() {
               </li>
             ))}
           </ol>
+          {SHOW_SAMPLES && (
           <p className="mt-8 text-sm font-bold text-ng-charcoal/70">
             <Fill text={MB_RETENTION_CASE} />
           </p>
+          )}
           <p className="mt-6 text-xl sm:text-2xl font-extrabold leading-snug">
             Most agencies stop at the first order. <span className="text-ng-orange-ink">We&rsquo;re paid on what happens after it.</span>
           </p>

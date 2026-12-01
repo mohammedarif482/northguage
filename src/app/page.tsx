@@ -18,7 +18,7 @@ import FitCheck from "@/components/FitCheck";
 import FAQ from "@/components/FAQ";
 import { MAIN_FAQ } from "@/components/faqs";
 import { Hi } from "@/components/ui";
-import { CAL } from "@/lib/content";
+import { CAL, SHOW_SAMPLES } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -38,13 +38,13 @@ export default function Home() {
       <Hero />
       <FishingLine words={["Measure", "Make", "Scale", "Keep", "One team. One P&L."]} band="#1F1F1F" ink="#FFFDF2" anchor={0.5} />
       <LogoRows stats />
-      <VideoTestimonials />
-      <PortfolioDonuts />
+      {SHOW_SAMPLES && <VideoTestimonials />}
+      {SHOW_SAMPLES && <PortfolioDonuts />}
       <TenLeaks />
       <TwoEngines />
       <HookOsEdge />
       <GaugeMethod />
-      <ProofCases />
+      {SHOW_SAMPLES && <ProofCases />}
       <Guarantee />
       <FitSection />
       <LeakTest />
@@ -59,7 +59,7 @@ export default function Home() {
           </>
         }
         body="A 30-minute working session on your real numbers. You leave with your true break-even and three fixes, even if we never work together."
-        founderVideo
+        founderVideo={SHOW_SAMPLES}
         steps={[
           { title: "Tell us about the brand", body: "Website, monthly spend and your biggest growth problem. Takes 60 seconds." },
           { title: "We audit before we pitch", body: "Your Growth Lead runs Audit OS on your tracking, unit economics, creative and retention." },

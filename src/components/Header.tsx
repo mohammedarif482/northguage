@@ -6,7 +6,7 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import RegionSwitch from "./RegionSwitch";
 import { FitButton, Fill, SmartLink } from "./ui";
-import { STATS } from "@/lib/content";
+import { SHOW_SAMPLES, STATS } from "@/lib/content";
 import { shellOf } from "@/lib/dom";
 
 export type PageKey = "main" | "media-buying" | "hook-os" | "other";
@@ -18,7 +18,7 @@ export function navLinks(page: PageKey) {
   return [
     { label: "Media buying", href: "/media-buying", active: page === "media-buying" },
     { label: "Hook OS", href: "/hook-os", active: page === "hook-os" },
-    { label: "Results", href: page === "main" ? "#work" : page === "media-buying" ? "#cases" : "/#work", active: false },
+    ...(SHOW_SAMPLES ? [{ label: "Results", href: page === "main" ? "#work" : page === "media-buying" ? "#cases" : "/#work", active: false }] : []),
   ];
 }
 
@@ -55,15 +55,23 @@ export default function Header({ page }: { page: PageKey }) {
           <div className="max-w-7xl mx-auto px-6 sm:px-10 py-2 flex items-center justify-center gap-x-3 text-xs font-bold tracking-wide whitespace-nowrap">
             <span>Since 2022</span>
             <span className="text-ng-orange" aria-hidden="true">·</span>
+            {SHOW_SAMPLES && (
+              <>
             <span className="hidden sm:inline">
               <Fill text={STATS.brandsGrown} /> brands grown
             </span>
             <span className="hidden sm:inline text-ng-orange" aria-hidden="true">·</span>
+              </>
+            )}
             <span>Backed by ISB</span>
+            {SHOW_SAMPLES && (
+              <>
             <span className="text-ng-orange" aria-hidden="true">·</span>
             <SmartLink href={resultsHref} className="relative inline-flex items-center gap-1 underline underline-offset-4 decoration-ng-orange after:absolute after:-inset-x-2 after:-inset-y-3 after:content-[''] hover:text-ng-orange">
               See results <ArrowRight className="w-3 h-3" />
             </SmartLink>
+              </>
+            )}
           </div>
         </div>
 

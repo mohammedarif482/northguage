@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Play } from "lucide-react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import { HOOK_OS_PROOF } from "@/lib/content";
+import { HOOK_OS_PROOF, SHOW_SAMPLES } from "@/lib/content";
 import Fascinate from "../Fascinate";
 import { Counter, Fill, FitButton, GhostButton, Hi, SectionHead } from "../ui";
 
@@ -101,6 +101,7 @@ export default function HookOsEdge() {
           <Fascinate dark line="Every ad we make is scored against all nine before it goes live." />
         </div>
 
+        {SHOW_SAMPLES && (
         <dl className="mt-14 grid grid-cols-1 sm:grid-cols-3 border-t border-ng-offwhite/15">
           {[
             { v: HOOK_OS_PROOF.adsShipped, l: "ads shipped through Hook OS" },
@@ -115,6 +116,7 @@ export default function HookOsEdge() {
             </div>
           ))}
         </dl>
+        )}
       </div>
     </section>
   );

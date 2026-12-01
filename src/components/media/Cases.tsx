@@ -156,13 +156,13 @@ export function ReportTable() {
     <section id="report" data-marker className="relative bg-ng-cream text-ng-charcoal py-24 sm:py-32 overflow-hidden">
       <div className="max-w-5xl mx-auto px-6 sm:px-10">
         <SectionHead
-          eyebrow="The report behind every case"
+          eyebrow="The monthly report"
           title={
             <>
               One page. The numbers that pay bills.
             </>
           }
-          body="This is the monthly report every client gets, and the format behind every case above. Numbers below are illustrative."
+          body="This is the monthly report every client gets. Numbers below are illustrative."
           className="mb-12"
         />
         <div className="rounded-card bg-ng-offwhite text-ng-charcoal p-5 sm:p-8 shadow-raised">

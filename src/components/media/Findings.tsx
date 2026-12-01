@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { MB_AUDIT_CASES, MB_PHASE_CASES } from "@/lib/content";
+import { MB_AUDIT_CASES, MB_PHASE_CASES, SHOW_SAMPLES } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import SwipeHint from "../SwipeHint";
 import { D, R, SectionHead, Watermark } from "../ui";
@@ -82,9 +82,11 @@ export function AuditFindings() {
               <span className="font-serif italic text-3xl leading-none">{f.n}</span>
               <h3 className="mt-4 font-display font-extrabold uppercase text-3xl sm:text-4xl tracking-tight leading-[0.92]">{f.title}</h3>
               <p className="mt-4 text-base leading-relaxed opacity-85">{f.body}</p>
+              {SHOW_SAMPLES && (
               <p className="mt-auto pt-6 text-sm font-bold border-t border-current/20">
                 <D v={f.seen} />
               </p>
+              )}
             </article>
           ))}
         </div>
@@ -174,9 +176,11 @@ export function GrowthPlan() {
                     <span className="block text-xs font-bold uppercase tracking-[0.18em] opacity-80">Gate</span>
                     <span className="text-sm font-bold leading-snug">{p.gate}</span>
                   </div>
+                  {SHOW_SAMPLES && (
                   <p className="mt-auto pt-5 text-xs font-bold text-ng-charcoal/70">
                     <D v={p.seen} />
                   </p>
+                  )}
                 </div>
               </li>
             ))}
