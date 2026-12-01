@@ -18,7 +18,7 @@ export function navLinks(page: PageKey) {
   return [
     { label: "Media buying", href: "/media-buying", active: page === "media-buying" },
     { label: "Hook OS", href: "/hook-os", active: page === "hook-os" },
-    ...(SHOW_SAMPLES ? [{ label: "Results", href: page === "main" ? "#work" : page === "media-buying" ? "#cases" : "/#work", active: false }] : []),
+    { label: "Results", href: page === "main" ? "#work" : SHOW_SAMPLES && page === "media-buying" ? "#cases" : "/#work", active: false },
   ];
 }
 
@@ -41,7 +41,7 @@ export default function Header({ page }: { page: PageKey }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const resultsHref = page === "main" ? "#work" : page === "media-buying" ? "#cases" : "/#work";
+  const resultsHref = page === "main" ? "#work" : SHOW_SAMPLES && page === "media-buying" ? "#cases" : "/#work";
 
   return (
     <>

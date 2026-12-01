@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Bricolage_Grotesque, Instrument_Serif } from "next/f
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { REGION_SCRIPT } from "@/lib/region-script";
+import { SHOW_SAMPLES } from "@/lib/content";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  robots: SHOW_SAMPLES ? { index: false, follow: false } : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: "website",
@@ -94,6 +95,11 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        {SHOW_SAMPLES && (
+          <p className="fixed bottom-4 left-4 z-[55] pointer-events-none rounded-full bg-ng-charcoal text-ng-offwhite px-3 py-1.5 text-xs font-bold">
+            Draft · sample content
+          </p>
+        )}
       </body>
     </html>
   );

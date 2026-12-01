@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/FAQ";
+import { SHOW_SAMPLES } from "@/lib/content";
 import { FASCINATE } from "@/lib/fascinate";
 import { HOOK_FAQ, MAIN_FAQ, MB_FAQ } from "@/components/faqs";
 import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, PAGE_UPDATED } from "@/lib/site";
@@ -73,6 +74,6 @@ ${faq(MB_FAQ)}
 ${faq(HOOK_FAQ)}
 `;
   return new Response(body, {
-    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600", ...(SHOW_SAMPLES ? { "X-Robots-Tag": "noindex" } : {}) },
   });
 }

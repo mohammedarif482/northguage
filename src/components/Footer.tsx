@@ -29,7 +29,7 @@ export default function Footer({ page, heading }: FooterProps) {
   const services = [
     { label: "Media buying", href: "/media-buying" },
     { label: "Hook OS", href: "/hook-os" },
-    ...(SHOW_SAMPLES ? [{ label: "Results", href: page === "main" ? "#work" : page === "media-buying" ? "#cases" : "/#work" }] : []),
+    { label: "Results", href: page === "main" ? "#work" : SHOW_SAMPLES && page === "media-buying" ? "#cases" : "/#work" },
   ];
   const socials = [
     { label: "Instagram", href: SOCIAL.instagram },

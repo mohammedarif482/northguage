@@ -9,7 +9,7 @@ import TenLeaks from "@/components/home/TenLeaks";
 import TwoEngines from "@/components/home/TwoEngines";
 import HookOsEdge from "@/components/home/HookOsEdge";
 import GaugeMethod from "@/components/home/GaugeMethod";
-import ProofCases from "@/components/home/ProofCases";
+import ClientWork from "@/components/home/ClientWork";
 import Guarantee from "@/components/Guarantee";
 import FitSection from "@/components/FitSection";
 import LeakTest from "@/components/home/LeakTest";
@@ -44,7 +44,7 @@ export default function Home() {
       <TwoEngines />
       <HookOsEdge />
       <GaugeMethod />
-      {SHOW_SAMPLES && <ProofCases />}
+      <ClientWork />
       <Guarantee />
       <FitSection />
       <LeakTest />

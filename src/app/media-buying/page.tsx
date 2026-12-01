@@ -6,7 +6,8 @@ import FeaturedCase from "@/components/media/FeaturedCase";
 import LogoRows from "@/components/LogoRows";
 import { AuditFindings, GrowthPlan, Structure } from "@/components/media/Findings";
 import { RetentionLoop, WeeklyRhythm } from "@/components/media/Channels";
-import { CaseTabs, ReportTable } from "@/components/media/Cases";
+import ClientWork from "@/components/home/ClientWork";
+import { ReportTable } from "@/components/media/Cases";
 import Guarantee from "@/components/Guarantee";
 import FitSection from "@/components/FitSection";
 import FitCheck from "@/components/FitCheck";
@@ -14,7 +15,7 @@ import FAQ from "@/components/FAQ";
 import FishingLine from "@/components/FishingLine";
 import { MB_FAQ } from "@/components/faqs";
 import { Hi, R } from "@/components/ui";
-import { CAL, SHOW_SAMPLES, SPEND_BANDS } from "@/lib/content";
+import { CAL, MB_CASE_IMAGES, SHOW_SAMPLES, SPEND_BANDS } from "@/lib/content";
 
 const MB_DESCRIPTION =
   "Meta-first media buying for D2C brands, judged on contribution margin from kept orders. Flat fee, zero markup on spend, and you own the ad accounts.";
@@ -64,7 +65,7 @@ export default function MediaBuyingPage() {
       <Structure />
       <RetentionLoop />
       <WeeklyRhythm />
-      {SHOW_SAMPLES && <CaseTabs />}
+      {SHOW_SAMPLES && <ClientWork id="cases" eyebrow="Case studies" images={MB_CASE_IMAGES} />}
       <ReportTable />
       <Guarantee />
       <FitSection />

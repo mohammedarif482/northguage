@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SHOW_SAMPLES } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
 /**
@@ -21,6 +22,10 @@ const AI_CRAWLERS = [
 export default function robots(): MetadataRoute.Robots {
   // Preview deployments stay out of search.
   if (process.env.VERCEL_ENV === "preview") return { rules: { userAgent: "*", disallow: "/" } };
+  if (SHOW_SAMPLES) {
+    // Search engines may crawl so they see the noindex tag; AI crawlers are kept out of placeholder content.
+    return { rules: [{ userAgent: "*", allow: "/" }, { userAgent: AI_CRAWLERS, disallow: "/" }] };
+  }
   return {
     rules: [
       { userAgent: "*", allow: "/" },

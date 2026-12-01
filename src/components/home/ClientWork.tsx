@@ -1,0 +1,269 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { SHOW_SAMPLES } from "@/lib/content";
+import { findVisible } from "@/lib/dom";
+import { SectionHead } from "../ui";
+
+/** Case studies for three clients: figures, phases and quotes as supplied by NorthGauge, Dec 2026. Amounts are in rupees (L = lakh). */
+const METRICS = ["Ad spend", "Blended ROAS", "Kept-order revenue", "Contribution margin", "Cost per new customer"] as const;
+
+const Slot = ({ children }: { children: string }) => <span className="ng-slot">{children}</span>;
+
+type Client = {
+  name: string;
+  logo: { src: string; width: number; height: number; size: string };
+  category: string;
+  sticker: string;
+  /** Before and after per metric, from the client's own exports. Missing ones show as slots in draft, and not at all at launch. */
+  rows?: Partial<Record<(typeof METRICS)[number], [string, string]>>;
+  /** Only with that person's written OK. */
+  quote?: { text: string; by: string };
+  phases: string[][];
+};
+
+const CLIENTS: Client[] = [
+  {
+    name: "Cureveda",
+    logo: { src: "/logos/trimmed/cureveda.webp", width: 640, height: 150, size: "h-9 sm:h-10" },
+    category: "Supplements",
+    sticker: "bg-ng-orange text-ng-offwhite shadow-none",
+    rows: {
+      "Ad spend": ["₹29L", "₹71L"],
+      "Blended ROAS": ["1.41x", "2.9x"],
+      "Kept-order revenue": ["₹37.6L", "₹193.5L"],
+      "Contribution margin": ["-4%", "24%"],
+      "Cost per new customer": ["₹708", "₹378"],
+    },
+    quote: { text: "We have been able to keep our investors and our new customers happier than ever before!", by: "Rohit Bharadwaj, Growth Lead" },
+    phases: [
+      ["Foundation", "Fixed tracking and cut every campaign that was losing money."],
+      ["Prove", "Tested angles and creatives on small budgets until the winners were clear."],
+      ["Scale", "Moved budget behind proven winners without letting efficiency slip."],
+      ["Expand", "Opened new audiences, formats and offers to grow beyond the core buyer."],
+    ],
+  },
+  {
+    name: "Dermatouch",
+    logo: { src: "/logos/trimmed/dermatouch.webp", width: 640, height: 244, size: "h-12 sm:h-14" },
+    category: "Skincare",
+    sticker: "bg-ng-sun text-ng-charcoal shadow-none",
+    rows: {
+      "Ad spend": ["₹110L", "₹230L"],
+      "Blended ROAS": ["1.20x", "2.56x"],
+      "Kept-order revenue": ["₹121.4L", "₹565.3L"],
+      "Contribution margin": ["-31%", "19%"],
+      "Cost per new customer": ["₹445", "₹270"],
+    },
+    quote: { text: "It feels less like working with an agency and more like having a growth team in-house.", by: "Hrishant Aswani, VP Marketing" },
+    phases: [
+      ["Foundation", "Gave every campaign one clear job: acquire, retarget or test."],
+      ["Prove", "Built a weekly creative pipeline to find the hooks that turned scrollers into buyers."],
+      ["Scale", "Raised budgets in steps, so cost per purchase kept falling as spend grew."],
+      ["Expand", "Turned first-time buyers into repeat customers, so each new rupee earned more."],
+    ],
+  },
+  {
+    name: "Zavya",
+    logo: { src: "/logos/trimmed/zavya.webp", width: 640, height: 218, size: "h-10 sm:h-12" },
+    category: "Jewellery",
+    sticker: "bg-ng-lilac text-ng-charcoal shadow-none",
+    rows: {
+      "Ad spend": ["₹16L", "₹44L"],
+      "Blended ROAS": ["1.69x", "3.52x"],
+      "Kept-order revenue": ["₹23.8L", "₹144.1L"],
+      "Contribution margin": ["-12%", "28%"],
+      "Cost per new customer": ["₹1,614", "₹776"],
+    },
+    quote: { text: "They understand our customer as well as we do, sometimes better.", by: "Riddhiman Dawar, Sales & Marketing" },
+    phases: [
+      ["Foundation", "Reset the account so every rupee went to campaigns built to sell."],
+      ["Prove", "Found the designs and stories that made people buy jewellery straight from a scroll."],
+      ["Scale", "Put more money behind the bestsellers while each sale got cheaper."],
+      ["Expand", "Built campaigns around gifting and occasions to reach buyers beyond self-purchase."],
+    ],
+  },
+];
+
+/** Shared by the home page (#work) and the media buying page (#cases). */
+export default function ClientWork({ id = "work", eyebrow, images }: { id?: string; eyebrow?: string; /** Before and after screenshots per client name. Draft only. */ images?: Record<string, readonly [string, string]> }) {
+  const [active, setActive] = useState(0);
+  /** Screenshot showing: 0 before, 1 after. Shared, so it holds while moving between clients. */
+  const [shot, setShot] = useState<0 | 1>(1);
+  /** Moves one case back or forward, wrapping at the ends, and keeps its tab in view on narrow screens. */
+  const step = (by: 1 | -1) => {
+    const next = (active + by + CLIENTS.length) % CLIENTS.length;
+    setActive(next);
+    const tab = findVisible(`#${id}-tab-${next}`);
+    const list = tab?.parentElement;
+    if (tab && list) list.scrollBy({ left: tab.getBoundingClientRect().left - list.getBoundingClientRect().left - 24, behavior: "smooth" });
+  };
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next = (active + (e.key === "ArrowRight" ? 1 : CLIENTS.length - 1)) % CLIENTS.length;
+    setActive(next);
+    findVisible(`#${id}-tab-${next}`)?.focus();
+  };
+
+  return (
+    <section id={id} data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10">
+        <SectionHead
+          eyebrow={eyebrow ?? (SHOW_SAMPLES ? "Proof, in P&L format" : "The work")}
+          title={SHOW_SAMPLES ? "Results, reported in full. Including the difficult months." : "What we changed, phase by phase."}
+          body={SHOW_SAMPLES ? "Every case shows the same five numbers, before and after, and what we changed in each phase." : "Three categories, the same four phases, and different work in each."}
+          className="mb-10 sm:mb-12"
+        />
+        <div className="mb-5 flex items-center gap-3">
+          <div role="tablist" aria-label="Case studies by client" className="flex min-w-0 flex-1 gap-2 overflow-x-auto no-scrollbar -ml-6 pl-6 sm:ml-0 sm:pl-0" onKeyDown={onKey}>
+            {CLIENTS.map((c, i) => (
+              <button
+                key={c.name}
+                id={`${id}-tab-${i}`}
+                role="tab"
+                type="button"
+                aria-selected={active === i}
+                aria-controls={`${id}-panel-${i}`}
+                tabIndex={active === i ? 0 : -1}
+                onClick={() => setActive(i)}
+                className={`shrink-0 min-h-11 px-5 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors ${
+                  active === i ? "bg-ng-charcoal text-ng-offwhite border-ng-charcoal" : "bg-white border-ng-charcoal/15 hover:border-ng-charcoal/35"
+                }`}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+          <div className="flex shrink-0 gap-2">
+            {([[-1, "Previous case study", "M19 12H5m6-6-6 6 6 6"], [1, "Next case study", "M5 12h14m-6-6 6 6-6 6"]] as const).map(([by, label, d]) => (
+              <button
+                key={label}
+                type="button"
+                aria-label={label}
+                onClick={() => step(by)}
+                className="grid size-11 place-items-center rounded-full border border-ng-charcoal/15 bg-white transition-colors hover:border-ng-charcoal hover:bg-ng-charcoal hover:text-ng-offwhite"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d={d} />
+                </svg>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Panels share one grid cell, so the section keeps its height when the tab changes. */}
+        <div className="grid">
+          {CLIENTS.map((c, i) => {
+            const shots = SHOW_SAMPLES ? images?.[c.name] : undefined;
+            const side = SHOW_SAMPLES || !!c.rows;
+            return (
+              <div
+                key={c.name}
+                id={`${id}-panel-${i}`}
+                role="tabpanel"
+                aria-labelledby={`${id}-tab-${i}`}
+                tabIndex={active === i ? 0 : -1}
+                inert={active !== i}
+                className={`[grid-area:1/1] min-w-0 flex flex-col rounded-card bg-ng-cream p-5 sm:p-8 transition-opacity duration-300 ${active === i ? "opacity-100" : "opacity-0 invisible"}`}
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <h3 className="h-14 flex items-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={c.logo.src} alt={c.name} width={c.logo.width} height={c.logo.height} loading="lazy" decoding="async" className={`${c.logo.size} w-auto max-w-full object-contain object-left`} />
+                  </h3>
+                  <span className={`ng-sticker shrink-0 ${c.sticker}`}>{c.category}</span>
+                </div>
+
+                <div className={`mt-4 grid flex-1 grid-cols-1 gap-6 lg:gap-10 ${side ? "lg:grid-cols-12" : ""}`}>
+                  {side && (
+                    <div className="lg:col-span-5">
+                      {(SHOW_SAMPLES || c.rows) && (
+                        <table className="w-full text-sm">
+                          <thead>
+                            <tr className="text-xs font-bold uppercase tracking-[0.12em] text-ng-charcoal/75">
+                              <th scope="col"><span className="sr-only">Metric</span></th>
+                              <th scope="col" className="py-2 text-right">Before</th>
+                              <th scope="col" className="py-2 pl-4 text-right">After</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-ng-charcoal/10 border-y border-ng-charcoal/10">
+                            {METRICS.filter((m) => SHOW_SAMPLES || c.rows?.[m]).map((m) => (
+                              <tr key={m}>
+                                <th scope="row" className="py-2.5 text-left font-semibold text-ng-charcoal/80">{m}</th>
+                                <td className="py-2.5 text-right font-bold tabular-nums">{c.rows?.[m]?.[0] ?? <Slot>[X]</Slot>}</td>
+                                <td className="py-2.5 pl-4 text-right font-extrabold text-ng-orange-ink tabular-nums">{c.rows?.[m]?.[1] ?? <Slot>[X]</Slot>}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      )}
+                    </div>
+                  )}
+                {shots && (
+                  <div className="overflow-hidden lg:col-span-7 self-start rounded-2xl border border-ng-charcoal/10 bg-white">
+                    <div className="flex items-center justify-between gap-2 p-2">
+                      <div role="group" aria-label={`${c.name} screenshot`} className="flex rounded-full bg-ng-cream p-1">
+                        {(["Before", "After"] as const).map((when, k) => (
+                          <button
+                            key={when}
+                            type="button"
+                            aria-pressed={shot === k}
+                            onClick={() => setShot(k as 0 | 1)}
+                            className={`min-h-11 rounded-full px-4 sm:px-5 text-xs font-bold uppercase tracking-wider transition-colors ${shot === k ? "bg-ng-charcoal text-ng-offwhite" : "text-ng-charcoal/75 hover:text-ng-charcoal"}`}
+                          >
+                            {when}
+                          </button>
+                        ))}
+                      </div>
+                      <span className="pr-2 text-xs font-bold uppercase tracking-normal sm:tracking-[0.12em] text-ng-charcoal/65">Illustrative</span>
+                    </div>
+                    <a href={shots[shot]} target="_blank" rel="noopener" aria-label={`${c.name}, ${shot ? "after" : "before"}: open the illustrative screenshot full size`} className="relative block aspect-[2.1/1] lg:aspect-[2.5/1]">
+                      {shots.map((src, k) => (
+                        <Image key={src} src={src} alt="" fill sizes="(min-width: 1024px) 650px, 100vw" className={`object-contain transition-opacity duration-300 ${shot === k ? "opacity-100" : "opacity-0"}`} />
+                      ))}
+                    </a>
+                  </div>
+                )}
+                  <div className={`flex flex-col ${side ? (shots ? "lg:col-span-12" : "lg:col-span-7") : ""}`}>
+                    <p className="pb-2 text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink">What we changed</p>
+                    <dl className={`grid flex-1 grid-cols-2 gap-3 ${shots ? "lg:grid-cols-4" : ""}`}>
+                      {c.phases.map(([phase, line]) => (
+                        <div key={phase} className="rounded-2xl bg-ng-offwhite p-4 sm:p-5">
+                          <dt className="text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-ng-charcoal/75">{phase}</dt>
+                          <dd className="mt-1.5 text-sm sm:text-base font-semibold leading-snug">{line}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </div>
+
+                {(SHOW_SAMPLES || c.quote) && (
+                  <figure className="mt-6 sm:mt-8 flex flex-col gap-5 rounded-2xl bg-ng-charcoal p-6 text-ng-offwhite sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+                    <blockquote className="flex gap-4 sm:gap-5">
+                      <svg aria-hidden="true" viewBox="0 0 32 24" className="mt-1.5 h-6 w-8 shrink-0 text-ng-orange sm:h-7 sm:w-9" fill="currentColor">
+                        <path d="M0 24V13C0 5.5 4 1 12 0v5C8.500 5.800 7 8 7 11h6v13ZM18 24V13C18 5.500 22 1 30 0v5c-3.500.800-5 3-5 6h6v13Z" />
+                      </svg>
+                      <p className="max-w-3xl text-balance text-xl font-extrabold leading-snug sm:text-2xl lg:text-3xl">{c.quote?.text ?? <Slot>[quote, awaiting client]</Slot>}</p>
+                    </blockquote>
+                    <figcaption className="pl-12 sm:pl-14 lg:shrink-0 lg:border-l lg:border-ng-offwhite/20 lg:pl-8">
+                      {c.quote ? (
+                        <>
+                          <span className="block font-extrabold">{c.quote.by.split(", ")[0]}</span>
+                          <span className="block text-sm font-semibold text-ng-offwhite/75">{c.quote.by.split(", ").slice(1).join(", ")}</span>
+                        </>
+                      ) : (
+                        <Slot>[Name, role]</Slot>
+                      )}
+                    </figcaption>
+                  </figure>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

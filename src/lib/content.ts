@@ -11,9 +11,9 @@
  * every one with a real, approved figure before launch.
  * ===================================================================== */
 
-/** false = every sample figure, placeholder case study, testimonial and stock-photo "work"
- * section is hidden. Set to true only once each value below is real, evidenced and client-approved. */
-export const SHOW_SAMPLES: boolean = false;
+/** Draft mode, for client review. true = placeholder figures, case studies, testimonials and stock work are shown,
+ * the site is noindex and carries a "Draft" tag. Set to false for launch: placeholders hide, indexing turns on. */
+export const SHOW_SAMPLES: boolean = true;
 
 /** India / Global pair. Anything typed as `Dual` changes with the region switch. */
 export type Dual = { india: string; global: string };
@@ -246,65 +246,13 @@ export const MB_PHASE_CASES = {
 
 export const MB_RETENTION_CASE = "Seen at [Client]: repeat rate at 90 days {{14}}% → {{29}}% after flows went live";
 
-export const MB_CASES: {
-  id: string;
-  tab: string;
-  client: string;
-  rows: [string, string | Dual, string | Dual][];
-  phases: Record<string, string>;
-  quote: string;
-  by: string;
-  chart: string;
-}[] = [
-  {
-    id: "beauty",
-    tab: "Beauty",
-    client: "[Client name]",
-    rows: [
-      ["Monthly ad spend", { india: "₹{{8}} L", global: "${{40}}k" }, { india: "₹{{24}} L", global: "${{120}}k" }],
-      ["Blended ROAS", "{{2.1}}x", "{{3.3}}x"],
-      ["Kept-order revenue", { india: "₹{{15}} L", global: "${{78}}k" }, { india: "₹{{71}} L", global: "${{365}}k" }],
-      ["Contribution margin", "{{−4}}%", "{{18}}%"],
-      ["Cost per new customer", { india: "₹{{1,150}}", global: "${{46}}" }, { india: "₹{{780}}", global: "${{31}}" }],
-    ],
-    phases: { Foundation: "[what changed]", Prove: "[what changed]", Scale: "[what changed]", Expand: "[what changed]" },
-    quote: "[quote]",
-    by: "[Name], [Role]",
-    chart: stock("1551288049-bebda4e38f71", 1280, 720),
-  },
-  {
-    id: "health",
-    tab: "Health and nutrition",
-    client: "[Client name]",
-    rows: [
-      ["Monthly ad spend", { india: "₹{{12}} L", global: "${{60}}k" }, { india: "₹{{30}} L", global: "${{150}}k" }],
-      ["Blended ROAS", "{{1.8}}x", "{{2.9}}x"],
-      ["Repeat rate, 90 days", "{{17}}%", "{{34}}%"],
-      ["Contribution margin", "{{3}}%", "{{16}}%"],
-      ["Cost per new customer", { india: "₹{{1,400}}", global: "${{58}}" }, { india: "₹{{960}}", global: "${{39}}" }],
-    ],
-    phases: { Foundation: "[what changed]", Prove: "[what changed]", Scale: "[what changed]", Expand: "[what changed]" },
-    quote: "[quote]",
-    by: "[Name], [Role]",
-    chart: stock("1460925895917-afdab827c52f", 1280, 720),
-  },
-  {
-    id: "fashion",
-    tab: "Fashion",
-    client: "[Client name]",
-    rows: [
-      ["Monthly ad spend", { india: "₹{{10}} L", global: "${{50}}k" }, { india: "₹{{22}} L", global: "${{110}}k" }],
-      ["Blended ROAS", "{{2.4}}x", "{{3.1}}x"],
-      ["Return rate", "{{24}}%", "{{15}}%"],
-      ["Contribution margin", "{{2}}%", "{{14}}%"],
-      ["Cost per kept order", { india: "₹{{690}}", global: "${{32}}" }, { india: "₹{{480}}", global: "${{22}}" }],
-    ],
-    phases: { Foundation: "[what changed]", Prove: "[what changed]", Scale: "[what changed]", Expand: "[what changed]" },
-    quote: "[quote]",
-    by: "[Name], [Role]",
-    chart: stock("1551288049-bebda4e38f71", 1280, 720),
-  },
-];
+/** [before, after] Ads Manager images. DRAFT ONLY: some have garbled text and totals that don't add up.
+ *  Replace with unedited exports before launch, then drop the "Illustrative" label in ClientWork. */
+export const MB_CASE_IMAGES: Record<string, readonly [string, string]> = {
+  Cureveda: ["/cases/cureveda-before.png", "/cases/cureveda-after.png"],
+  Dermatouch: ["/cases/dermatouch-before.png", "/cases/dermatouch-after.png"],
+  Zavya: ["/cases/zavya-before.png", "/cases/zavya-after.png"],
+};
 
 /* ---------- Hook OS page ---------- */
 export const HOOK_OS_LOOP_CENTRE = { week: "{{6}}", variantsLive: "{{24}}", winnersScaled: "{{3}}" };

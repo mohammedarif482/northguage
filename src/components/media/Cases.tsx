@@ -1,133 +1,5 @@
-"use client";
-
-import { useState } from "react";
-import Image from "next/image";
-import { findVisible } from "@/lib/dom";
-import { MB_CASES } from "@/lib/content";
-import Placeholder from "../Placeholder";
-import { D, Fill, R, SectionHead } from "../ui";
-
-/* ---------------- Case studies (#cases) ---------------- */
-
-export function CaseTabs() {
-  const [active, setActive] = useState(0);
-
-  const onKey = (e: React.KeyboardEvent) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    const next = (active + (e.key === "ArrowRight" ? 1 : MB_CASES.length - 1)) % MB_CASES.length;
-    setActive(next);
-    findVisible(`#case-tab-${MB_CASES[next].id}`)?.focus();
-  };
-
-  return (
-    <section id="cases" data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        <SectionHead
-          eyebrow="Case studies"
-          title={
-            <>
-              Results, reported in full. Including the difficult months.
-            </>
-          }
-          className="mb-10 sm:mb-14"
-        />
-
-        <div role="tablist" aria-label="Case studies by category" className="flex flex-wrap gap-2 mb-8" onKeyDown={onKey}>
-          {MB_CASES.map((c, i) => (
-            <button
-              key={c.id}
-              id={`case-tab-${c.id}`}
-              role="tab"
-              type="button"
-              aria-selected={active === i}
-              aria-controls={`case-panel-${c.id}`}
-              tabIndex={active === i ? 0 : -1}
-              onClick={() => setActive(i)}
-              className={`min-h-11 px-5 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors ${
-                active === i ? "bg-ng-charcoal text-ng-offwhite border-ng-charcoal" : "bg-white border-ng-charcoal/15 hover:border-ng-charcoal/35"
-              }`}
-            >
-              {c.tab}
-            </button>
-          ))}
-        </div>
-
-        {MB_CASES.map((c, i) => (
-          <div
-            key={c.id}
-            id={`case-panel-${c.id}`}
-            role="tabpanel"
-            aria-labelledby={`case-tab-${c.id}`}
-            hidden={active !== i}
-            className="rounded-card bg-ng-cream p-6 sm:p-10"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-              <div className="lg:col-span-5">
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink">{c.tab}</span>
-                <h3 className="mt-4 text-3xl font-extrabold">
-                  <Fill text={c.client} />
-                </h3>
-                <table className="mt-6 w-full text-sm">
-                  <thead>
-                    <tr className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/55 text-left">
-                      <th className="py-2 font-bold"></th>
-                      <th className="py-2 font-bold text-right">Before</th>
-                      <th className="py-2 font-bold text-right">After</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-ng-charcoal/10 border-y border-ng-charcoal/10">
-                    {c.rows.map(([k, before, after]) => (
-                      <tr key={k}>
-                        <th scope="row" className="py-3 text-left font-semibold text-ng-charcoal/75">
-                          {k}
-                        </th>
-                        <td className="py-3 text-right font-bold tabular-nums">
-                          <D v={before} />
-                        </td>
-                        <td className="py-3 text-right font-extrabold text-ng-orange-ink tabular-nums">
-                          <D v={after} />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="lg:col-span-7">
-                {c.chart ? (
-                  <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-ng-offwhite">
-                    <Image src={c.chart} alt={`${c.tab}: monthly spend against contribution margin, 12 months`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-                  </div>
-                ) : (
-                  <Placeholder label="Spend vs contribution margin · 12 months" tone="cream" className="aspect-[16/9]" />
-                )}
-                <dl className="mt-6 grid grid-cols-2 gap-4">
-                  {Object.entries(c.phases).map(([phase, text]) => (
-                    <div key={phase} className="rounded-xl bg-ng-offwhite p-4">
-                      <dt className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink">{phase}</dt>
-                      <dd className="mt-1 text-sm font-semibold">
-                        <Fill text={text} />
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
-            <blockquote className="mt-8 pt-6 border-t border-ng-charcoal/12">
-              <p className="text-xl sm:text-2xl font-extrabold leading-snug">
-                &ldquo;<Fill text={c.quote} />&rdquo;
-              </p>
-              <footer className="mt-2 text-sm font-semibold text-ng-charcoal/65">
-                <Fill text={c.by} />
-              </footer>
-            </blockquote>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
+import { SHOW_SAMPLES } from "@/lib/content";
+import { R, SectionHead } from "../ui";
 
 /* ---------------- The report behind every case ---------------- */
 
@@ -156,13 +28,13 @@ export function ReportTable() {
     <section id="report" data-marker className="relative bg-ng-cream text-ng-charcoal py-24 sm:py-32 overflow-hidden">
       <div className="max-w-5xl mx-auto px-6 sm:px-10">
         <SectionHead
-          eyebrow="The monthly report"
+          eyebrow={SHOW_SAMPLES ? "The report behind every case" : "The monthly report"}
           title={
             <>
               One page. The numbers that pay bills.
             </>
           }
-          body="This is the monthly report every client gets. Numbers below are illustrative."
+          body={`This is the monthly report every client gets${SHOW_SAMPLES ? ", and the format behind every case above" : ""}. Numbers below are illustrative.`}
           className="mb-12"
         />
         <div className="rounded-card bg-ng-offwhite text-ng-charcoal p-5 sm:p-8 shadow-raised">
