@@ -95,11 +95,6 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
-        {SHOW_SAMPLES && (
-          <p className="fixed bottom-4 left-4 z-[55] pointer-events-none rounded-full bg-ng-charcoal text-ng-offwhite px-3 py-1.5 text-xs font-bold">
-            Draft · sample content
-          </p>
-        )}
       </body>
     </html>
   );
