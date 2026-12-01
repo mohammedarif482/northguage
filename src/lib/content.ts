@@ -11,7 +11,7 @@
  * every one with a real, approved figure before launch.
  * ===================================================================== */
 
-/** false = every sample figure, unconfirmed logo, placeholder case study, testimonial and stock-photo "work"
+/** false = every sample figure, placeholder case study, testimonial and stock-photo "work"
  * section is hidden. Set to true only once each value below is real, evidenced and client-approved. */
 export const SHOW_SAMPLES: boolean = false;
 
@@ -58,16 +58,13 @@ export const HOOK_OS_PROOF = {
 
 /* ---------- Logo rows: 3 scrolling rows ----------
  * `src` shows a logo (2400:1100 transparent artwork in /public/logos, sized to fill the card);
- * no `src` shows the name as text. Every brand here needs to be a real client with written OK
- * before launch, including Getto and Ecosys. */
+ * no `src` shows the name as text. Clients confirmed by NorthGauge, Dec 2026.
+ * Getto and Ecosys are left out until their written OK is in. */
 export type BrandLogo = { name: string; src?: string };
-/** Shown while SHOW_SAMPLES is false: existing client names only, as text. */
-export const EXISTING_BRANDS = ["KM20", "Label Aaina", "Kuhl Teen", "Zoci", "Teaquila", "Gut2Go"];
 export const LOGOS: BrandLogo[][] = [
   [
     { name: "KM20" },
     { name: "Label Aaina" },
-    { name: "Getto" },
     { name: "Kuhl Teen" },
     { name: "Zoci" },
     { name: "Aramya", src: "/logos/aramya.webp" },
@@ -80,7 +77,6 @@ export const LOGOS: BrandLogo[][] = [
     { name: "Kimirica", src: "/logos/kimirica.webp" },
   ],
   [
-    { name: "Ecosys" },
     { name: "Teaquila" },
     { name: "Gut2Go" },
     { name: "Nestasia", src: "/logos/nestasia.webp" },

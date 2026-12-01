@@ -1,4 +1,4 @@
-import { EXISTING_BRANDS, LOGOS, SHOW_SAMPLES, STATS, type BrandLogo } from "@/lib/content";
+import { LOGOS, SHOW_SAMPLES, STATS, type BrandLogo } from "@/lib/content";
 import { D } from "./ui";
 
 function Cell({ brand, duplicate }: { brand: BrandLogo; duplicate: boolean }) {
@@ -29,14 +29,14 @@ function Cell({ brand, duplicate }: { brand: BrandLogo; duplicate: boolean }) {
   );
 }
 
+/** Only brands with artwork, shared evenly across three rows. Text-only names appear once they get a `src`. */
+const SHOWN = LOGOS.flat().filter((b) => b.src);
+const PER_ROW = Math.ceil(SHOWN.length / 3);
+const ROWS = [0, 1, 2].map((i) => SHOWN.slice(i * PER_ROW, (i + 1) * PER_ROW));
+
 /** "Brands we've grown since 2022": 3 rows scrolling sideways in alternate directions, pausing on hover. */
 export default function LogoRows({ stats = false }: { stats?: boolean }) {
   const anim = ["animate-marquee-slow", "animate-marquee-rev", "animate-marquee-slower"];
-  // Short list: each row repeats the same names from a different start so it fills wide screens. Repeats are
-  // hidden from screen readers, and the durations keep the original scroll speed.
-  const rows: BrandLogo[][] = SHOW_SAMPLES
-    ? LOGOS
-    : [0, 2, 4].map((start) => Array.from({ length: EXISTING_BRANDS.length * 3 }, (_, k) => ({ name: EXISTING_BRANDS[(k + start) % EXISTING_BRANDS.length] })));
   return (
     <section id="brands" className="relative bg-ng-cream py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 sm:mb-14">
@@ -53,11 +53,11 @@ export default function LogoRows({ stats = false }: { stats?: boolean }) {
           WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
         }}
       >
-        {rows.map((row, i) => (
+        {ROWS.map((row, i) => (
           <div key={i} className="ng-logo-row overflow-hidden">
-            <div className={anim[i % 3]} style={SHOW_SAMPLES ? undefined : { animationDuration: ["65s", "76s", "97s"][i] }}>
+            <div className={anim[i % 3]} style={{ animationDuration: ["36s", "42s", "54s"][i] }}>
               {[...row, ...row].map((n, j) => (
-                <Cell key={j} brand={n} duplicate={j >= row.length || (!SHOW_SAMPLES && (i > 0 || j >= EXISTING_BRANDS.length))} />
+                <Cell key={j} brand={n} duplicate={j >= row.length} />
               ))}
             </div>
           </div>
