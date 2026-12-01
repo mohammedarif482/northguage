@@ -32,6 +32,11 @@ function Cell({ brand, duplicate }: { brand: BrandLogo; duplicate: boolean }) {
 /** "Brands we've grown since 2022": 3 rows scrolling sideways in alternate directions, pausing on hover. */
 export default function LogoRows({ stats = false }: { stats?: boolean }) {
   const anim = ["animate-marquee-slow", "animate-marquee-rev", "animate-marquee-slower"];
+  // Short list: each row repeats the same names from a different start so it fills wide screens. Repeats are
+  // hidden from screen readers, and the durations keep the original scroll speed.
+  const rows: BrandLogo[][] = SHOW_SAMPLES
+    ? LOGOS
+    : [0, 2, 4].map((start) => Array.from({ length: EXISTING_BRANDS.length * 3 }, (_, k) => ({ name: EXISTING_BRANDS[(k + start) % EXISTING_BRANDS.length] })));
   return (
     <section id="brands" className="relative bg-ng-cream py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 sm:mb-14">
@@ -41,7 +46,6 @@ export default function LogoRows({ stats = false }: { stats?: boolean }) {
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70">Backed by ISB · I-Venture Immersive</p>
       </div>
 
-      {SHOW_SAMPLES ? (
       <div
         className="space-y-3"
         style={{
@@ -49,28 +53,16 @@ export default function LogoRows({ stats = false }: { stats?: boolean }) {
           WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
         }}
       >
-        {LOGOS.map((row, i) => (
+        {rows.map((row, i) => (
           <div key={i} className="ng-logo-row overflow-hidden">
-            <div className={anim[i % 3]}>
+            <div className={anim[i % 3]} style={SHOW_SAMPLES ? undefined : { animationDuration: ["65s", "76s", "97s"][i] }}>
               {[...row, ...row].map((n, j) => (
-                <Cell key={j} brand={n} duplicate={j >= row.length} />
+                <Cell key={j} brand={n} duplicate={j >= row.length || (!SHOW_SAMPLES && (i > 0 || j >= EXISTING_BRANDS.length))} />
               ))}
             </div>
           </div>
         ))}
       </div>
-      ) : (
-        <ul className="max-w-7xl mx-auto px-6 sm:px-10 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-          {EXISTING_BRANDS.map((name) => (
-            <li
-              key={name}
-              className="h-20 sm:h-24 px-3 rounded-2xl bg-ng-offwhite flex items-center justify-center text-center text-sm sm:text-lg font-extrabold uppercase tracking-[0.18em] leading-tight text-ng-charcoal/75"
-            >
-              {name}
-            </li>
-          ))}
-        </ul>
-      )}
 
       {SHOW_SAMPLES && stats && (
         <div className="max-w-7xl mx-auto px-6 sm:px-10 mt-14 sm:mt-20">

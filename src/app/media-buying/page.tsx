@@ -7,7 +7,6 @@ import LogoRows from "@/components/LogoRows";
 import { AuditFindings, GrowthPlan, Structure } from "@/components/media/Findings";
 import { RetentionLoop, WeeklyRhythm } from "@/components/media/Channels";
 import { CaseTabs, ReportTable } from "@/components/media/Cases";
-import HowWeRun from "@/components/media/HowWeRun";
 import Guarantee from "@/components/Guarantee";
 import FitSection from "@/components/FitSection";
 import FitCheck from "@/components/FitCheck";
@@ -65,7 +64,7 @@ export default function MediaBuyingPage() {
       <Structure />
       <RetentionLoop />
       <WeeklyRhythm />
-      {SHOW_SAMPLES ? <CaseTabs /> : <HowWeRun />}
+      {SHOW_SAMPLES && <CaseTabs />}
       <ReportTable />
       <Guarantee />
       <FitSection />
