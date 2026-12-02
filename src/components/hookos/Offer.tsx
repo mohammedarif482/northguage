@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Minus } from "lucide-react";
 import { CREATIVE_COUNT, HOOK_OS_WORK, SHOW_SAMPLES } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
+import AdLightbox from "../AdLightbox";
 import Media from "../Media";
 import { Fill, FitButton, Polaroid, R, SectionHead } from "../ui";
 
@@ -132,6 +133,7 @@ export function WorkGrid() {
     return () => ctx.revert();
   }, []);
   const tones = ["orange", "cream", "charcoal", "sun", "lilac", "cream"] as const;
+  const [openAd, setOpenAd] = useState<number | null>(null);
   return (
     <section id="work" data-marker className="relative bg-ng-cream py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
@@ -148,13 +150,22 @@ export function WorkGrid() {
         <div ref={ref} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 items-end">
           {HOOK_OS_WORK.map((w, i) => (
             <div key={i} data-work style={{ rotate: `${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg` }}>
-              <Polaroid caption={w.label}>
-                <Media item={w} tone={tones[i]} radius="rounded-md" sizes="(min-width: 1024px) 16vw, 45vw" />
-              </Polaroid>
+              <button
+                type="button"
+                onClick={() => setOpenAd(i)}
+                aria-haspopup="dialog"
+                aria-label={`Open full ad: ${w.alt ?? w.label}`}
+                className="block w-full text-left cursor-pointer rounded-lg transition-transform duration-300 hover:-translate-y-2 motion-reduce:transform-none"
+              >
+                <Polaroid caption={w.label}>
+                  <Media item={w} tone={tones[i]} radius="rounded-md" sizes="(min-width: 1024px) 16vw, 45vw" />
+                </Polaroid>
+              </button>
             </div>
           ))}
         </div>
       </div>
+      {openAd !== null && <AdLightbox ad={HOOK_OS_WORK[openAd]} onClose={() => setOpenAd(null)} />}
     </section>
   );
 }

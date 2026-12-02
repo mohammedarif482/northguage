@@ -13,7 +13,8 @@ function Cell({ brand, duplicate }: { brand: BrandLogo; duplicate: boolean }) {
           alt={duplicate ? "" : brand.name}
           width={640}
           height={293}
-          loading="lazy"
+          // Not lazy: cells slide in via CSS transform inside an overflow-hidden row, and browsers often never
+          // trigger lazy loads there, leaving blank cards. The files are ~10KB each and shared by the duplicates.
           decoding="async"
           className="w-[84%] h-[84%] object-contain grayscale brightness-75 hover:grayscale-0 hover:brightness-100 transition"
         />
@@ -66,18 +67,16 @@ export default function LogoRows({ stats = false }: { stats?: boolean }) {
 
       {SHOW_SAMPLES && stats && (
         <div className="max-w-7xl mx-auto px-6 sm:px-10 mt-14 sm:mt-20">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 border-t border-ng-charcoal/12">
+          {/* Four equal, centred cells: dividers between columns only, no ragged top rule. */}
+          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-10 [&>div]:border-ng-charcoal/12">
             {[
               { v: STATS.brandsGrown, l: "Brands grown" },
               { v: STATS.adSpend, l: "Ad spend managed" },
-              { v: STATS.creativesShipped, l: "Creatives shipped and tested" },
+              { v: STATS.creativesShipped, l: "Creatives tested" },
               { v: STATS.agenciesReplaced, l: "Agencies replaced" },
             ].map((s, i) => (
-              <div
-                key={s.l}
-                className={`pt-8 pb-2 pr-4 ${i % 2 === 1 ? "pl-6 border-l border-ng-charcoal/12" : ""} ${i === 2 ? "lg:pl-6 lg:border-l lg:border-ng-charcoal/12" : ""}`}
-              >
-                <dd className="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl text-ng-orange tracking-tight leading-none">
+              <div key={s.l} className={`px-4 py-2 text-center ${i % 2 === 1 ? "border-l" : ""} ${i === 2 ? "lg:border-l" : ""}`}>
+                <dd className="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl text-ng-orange tracking-tight leading-none whitespace-nowrap">
                   <D v={s.v} />
                 </dd>
                 <dt className="mt-3 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-ng-charcoal/75">{s.l}</dt>

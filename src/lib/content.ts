@@ -135,23 +135,23 @@ export type Creative = { label: string; aspect: "9/16" | "4/5" | "1/1" | "16/9";
 const stock = (id: string, w: number, h: number) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&q=75&auto=format&fit=crop`;
 const tall = (id: string) => stock(id, 540, 960);
-const portrait = (id: string) => stock(id, 640, 800);
 
 // Shown under "Ads we've made": only work NorthGauge made, with the brand's written OK.
 export const HERO_ADS: Creative[] = [
   { label: "Reel", aspect: "9/16", src: "/ads/french-crown-reel.mp4", full: "/ads/full/french-crown-reel.mp4", poster: "/ads/french-crown-reel-poster.webp", alt: "French Crown reel ad" },
   { label: "Static", aspect: "1/1", src: "/ads/cumin-co-static.webp", full: "/ads/full/cumin-co-static.webp", alt: "Cumin Co. static ad for the Treble pressure cooker" },
   { label: "UGC video", aspect: "9/16", src: "/ads/andamen-ugc.mp4", full: "/ads/full/andamen-ugc.mp4", poster: "/ads/andamen-ugc-poster.webp", alt: "Andamen video ad" },
-  { label: "Static", aspect: "9/16", src: "/ads/caresmith-static.webp", full: "/ads/full/caresmith-static.webp", alt: "Caresmith static ad for the leg compression massager" },
+  { label: "Static", aspect: "1/1", src: "/ads/caresmith-static-v2.webp", full: "/ads/full/caresmith-static-v2.webp", alt: "Caresmith static ad for the leg compression massager" },
 ];
 
 export const HOOK_OS_WORK: Creative[] = [
-  { label: "UGC video", aspect: "9/16", src: tall("1483985988355-763728e1935b") },
-  { label: "Static", aspect: "4/5", src: portrait("1612817288484-6f916006741a") },
-  { label: "Static", aspect: "4/5", src: portrait("1523275335684-37898b6baf30") },
-  { label: "Reel", aspect: "9/16", src: tall("1517836357463-d25dfeac3438") },
-  { label: "Carousel", aspect: "4/5", src: portrait("1490481651871-ab68de25d43d") },
-  { label: "Static", aspect: "4/5", src: portrait("1490645935967-10de6ba17061") },
+  { label: "Damensch", aspect: "9/16", src: "/ads/damensch-reel.mp4", alt: "Damensch reel with Rahul Banerjee" },
+  { label: "The Bear House", aspect: "1/1", src: "/ads/the-bear-house-static.webp", alt: "The Bear House static ad" },
+  { label: "Damensch", aspect: "1/1", src: "/ads/damensch-static.webp", alt: "Damensch static ad" },
+  { label: "Insight", aspect: "9/16", src: "/ads/insight-reel.mp4", alt: "Insight Cosmetics reel with Arushi Pahwa" },
+  { label: "Sheopals", aspect: "1/1", src: "/ads/sheopals-static.webp", alt: "Sheopals static ad" },
+  // 9:16 original shown whole inside a 1:1 tile (white side bands), so nothing is cropped; `full` opens the original.
+  { label: "Mylo", aspect: "1/1", src: "/ads/mylo-static.webp", full: "/ads/full/mylo-static.webp", alt: "Mylo Care stretch marks kit static ad" },
 ];
 
 /** src = the video file; poster = still shown until it exists. */
