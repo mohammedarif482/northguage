@@ -76,7 +76,7 @@ export const MB_FAQ: FaqItem[] = [
 
 export const HOOK_FAQ: FaqItem[] = [
   {
-    q: "What is in the 15,000+ library?",
+    q: "What is in the 35,000+ library?",
     a: "Ads we’ve run for clients since 2022 and ads we’ve reverse-engineered from the market, all with proven spend behind them. Each is broken down into its hook, angle, format and FASCINATE elements, so a brief starts from what has already worked in your category.",
   },
   {

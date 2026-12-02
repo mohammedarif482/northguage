@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { SHOW_SAMPLES } from "@/lib/content";
 import { findVisible } from "@/lib/dom";
 import { SectionHead } from "../ui";
+import { OPEN_CASE } from "../media/FeaturedCase";
 
 /** Case studies for three clients: figures, phases and quotes as supplied by NorthGauge, Dec 2026. Amounts are in rupees (L = lakh). */
 const METRICS = ["Ad spend", "Blended ROAS", "Kept-order revenue", "Contribution margin", "Cost per new customer"] as const;
@@ -91,6 +92,14 @@ export default function ClientWork({ id = "work", eyebrow, images }: { id?: stri
   const [active, setActive] = useState(0);
   /** Screenshot showing: 0 before, 1 after. Shared, so it holds while moving between clients. */
   const [shot, setShot] = useState<0 | 1>(1);
+  useEffect(() => {
+    const open = (e: Event) => {
+      const i = CLIENTS.findIndex((c) => c.name === (e as CustomEvent<string>).detail);
+      if (i >= 0) setActive(i);
+    };
+    window.addEventListener(OPEN_CASE, open);
+    return () => window.removeEventListener(OPEN_CASE, open);
+  }, []);
   /** Moves one case back or forward, wrapping at the ends, and keeps its tab in view on narrow screens. */
   const step = (by: 1 | -1) => {
     const next = (active + by + CLIENTS.length) % CLIENTS.length;

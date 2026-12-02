@@ -55,7 +55,7 @@ function ZoneGroup({ zones, className }: { zones: Zone[]; className: string }) {
 }
 
 const fitIf = [
-  "You sell in beauty and personal care, health and nutrition, or fashion",
+  "You sell as a D2C brand",
   "You will share order, margin and returns data",
   "You want one team accountable for the whole P&L",
   "You want content and ads judged on sales",
@@ -110,16 +110,6 @@ export default function FitSection() {
               }
               body="We only take brands we know we can grow. This is where the line sits."
             />
-            <ul className="mt-8 flex flex-wrap gap-2">
-              {["Beauty and personal care", "Health and nutrition", "Fashion"].map((p, i) => (
-                <li
-                  key={p}
-                  className={`ng-sticker shadow-none ${i === 0 ? "bg-ng-orange text-ng-offwhite" : i === 1 ? "bg-ng-charcoal text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"}`}
-                >
-                  {p}
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Spend gauge: India and Global zones are separate groups, shown by region */}

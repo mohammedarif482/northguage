@@ -5,46 +5,7 @@ import { findVisible } from "@/lib/dom";
 import { useState } from "react";
 import { HOOK_OS_LOOP_CENTRE } from "@/lib/content";
 import Fascinate from "../Fascinate";
-import { Fill, SectionHead, Watermark } from "../ui";
-
-/* ---------------- The problem ---------------- */
-
-export function HookProblem() {
-  const cards = [
-    { n: "01", t: "Two to four ads a month", b: "That is what most retainers ship. Fatigue sets in by month two and ROAS falls with it." },
-    { n: "02", t: "Organic and paid never meet", b: "Your best-performing Reel never becomes an ad. Your best ad never shapes the next Reel." },
-    { n: "03", t: "Reports count posts", b: "“16 posts delivered” tells you what was made, not what it sold. It is the wrong question." },
-  ];
-  return (
-    <section id="problem" data-marker className="relative bg-ng-charcoal text-ng-offwhite py-24 sm:py-32 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        <SectionHead
-          dark
-          eyebrow="The problem"
-          title={
-            <>
-              Ads got expensive. Content got ignored.
-            </>
-          }
-          body="Meta CPMs are up 40 to 60% since 2023. The only lever left that you fully control is the creative. Most brands still split it across a social agency that counts likes and a performance agency that runs out of ads."
-          className="mb-12 sm:mb-16"
-        />
-        <div className="grid grid-cols-1 md:grid-cols-3 border-t border-ng-offwhite/20">
-          {cards.map((c) => (
-            <article key={c.n} className="relative isolate overflow-hidden py-8 md:pr-8 md:[&:not(:first-child)]:pl-8 md:[&:not(:first-child)]:border-l border-b md:border-b-0 border-ng-offwhite/15">
-              <Watermark tone="onDark" className="right-0 top-[-1rem]">
-                {c.n}
-              </Watermark>
-              <span className="font-serif italic text-3xl leading-none text-ng-orange">{c.n}</span>
-              <h3 className="mt-4 font-display font-extrabold uppercase text-3xl tracking-tight leading-[0.95]">{c.t}</h3>
-              <p className="mt-4 text-base leading-relaxed opacity-80">{c.b}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+import { Fill, SectionHead } from "../ui";
 
 /* ---------------- How Hook OS runs (#how) ---------------- */
 
@@ -53,7 +14,7 @@ const STATIONS = [
     k: "mine",
     n: "01",
     name: "Mine",
-    copy: "Every brief starts in the 15,000+ library: ads that ran with real money behind them, broken down into hooks, angles and formats. Then your reviews, comments and competitors’ live ads, turned into angles your buyers already use.",
+    copy: "Every brief starts in the 35,000+ library: ads that ran with real money behind them, broken down into hooks, angles and formats. Then your reviews, comments and competitors’ live ads, turned into angles your buyers already use.",
     pos: "top-0 left-1/2 -translate-x-1/2 -translate-y-1/2",
   },
   {

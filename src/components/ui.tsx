@@ -331,7 +331,7 @@ export function IsbBadge({ text = "Backed and funded by ISB", className = "" }: 
 }
 
 /* ------------------------------------------------------------------ */
-/* Counter: animates to 15,000+ when scrolled into view */
+/* Counter: animates to 35,000+ when scrolled into view */
 /* ------------------------------------------------------------------ */
 
 export function Counter({ to, className = "" }: { to: number; className?: string }) {

@@ -76,13 +76,11 @@ function Calc({ region }: { region: Region }) {
   const bad = profit < 0;
   const cur = region === "gl" ? "$" : "₹";
 
-  let verdict: string;
+  // Shown only when the numbers can't be read; a normal result speaks for itself.
+  let verdict = "";
   if (invalid) verdict = "Fix the highlighted field to see your numbers.";
   else if (!isFinite(be)) verdict = "This product loses money before any ads run. Fix price, product cost or returns first.";
   else if (spend <= 0) verdict = "Add your monthly ad spend to see where you stand.";
-  else if (now >= be)
-    verdict = `You are ${(now - be).toFixed(2)}x above break-even. Every extra ${cur}1 of ad spend at this ROAS keeps about ${cur}${(now * mPct - 1).toFixed(2)}.`;
-  else verdict = `You are ${(be - now).toFixed(2)}x below break-even: losing ${fmt(-profit, region)} a month on ads.`;
 
 
   const inputCls = (bad: boolean) =>
@@ -180,7 +178,7 @@ function Calc({ region }: { region: Region }) {
       </div>
 
       <div className="lg:col-span-5 rounded-card bg-ng-charcoal text-ng-offwhite p-6 sm:p-8 flex flex-col" aria-live="polite">
-        <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-offwhite/65">What your ads leave in the bank each month</span>
+        <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-offwhite/65">Actual profit from your current ads</span>
         <output className={`mt-3 font-display font-extrabold text-6xl sm:text-7xl tracking-tight leading-none tabular-nums ${invalid ? "text-ng-offwhite/40" : bad ? "text-ng-loss" : "text-ng-orange"}`}>
           {invalid ? "—" : fmt(profit, region)}
         </output>
@@ -196,10 +194,7 @@ function Calc({ region }: { region: Region }) {
             </div>
           ))}
         </dl>
-        <p className={`mt-5 text-base font-bold leading-snug ${bad ? "text-ng-loss" : ""}`}>{verdict}</p>
-        <p className="mt-4 text-xs text-ng-offwhite/60 leading-relaxed">
-          Your ROAS here is all website revenue over all ad spend, so it is what your bank account sees, not what Meta reports.
-        </p>
+        {verdict && <p className="mt-5 text-base font-bold leading-snug">{verdict}</p>}
         <div className="mt-auto pt-6">
           <FitButton tone="orange" where="calculator" />
         </div>

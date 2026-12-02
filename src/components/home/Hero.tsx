@@ -5,16 +5,15 @@ import { heroEntrance } from "@/lib/hero";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { HERO_ADS, SHOW_SAMPLES, SPEND_BANDS, STATS } from "@/lib/content";
 import { useSplashDone } from "../SiteShell";
-import SpinBadge from "../SpinBadge";
 import AdLightbox from "../AdLightbox";
 import Media from "../Media";
-import { D, FitButton, GhostButton, IsbBadge, Polaroid, R, SmartLink, Ticks } from "../ui";
+import { D, FitButton, IsbBadge, Polaroid, R, SmartLink, Ticks } from "../ui";
 
 /** Service stickers tucked against the headline lines, as in v1. `rot` is the resting tilt in degrees. */
 const pills = [
   { label: "Ads", href: "/media-buying", pos: "lg:-top-5 lg:right-[-6%]", rot: -3.5 },
   { label: "Creative", href: "/hook-os", pos: "lg:top-[47%] lg:left-[-8%]", rot: 3 },
-  { label: "Retention", href: "#method", pos: "lg:bottom-[6%] lg:right-[-4%]", rot: -2.5 },
+  { label: "Retention", href: "/media-buying#retention", pos: "lg:bottom-[6%] lg:right-[-4%]", rot: -2.5 },
 ];
 
 const tileTones = ["orange", "charcoal", "sun", "lilac"] as const;
@@ -108,7 +107,7 @@ export default function Hero() {
       ref={rootRef}
       id="top"
       data-marker
-      className="relative pt-36 sm:pt-44 pb-28 sm:pb-36 bg-ng-cream hairline-b overflow-hidden"
+      className="relative pt-36 sm:pt-44 pb-32 sm:pb-44 lg:pb-52 bg-ng-cream hairline-b overflow-hidden"
     >
       {/* Orange loops, left and right */}
       <div
@@ -140,11 +139,6 @@ export default function Hero() {
             strokeLinecap="round"
           />
         </svg>
-      </div>
-
-      {/* Rotating trigger into the leak test */}
-      <div data-hero-anim data-hero-pop className="hidden xl:block absolute left-[6%] top-[46%] z-20 -rotate-6">
-        <SpinBadge href="#leak-test" text="30-second leak test ✦ find your leak ✦ " ariaLabel="Take the 30-second leak test" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-10 w-full relative z-10 text-center flex flex-col items-center">
@@ -197,9 +191,6 @@ export default function Hero() {
 
         <div data-hero-anim data-hero-fade className="mt-7 flex flex-col sm:flex-row items-center gap-3">
           <FitButton where="hero" />
-          <GhostButton href="#leak-test" down>
-            Take the 30-second leak test
-          </GhostButton>
         </div>
 
         {/* Ads strip (replaces the hero video) */}

@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { MB_RETENTION_CASE, SHOW_SAMPLES } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import SwipeHint from "../SwipeHint";
 import { Fill, SectionHead } from "../ui";
 
 /* ---------------- Media buying with retention (animated loop) ---------------- */
@@ -111,49 +110,6 @@ export function RetentionLoop() {
             })}
           </svg>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- Our process: weekly rhythm ---------------- */
-
-const week = [
-  { day: "Monday", card: "Margin read", copy: "Last week’s spend, kept orders and contribution margin, by campaign." },
-  { day: "Tuesday", card: "Tests go live", copy: "New variants from Hook OS launch in the testing layer." },
-  { day: "Wednesday", card: "Retention check", copy: "New-buyer flows, repeat orders and audience exclusions." },
-  { day: "Thursday", card: "Budget moves", copy: "Scale above the margin floor, cut below it. No exceptions." },
-  { day: "Friday", card: "Your update", copy: "One page to you, with next week’s tests." },
-];
-
-export function WeeklyRhythm() {
-  return (
-    <section id="process" data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        <SectionHead
-          eyebrow="Our process"
-          title={
-            <>
-              The same week, every week.
-            </>
-          }
-          className="mb-12 sm:mb-16"
-        />
-        <SwipeHint className="lg:hidden mb-3" />
-        <ol className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-6 px-6 sm:-mx-10 sm:px-10 gap-4 pb-6 lg:grid lg:grid-cols-5 lg:overflow-visible lg:mx-0 lg:px-0">
-          {week.map((d, i) => (
-            <li
-              key={d.day}
-              className={`shrink-0 w-[70%] sm:w-[40%] lg:w-auto snap-start rounded-card p-6 flex flex-col min-h-[240px] ${
-                i === 4 ? "bg-ng-orange text-ng-offwhite" : "bg-ng-cream text-ng-charcoal"
-              }`}
-            >
-              <span className="font-serif italic text-xl text-current opacity-80">{d.day}</span>
-              <h3 className="mt-auto font-display font-extrabold uppercase text-2xl tracking-tight leading-[0.95]">{d.card}</h3>
-              <p className="mt-3 text-sm leading-relaxed opacity-80">{d.copy}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

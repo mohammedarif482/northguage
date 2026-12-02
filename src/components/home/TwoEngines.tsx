@@ -16,7 +16,7 @@ const engines = [
   {
     tag: "Engine 02 · Make",
     name: "Hook OS",
-    body: "Reels, UGC and statics that double as ad tests, built from 15,000+ winning ads. For brands whose ads die by week three.",
+    body: "Reels, UGC and statics that double as ad tests, built from 35,000+ winning ads. For brands whose ads die by week three.",
     points: ["Every ad scored on FASCINATE", "Reported on hook rate and cost per purchase", "Winners go straight into paid"],
     link: { label: "See Hook OS", href: "/hook-os" },
     graphic: "fan" as const,

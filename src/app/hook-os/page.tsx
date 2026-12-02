@@ -4,9 +4,8 @@ import { faqLd, JsonLd, pageMeta, serviceLd } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import LogoRows from "@/components/LogoRows";
 import FishingLine from "@/components/FishingLine";
-import { HookLoop, HookProblem } from "@/components/hookos/Loop";
+import { HookLoop } from "@/components/hookos/Loop";
 import { WhatShips, WorkGrid } from "@/components/hookos/Offer";
-import { InAtCost, Scorecard } from "@/components/hookos/Scorecard";
 import Guarantee from "@/components/Guarantee";
 import FitSection from "@/components/FitSection";
 import FitCheck from "@/components/FitCheck";
@@ -40,11 +39,11 @@ export default function HookOsPage() {
       <PageHero
         eyebrow="Hook OS · Built by an ISB-backed team"
         lines={[{ text: "Every reel" }, { text: "is an ad test.", ink: "charcoal" }]}
-        body="For D2C brands whose ads die by week three. Hook OS doesn't sell a posting calendar. It makes content that doubles as ad tests, built from 15,000+ winning ads, shipped every week and reported on hook rate and cost per purchase."
+        body="For D2C brands whose ads die by week three. Hook OS doesn't sell a posting calendar. It makes content that doubles as ad tests, built from 35,000+ winning ads, shipped every week and reported on hook rate and cost per purchase."
         extra={
           <div className="inline-flex items-center gap-4 rounded-full bg-ng-charcoal text-ng-offwhite pl-6 pr-7 py-3 shadow-tile">
             <span className="font-display font-extrabold text-4xl sm:text-5xl text-ng-orange leading-none">
-              <Counter to={15000} />
+              <Counter to={35000} />
             </span>
             <span className="text-left text-xs sm:text-sm font-bold uppercase tracking-[0.18em] leading-tight">
               winning ads
@@ -58,12 +57,9 @@ export default function HookOsPage() {
       />
       <FishingLine words={["Mine", "Make", "Test", "Scale", "Every reel is an ad test"]} band="#1F1F1F" ink="#FFFDF2" anchor={0.5} />
       <LogoRows />
-      <HookProblem />
       <HookLoop />
       <WhatShips />
       {SHOW_SAMPLES && <WorkGrid />}
-      <Scorecard />
-      <InAtCost />
       <Guarantee />
       <FitSection />
       <FitCheck

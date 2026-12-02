@@ -21,10 +21,12 @@ export type Dual = { india: string; global: string };
 /* ---------- Booking (Cal.com) ---------- */
 // Cal.com event links, e.g. "northgauge/pl-audit". Set in .env (see .env.example).
 // Media buying and Hook OS fall back to the main link if they have no event of their own.
+/** Cal.com event (user/event, as in cal.com/the-north-gauge/audit). Env vars override per page. */
+const CAL_DEFAULT = process.env.NEXT_PUBLIC_CAL_LINK || "the-north-gauge/audit";
 export const CAL = {
-  main: process.env.NEXT_PUBLIC_CAL_LINK ?? "",
-  mediaBuying: process.env.NEXT_PUBLIC_CAL_LINK_MEDIA_BUYING || process.env.NEXT_PUBLIC_CAL_LINK || "",
-  hookOs: process.env.NEXT_PUBLIC_CAL_LINK_HOOK_OS || process.env.NEXT_PUBLIC_CAL_LINK || "",
+  main: CAL_DEFAULT,
+  mediaBuying: process.env.NEXT_PUBLIC_CAL_LINK_MEDIA_BUYING || CAL_DEFAULT,
+  hookOs: process.env.NEXT_PUBLIC_CAL_LINK_HOOK_OS || CAL_DEFAULT,
 };
 
 /* ---------- Spend bands: one source for the hero line, the leak test and the fit gauge ---------- */
@@ -219,29 +221,28 @@ export const MAIN_CASES: { category: string; client: string; rows: [string, stri
 ];
 
 /* ---------- Media buying page ---------- */
+/** Hero strip on the media buying page. `client` must match a case in ClientWork, so "Read the case" opens its tab.
+ *  Dermatouch, Sep 2025 to Sep 2026 (the dates on its Ads Manager screenshots). Rupee figures show in both regions. */
 export const MB_FEATURED = {
-  client: "[Client]",
-  category: "[Category]",
-  spend: { india: "₹{{18}} L", global: "${{65}}k" } as Dual,
-  roas: "{{3.6}}x",
-  margin: "{{+41%}}",
-  months: "{{6}}",
+  client: "Dermatouch",
+  logo: { src: "/logos/trimmed/dermatouch.webp", width: 640, height: 244 },
+  period: "12 months",
+  stats: [
+    { label: "Monthly spend", before: "₹110L", after: "₹230L" },
+    { label: "Blended ROAS", before: "1.20x", after: "2.56x" },
+    { label: "Contribution margin", before: "−31%", after: "19%" },
+  ],
 };
 
-export const MB_AUDIT_CASES = {
-  doubleCounts: "Seen at [Client]: {{23}}% of platform-claimed purchases had no matching order",
+/** "Seen at" proof under each audit finding card: client logo (from /public/logos) plus the figure. `small` for logos that fill more of their canvas. */
+export const MB_AUDIT_CASES: Record<"doubleCounts" | "placedOrders" | "fatigue", { client: string; logo: string; text: string | Dual; small?: boolean }> = {
+  doubleCounts: { client: "Powerlook", logo: "/logos/powerlook.webp", text: "{{23}}% of platform-claimed purchases had no matching order" },
   placedOrders: {
-    india: "Seen at [Client]: {{27}}% of orders returned or RTO'd",
-    global: "Seen at [Client]: {{12}}% of orders returned",
-  } as Dual,
-  fatigue: "Seen at [Client]: cost per purchase up {{64}}% in {{3}} weeks on one ad",
-};
-
-export const MB_PHASE_CASES = {
-  foundation: "[Client]: attribution gap cut from {{31}}% to {{6}}%",
-  prove: "[Client]: {{7}} winning ads found in {{4}} weeks",
-  scale: "[Client]: spend +{{85}}% with margin held at {{22}}%",
-  expand: "[Client]: Google added {{18}}% to blended revenue",
+    client: "Aramya",
+    logo: "/logos/aramya.webp",
+    text: { india: "{{27}}% of orders returned or RTO'd", global: "{{12}}% of orders returned" },
+  },
+  fatigue: { client: "Nestasia", logo: "/logos/nestasia.webp", small: true, text: "cost per purchase up {{64}}% in {{3}} weeks on one ad" },
 };
 
 export const MB_RETENTION_CASE = "Seen at [Client]: repeat rate at 90 days {{14}}% → {{29}}% after flows went live";
@@ -257,8 +258,6 @@ export const MB_CASE_IMAGES: Record<string, readonly [string, string]> = {
 /* ---------- Hook OS page ---------- */
 export const HOOK_OS_LOOP_CENTRE = { week: "{{6}}", variantsLive: "{{24}}", winnersScaled: "{{3}}" };
 export const CREATIVE_COUNT = { hookOs: "{{12}}", full: "{{20}}" };
-/** Scorecard starting lines: confirm or replace before launch. */
-export const SCORECARD_LINES = { hook: "{{25}}%", hold: "{{40}}%", ctr: "{{1.2}}%", spend: "{{2}}x target CPA" };
 
 /* ---------- Footer ---------- */
 export const SOCIAL = {

@@ -8,11 +8,9 @@ import PortfolioDonuts from "@/components/home/PortfolioDonuts";
 import TenLeaks from "@/components/home/TenLeaks";
 import TwoEngines from "@/components/home/TwoEngines";
 import HookOsEdge from "@/components/home/HookOsEdge";
-import GaugeMethod from "@/components/home/GaugeMethod";
 import ClientWork from "@/components/home/ClientWork";
 import Guarantee from "@/components/Guarantee";
 import FitSection from "@/components/FitSection";
-import LeakTest from "@/components/home/LeakTest";
 import Calculator from "@/components/home/Calculator";
 import FitCheck from "@/components/FitCheck";
 import FAQ from "@/components/FAQ";
@@ -43,11 +41,9 @@ export default function Home() {
       <TenLeaks />
       <TwoEngines />
       <HookOsEdge />
-      <GaugeMethod />
       <ClientWork />
       <Guarantee />
       <FitSection />
-      <LeakTest />
       <Calculator />
       <FitCheck
         source="main"
@@ -60,11 +56,6 @@ export default function Home() {
         }
         body="A 30-minute working session on your real numbers. You leave with your true break-even and three fixes, even if we never work together."
         founderVideo={SHOW_SAMPLES}
-        steps={[
-          { title: "Tell us about the brand", body: "Website, monthly spend and your biggest growth problem. Takes 60 seconds." },
-          { title: "We audit before we pitch", body: "Your Growth Lead runs Audit OS on your tracking, unit economics, creative and retention." },
-          { title: "30 minutes, three fixes", body: "You see a sample P&L report and the three changes worth the most money. Yours to keep." },
-        ]}
         note="Takes 60 seconds. If we are a fit, you get the free P&L audit. Reply within one working day. ISB-backed · You own every account."
       />
       <FAQ items={MAIN_FAQ} />

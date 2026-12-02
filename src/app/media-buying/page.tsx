@@ -4,8 +4,8 @@ import { faqLd, JsonLd, pageMeta, serviceLd } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import FeaturedCase from "@/components/media/FeaturedCase";
 import LogoRows from "@/components/LogoRows";
-import { AuditFindings, GrowthPlan, Structure } from "@/components/media/Findings";
-import { RetentionLoop, WeeklyRhythm } from "@/components/media/Channels";
+import { AuditFindings } from "@/components/media/Findings";
+import { RetentionLoop } from "@/components/media/Channels";
 import ClientWork from "@/components/home/ClientWork";
 import { ReportTable } from "@/components/media/Cases";
 import Guarantee from "@/components/Guarantee";
@@ -49,7 +49,7 @@ export default function MediaBuyingPage() {
           </>
         }
         extra={SHOW_SAMPLES ? <FeaturedCase /> : undefined}
-        secondary={SHOW_SAMPLES ? { href: "#cases", label: "See the case studies" } : { href: "#plan", label: "See the growth plan" }}
+        secondary={SHOW_SAMPLES ? { href: "#cases", label: "See the case studies" } : { href: "#report", label: "See the monthly report" }}
         ticks={[
           "Since 2022",
           "You own the ad accounts",
@@ -61,10 +61,7 @@ export default function MediaBuyingPage() {
       <FishingLine words={["Bought by margin", "Kept orders only", "Meta first", "One P&L"]} band="#1F1F1F" ink="#FFFDF2" anchor={0.5} />
       <LogoRows />
       <AuditFindings />
-      <GrowthPlan />
-      <Structure />
       <RetentionLoop />
-      <WeeklyRhythm />
       {SHOW_SAMPLES && <ClientWork id="cases" eyebrow="Case studies" images={MB_CASE_IMAGES} />}
       <ReportTable />
       <Guarantee />
@@ -79,11 +76,6 @@ export default function MediaBuyingPage() {
           </>
         }
         body="Give us read-only access for 48 hours. We match your ad platforms against Shopify and show you the real numbers on a 30-minute call."
-        steps={[
-          { title: "Attribution gap", body: "How many of the purchases your ad platforms claim actually show up as orders." },
-          { title: "Real break-even", body: "The ROAS you need per hero SKU after product cost, shipping, payment fees and returns." },
-          { title: "Three fixes", body: "The three changes worth the most margin, ranked. Yours to keep, whatever you decide." },
-        ]}
         note="Read-only access. Reply within one working day. ISB-backed · You own every account."
       />
       <FAQ items={MB_FAQ} />

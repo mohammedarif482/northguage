@@ -19,7 +19,6 @@ export type FitCheckProps = {
   eyebrow: string;
   heading: ReactNode;
   body: string;
-  steps?: { title: string; body: string }[];
   note: string;
   founderVideo?: boolean;
   tone?: "cream" | "orange";
@@ -35,7 +34,6 @@ export default function FitCheck({
   eyebrow,
   heading,
   body,
-  steps = [],
   note,
   founderVideo = false,
   tone = "cream",
@@ -47,7 +45,7 @@ export default function FitCheck({
   const namespace = `fit-${source}`;
   const orange = tone === "orange";
 
-  // Leak-test answers carry into the booking notes.
+  // Calculator answers carry into the booking notes.
   useEffect(() => {
     const t = setTimeout(() => setNotes(readPrefill()?.notes ?? ""), 0);
     const off = onPrefill((p) => setNotes(p.notes ?? ""));
@@ -106,86 +104,63 @@ export default function FitCheck({
         <Image src="/northgauge-hook.svg" alt="" fill className="object-contain brightness-0" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left: pitch, founder video, steps */}
-          <div className="lg:col-span-5">
-            <SectionHead eyebrow={eyebrow} title={heading} body={body} size="md" tone={orange ? "orange" : "light"} />
-
-            {founderVideo && (
-              <Media
-                item={{ label: "Founder video", aspect: "16/9", src: FOUNDER_VIDEO.src || FOUNDER_VIDEO.poster, poster: FOUNDER_VIDEO.poster }}
-                tone="charcoal"
-                className="mt-10 shadow-card"
-              />
-            )}
-
-          </div>
-
-          {/* Right: Cal.com booking */}
-          <div className="lg:col-span-7">
-            <div className="bg-ng-offwhite text-ng-charcoal rounded-card p-3 sm:p-4 shadow-card border border-ng-charcoal/8">
-              <div className="flex items-center justify-between gap-4 px-3 sm:px-5 pt-3 pb-4 hairline-b">
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/65">Fit check</span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ng-orange-ink">
-                  <CalendarDays className="w-4 h-4" /> Pick a time
-                </span>
-              </div>
-
-              <div ref={embedRef} className="min-h-[560px] relative" data-lenis-prevent>
-                {calLink ? (
-                  near && (
-                    <Cal
-                      namespace={namespace}
-                      calLink={calLink}
-                      style={{ width: "100%", height: "100%", minHeight: 560, overflow: "auto" }}
-                      config={{
-                        layout: "month_view",
-                        theme: "light",
-                        ...(notes ? { notes } : {}),
-                        "metadata[source]": source,
-                        "metadata[region]": region,
-                      }}
-                    />
-                  )
-                ) : (
-                  // No Cal.com link configured yet (NEXT_PUBLIC_CAL_LINK): keep a working route to us.
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center gap-5 px-6">
-                    <span className="w-14 h-14 rounded-full bg-ng-cream text-ng-orange flex items-center justify-center">
-                      <CalendarDays className="w-6 h-6" />
-                    </span>
-                    <p className="text-lg font-bold max-w-sm">Booking opens here shortly.</p>
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Fit check")}${notes ? `&body=${encodeURIComponent(notes)}` : ""}`}
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-ng-charcoal text-ng-offwhite text-xs font-bold uppercase tracking-wider"
-                    >
-                      <Mail className="w-4 h-4" /> {CONTACT_EMAIL}
-                    </a>
-                  </div>
-                )}
-              </div>
-            </div>
-            <p className={`text-center text-xs mt-5 font-medium leading-relaxed ${orange ? "text-ng-offwhite" : "text-ng-charcoal/65"}`}>
-              {note}
-            </p>
-          </div>
+      {/* One column as wide as Cal's desktop booker (1040px), so the heading and the booker share a left edge and the card has no side gutters. */}
+      <div className="max-w-[calc(1040px+3rem)] sm:max-w-[calc(1040px+5rem)] mx-auto px-6 sm:px-10 relative z-10">
+        {/* Top: pitch, with the founder video beside it when shown */}
+        <div className={founderVideo ? "grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end" : ""}>
+          <SectionHead
+            eyebrow={eyebrow}
+            title={heading}
+            body={body}
+            size="md"
+            tone={orange ? "orange" : "light"}
+            className={founderVideo ? "lg:col-span-7" : "max-w-3xl"}
+          />
+          {founderVideo && (
+            <Media
+              item={{ label: "Founder video", aspect: "16/9", src: FOUNDER_VIDEO.src || FOUNDER_VIDEO.poster, poster: FOUNDER_VIDEO.poster }}
+              tone="charcoal"
+              className="lg:col-span-5 shadow-card"
+            />
+          )}
         </div>
 
-        {/* Steps: one horizontal row under the booking area */}
-        {steps.length > 0 && (
-        <ol className={`mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 pt-10 border-t ${orange ? "border-ng-offwhite/25" : "border-ng-charcoal/12"}`}>
-          {steps.map((s, i) => (
-            <li
-              key={s.title}
-              className={`rounded-card p-6 sm:p-7 ${orange ? "bg-ng-charcoal/15" : "bg-ng-offwhite"}`}
-            >
-              <span className={`font-serif italic text-2xl leading-none ${orange ? "text-ng-offwhite" : "text-ng-orange-ink"}`}>0{i + 1}</span>
-              <h3 className="mt-3 text-lg font-extrabold">{s.title}</h3>
-              <p className={`mt-2 text-sm leading-relaxed ${orange ? "text-ng-offwhite" : "text-ng-charcoal/70"}`}>{s.body}</p>
-            </li>
-          ))}
-        </ol>
-        )}
+        {/* Cal.com booking at full width, so it shows its horizontal layout: details · calendar · times */}
+        <div className="mt-10 sm:mt-12 bg-ng-offwhite text-ng-charcoal rounded-card shadow-card overflow-hidden">
+          <div ref={embedRef} className="min-h-[560px] relative" data-lenis-prevent>
+            {calLink ? (
+              near && (
+                <Cal
+                  namespace={namespace}
+                  calLink={calLink}
+                  style={{ width: "100%", height: "100%", minHeight: 560, overflow: "auto" }}
+                  config={{
+                    layout: "month_view",
+                    theme: "light",
+                    ...(notes ? { notes } : {}),
+                    "metadata[source]": source,
+                    "metadata[region]": region,
+                  }}
+                />
+              )
+            ) : (
+              // No Cal.com link configured: keep a working route to us.
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center gap-5 px-6">
+                <span className="w-14 h-14 rounded-full bg-ng-cream text-ng-orange flex items-center justify-center">
+                  <CalendarDays className="w-6 h-6" />
+                </span>
+                <p className="text-lg font-bold max-w-sm">Booking opens here shortly.</p>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Fit check")}${notes ? `&body=${encodeURIComponent(notes)}` : ""}`}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-ng-charcoal text-ng-offwhite text-xs font-bold uppercase tracking-wider"
+                >
+                  <Mail className="w-4 h-4" /> {CONTACT_EMAIL}
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+        <p className={`text-center text-xs mt-5 font-medium leading-relaxed ${orange ? "text-ng-offwhite" : "text-ng-charcoal/65"}`}>{note}</p>
       </div>
     </section>
   );

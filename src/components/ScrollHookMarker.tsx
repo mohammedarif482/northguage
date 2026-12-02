@@ -22,23 +22,15 @@ const LABELS: Record<string, string> = {
   work: "The work",
   // Home
   leaks: "Ten leaks",
-  method: "The Gauge Method",
   engines: "Two engines",
   "hook-os": "Hook OS",
   calculator: "Calculator",
-  "leak-test": "Leak test",
   // Hook OS
-  problem: "The problem",
   how: "How it runs",
-  scorecard: "Scorecard",
-  costs: "What's included",
   ships: "Monthly output",
   // Media buying
   retention: "Retention",
-  process: "Our process",
   findings: "Audit findings",
-  plan: "Growth plan",
-  structure: "Our structure",
   cases: "Case studies",
   report: "The report",
 };

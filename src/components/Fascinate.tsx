@@ -7,7 +7,8 @@ import { FASCINATE } from "@/lib/fascinate";
 /**
  * The nine FASCINATE tiles. Hover, focus or tap opens a tile; its meaning shows in the readout.
  */
-export default function Fascinate({ dark = false, line }: { dark?: boolean; line: string }) {
+/** `greyTiles`: charcoal tiles on a light section (the home page Hook OS block). */
+export default function Fascinate({ dark = false, greyTiles = false, line }: { dark?: boolean; greyTiles?: boolean; line: string }) {
   const readoutId = `fascinate-${useId().replace(/:/g, "")}`;
   const [active, setActive] = useState<number | null>(null);
   const cur = active === null ? null : FASCINATE[active];
@@ -29,7 +30,9 @@ export default function Fascinate({ dark = false, line }: { dark?: boolean; line
               className={`group relative rounded-2xl aspect-[4/5] sm:aspect-[3/5] flex flex-col items-center justify-center gap-1 sm:gap-2 p-2 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-ng-orange ${
                 on
                   ? "bg-ng-orange text-ng-offwhite -translate-y-1.5 -rotate-2 shadow-[0_18px_30px_-12px_rgba(255,75,0,0.55)]"
-                  : dark
+                  : greyTiles
+                    ? "bg-ng-charcoal text-ng-offwhite hover:bg-ng-charcoal/85"
+                    : dark
                     ? "bg-ng-offwhite/8 text-ng-offwhite hover:bg-ng-offwhite/12"
                     : "bg-ng-offwhite text-ng-charcoal border border-ng-charcoal/10 hover:border-ng-charcoal/25"
               }`}
