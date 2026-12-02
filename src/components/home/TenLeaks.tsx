@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import SwipeHint from "../SwipeHint";
+import type { CSSProperties, ReactNode } from "react";
 import { Hi, R, SectionHead, Watermark } from "../ui";
 
 type Leak = { n: string; quote: ReactNode; what: string; answer: ReactNode };
@@ -102,61 +100,53 @@ const TONE: Record<string, { card: string; ink: string; muted: string; chip: str
   "The agency itself": { card: "#FCF5CD", ink: "#1F1F1F", muted: "rgba(31,31,31,0.85)", chip: "#1F1F1F", dot: "#FCF5CD" },
 };
 
-const ALL = BANDS.flatMap((b) => b.leaks.map((l, i) => ({ ...l, band: b.band, first: i === 0 })));
+/** Running number of each band's first leak, for the "01–03" range beside its label. */
+const STARTS = BANDS.reduce<number[]>((acc, b, i) => [...acc, i === 0 ? 0 : acc[i - 1] + BANDS[i - 1].leaks.length], []);
 
-export default function TenLeaks() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const fillRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    const fill = fillRef.current;
-    if (!section || !viewport || !track || !fill || prefersReducedMotion()) return;
-    const { gsap } = getGsap();
-    const mm = gsap.matchMedia();
-
-    // Desktop: pin the section and turn vertical scroll into a sideways pass through the ledger.
-    mm.add("(min-width: 1024px)", () => {
-      // Scroll drives the track now, so the native sideways scroll is switched off.
-      viewport.style.overflow = "visible";
-      viewport.style.scrollSnapType = "none";
-      const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: () => `+=${distance()}`,
-          pin: true,
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-        },
-      });
-      tl.to(track, { x: () => -distance(), ease: "none" }, 0).fromTo(fill, { scaleX: 0 }, { scaleX: 1, ease: "none" }, 0);
-      return () => {
-        tl.scrollTrigger?.kill();
-        viewport.style.overflow = "";
-        viewport.style.scrollSnapType = "";
-      };
-    });
-
-    return () => mm.revert();
-  }, []);
-
-  const total = ALL.length;
-
+function LeakCard({ l, band }: { l: Leak; band: string }) {
+  const t = TONE[band];
+  const measure = band === "Measurement";
   return (
-    <section
-      ref={sectionRef}
-      id="leaks"
-      data-marker
-      className="relative bg-ng-charcoal text-ng-offwhite overflow-hidden py-20 sm:py-24 lg:py-0 lg:h-screen lg:flex lg:flex-col lg:justify-center"
+    <article
+      className="group/card relative isolate overflow-hidden rounded-card p-3 flex flex-col h-full shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_40px_70px_-26px_rgba(0,0,0,0.85)] motion-reduce:transform-none"
+      style={
+        {
+          background: t.card,
+          color: t.ink,
+          // Answer panel colours on hover: cream on the orange cards, orange on the rest.
+          "--hp": measure ? "#FFFDF2" : "#FF4B00",
+          "--hp-ink": measure ? "#1F1F1F" : "#FFFDF2",
+          "--hp-label": measure ? "#FF4B00" : "#1F1F1F",
+        } as CSSProperties
+      }
     >
-      <div className="max-w-7xl w-full mx-auto px-6 sm:px-10">
-        {/* Header: heading left, context right, kept compact so the ledger fits the pinned screen */}
+      <Watermark tone={measure ? "onOrange" : "onLight"} className="right-[-0.75rem] top-10">
+        {l.n}
+      </Watermark>
+      <span className="px-3 pt-2 font-display font-extrabold text-3xl leading-none opacity-90 transition-transform duration-300 group-hover/card:-rotate-6 group-hover/card:scale-110 self-end">
+        {l.n}
+      </span>
+      <p className="px-3 mt-3 text-xl sm:text-2xl font-extrabold leading-[1.15] tracking-tight">{l.quote}</p>
+      <p className="px-3 mt-3 mb-5 text-sm leading-relaxed" style={{ color: t.muted }}>
+        {l.what}
+      </p>
+      {/* Answer panel inset at the bottom, same system as the testimonial cards */}
+      <div className="mt-auto rounded-panel bg-ng-charcoal text-ng-offwhite px-4 py-4 transition-colors duration-300 group-hover/card:bg-[var(--hp)] group-hover/card:text-[var(--hp-ink)]">
+        <span className="block text-xs font-bold uppercase tracking-[0.18em] text-ng-orange mb-1.5 transition-colors duration-300 group-hover/card:text-[var(--hp-label)]">
+          Our written answer
+        </span>
+        <p className="text-sm sm:text-base font-semibold leading-snug">{l.answer}</p>
+      </div>
+    </article>
+  );
+}
+
+
+/** "Ten leaks": grouped by band in normal page flow. No pinning or scroll-jacking, so the page never stops. */
+export default function TenLeaks() {
+  return (
+    <section id="leaks" data-marker className="relative bg-ng-charcoal text-ng-offwhite py-20 sm:py-28">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
           <div className="lg:col-span-7">
             <SectionHead
@@ -182,74 +172,30 @@ export default function TenLeaks() {
           </p>
         </div>
 
-        {/* Band rail: coloured by group, fills as you scroll through */}
-        <div className="hidden lg:block mt-10">
-          <div className="flex gap-2">
-            {BANDS.map((b) => (
-              <div key={b.band} style={{ width: `${(b.leaks.length / total) * 100}%` }}>
-                <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-ng-offwhite/65">
-                  <span className="w-2 h-2 rounded-full" style={{ background: TONE[b.band].dot }} />
-                  {b.band}
-                </span>
-                <span className="block mt-3 h-[3px] rounded-full opacity-25" style={{ background: TONE[b.band].dot }} />
-              </div>
-            ))}
-          </div>
-          <div className="relative -mt-[3px] h-[3px] pointer-events-none">
-            <div ref={fillRef} className="absolute inset-0 rounded-full bg-ng-offwhite/70 origin-left" style={{ transform: "scaleX(0)" }} />
-          </div>
-        </div>
-        <SwipeHint dark className="lg:hidden mt-10 mb-3" />
-      </div>
-
-      {/* Track: native swipe on phones, scroll-driven on desktop */}
-      <div
-        ref={viewportRef}
-        className="mt-4 lg:mt-8 overflow-x-auto snap-x snap-mandatory no-scrollbar"
-      >
-        <div
-          ref={trackRef}
-          className="group/track flex w-max py-4 pl-6 sm:pl-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] pr-6 sm:pr-10 will-change-transform"
-        >
-          {ALL.map((l) => {
-            const t = TONE[l.band];
+        <div className="mt-12 sm:mt-16 space-y-12 sm:space-y-14">
+          {BANDS.map((b, bi) => {
+            const from = STARTS[bi] + 1;
+            const to = STARTS[bi] + b.leaks.length;
+            const pad = (n: number) => String(n).padStart(2, "0");
             return (
-              <article
-                key={l.n}
-                className={`group/card relative isolate overflow-hidden snap-start shrink-0 w-[80vw] sm:w-[360px] lg:w-[370px] mr-4 lg:mr-5 rounded-card p-3 flex flex-col min-h-[400px] lg:min-h-0 lg:h-[min(400px,50vh)] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] transition-[transform,box-shadow,opacity] duration-300 ease-out lg:group-hover/track:opacity-60 lg:hover:!opacity-100 hover:-translate-y-2.5 hover:shadow-[0_40px_70px_-26px_rgba(0,0,0,0.85)]`}
-                style={
-                  {
-                    background: t.card,
-                    color: t.ink,
-                    // Answer panel colours on hover: cream on the orange cards, orange on the rest.
-                    "--hp": l.band === "Measurement" ? "#FFFDF2" : "#FF4B00",
-                    "--hp-ink": l.band === "Measurement" ? "#1F1F1F" : "#FFFDF2",
-                    "--hp-label": l.band === "Measurement" ? "#FF4B00" : "#1F1F1F",
-                  } as React.CSSProperties
-                }
-              >
-                <Watermark tone={l.band === "Measurement" ? "onOrange" : "onLight"} className="right-[-0.75rem] top-14">
-                  {l.n}
-                </Watermark>
-                <div className="px-3 pt-2 flex items-center justify-between">
-                  <span
-                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-ng-offwhite"
-                    style={{ background: t.chip }}
-                  >
-                    {l.band}
+              <div key={b.band} className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 pt-6 border-t border-ng-offwhite/12">
+                {/* Band label */}
+                <div className="lg:col-span-3">
+                  <span className="flex items-center gap-2.5 text-xs sm:text-sm font-bold uppercase tracking-[0.18em]">
+                    <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: TONE[b.band].dot }} />
+                    {b.band}
                   </span>
-                  <span className="font-display font-extrabold text-3xl leading-none opacity-90 transition-transform duration-300 group-hover/card:-rotate-6 group-hover/card:scale-110">{l.n}</span>
+                  <span className="mt-2 block font-serif italic text-ng-offwhite/55 text-lg">
+                    {pad(from)}&ndash;{pad(to)}
+                  </span>
                 </div>
-                <p className="px-3 mt-6 text-2xl font-extrabold leading-[1.15] tracking-tight">{l.quote}</p>
-                <p className="px-3 mt-4 text-sm leading-relaxed" style={{ color: t.muted }}>
-                  {l.what}
-                </p>
-                {/* Answer panel inset at the bottom, same system as the testimonial cards */}
-                <div className="mt-auto rounded-panel bg-ng-charcoal text-ng-offwhite px-4 py-4 transition-colors duration-300 group-hover/card:bg-[var(--hp)] group-hover/card:text-[var(--hp-ink)]">
-                  <span className="block text-xs font-bold uppercase tracking-[0.18em] text-ng-orange mb-1.5 transition-colors duration-300 group-hover/card:text-[var(--hp-label)]">Our written answer</span>
-                  <p className="text-sm sm:text-base font-semibold leading-snug">{l.answer}</p>
+                {/* Its leaks */}
+                <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-5">
+                  {b.leaks.map((l) => (
+                    <LeakCard key={l.n} l={l} band={b.band} />
+                  ))}
                 </div>
-              </article>
+              </div>
             );
           })}
         </div>

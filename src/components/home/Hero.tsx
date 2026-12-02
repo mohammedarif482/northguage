@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { heroEntrance } from "@/lib/hero";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { HERO_ADS, SHOW_SAMPLES, SPEND_BANDS, STATS } from "@/lib/content";
@@ -11,9 +11,10 @@ import { D, FitButton, IsbBadge, Polaroid, R, SmartLink, Ticks } from "../ui";
 
 /** Service stickers tucked against the headline lines, as in v1. `rot` is the resting tilt in degrees. */
 const pills = [
-  { label: "Ads", href: "/media-buying", pos: "lg:-top-5 lg:right-[-6%]", rot: -3.5 },
-  { label: "Creative", href: "/hook-os", pos: "lg:top-[47%] lg:left-[-8%]", rot: 3 },
-  { label: "Retention", href: "/media-buying#retention", pos: "lg:bottom-[6%] lg:right-[-4%]", rot: -2.5 },
+  // Each pill its own sticker colour (sun, lilac, orange) so they stand apart from the charcoal buttons. hover = a shade deeper.
+  { label: "Ads", href: "/media-buying", pos: "lg:-top-9 lg:right-[-9%]", rot: -3.5, bg: "#FFC83D", hover: "#FFB80F", ink: "#1F1F1F" },
+  { label: "Creative", href: "/hook-os", pos: "lg:top-[44%] lg:left-[-19%]", rot: 3, bg: "#B9A6FF", hover: "#A690FF", ink: "#1F1F1F" },
+  { label: "Retention", href: "/media-buying#retention", pos: "lg:bottom-[-7%] lg:right-[-19%]", rot: -2.5, bg: "#FF4B00", hover: "#E04200", ink: "#FFFDF2" },
 ];
 
 const tileTones = ["orange", "charcoal", "sun", "lilac"] as const;
@@ -54,8 +55,7 @@ export default function Hero() {
           gsap.to(el, {
             scale: 1.14,
             rotation: -base,
-            backgroundColor: "#000000",
-            boxShadow: "0 18px 40px rgba(0, 0, 0, 0.35)",
+            boxShadow: "0 22px 48px rgba(0, 0, 0, 0.4), 0 6px 14px rgba(0, 0, 0, 0.18)",
             duration: 0.35,
             ease: "back.out(2.2)",
             overwrite: "auto",
@@ -77,8 +77,7 @@ export default function Hero() {
             y: 0,
             scale: 1,
             rotation: 0,
-            backgroundColor: "#1F1F1F",
-            boxShadow: "0 10px 25px rgba(0, 0, 0, 0.22)",
+            boxShadow: "0 14px 32px rgba(0, 0, 0, 0.28), 0 4px 10px rgba(0, 0, 0, 0.16)",
             duration: 0.7,
             ease: "elastic.out(1.1, 0.4)",
             onComplete: () => {
@@ -175,10 +174,26 @@ export default function Hero() {
                 data-hero-pop
                 data-hero-pill
                 data-rot={p.rot}
-                style={{ rotate: `${p.rot}deg` }}
-                className={`hero-sticker-pill static lg:absolute min-h-11 lg:min-h-0 text-xs px-4 lg:text-[13px] lg:px-5 lg:py-[9px] ${p.pos}`}
+                // Colours live in CSS (vars + hover), never in the GSAP tweens, so motion can't repaint them.
+                style={{ rotate: `${p.rot}deg`, color: p.ink, "--pill-bg": p.bg, "--pill-hover": p.hover } as CSSProperties}
+                className={`hero-sticker-pill [background-color:var(--pill-bg)] hover:[background-color:var(--pill-hover)] transition-colors static lg:absolute min-h-11 lg:min-h-0 gap-1.5 text-sm px-4 lg:text-lg lg:px-6 lg:py-3 ${p.pos}`}
               >
                 {p.label}
+                {/* Brand hook in the pill's text colour, via mask (same technique as the 404 and Guarantee marks). */}
+                <span
+                  aria-hidden
+                  className="inline-block shrink-0 bg-current w-[9px] h-4 lg:w-[12px] lg:h-[21px]"
+                  style={{
+                    maskImage: "url(/northgauge-hook.svg)",
+                    WebkitMaskImage: "url(/northgauge-hook.svg)",
+                    maskSize: "contain",
+                    WebkitMaskSize: "contain",
+                    maskRepeat: "no-repeat",
+                    WebkitMaskRepeat: "no-repeat",
+                    maskPosition: "center",
+                    WebkitMaskPosition: "center",
+                  }}
+                />
               </SmartLink>
             ))}
           </div>

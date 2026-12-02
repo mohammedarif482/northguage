@@ -5,7 +5,7 @@ import { CONTACT_EMAIL, PRIVACY_EMAIL, SITE_NAME } from "@/lib/site";
 
 // DRAFT: written from how the site actually works today. Have it reviewed by a lawyer before launch,
 // and update it whenever a new tool (analytics, CRM, chat, ads pixel) is added.
-const UPDATED = "27 November 2026";
+const UPDATED = "3 December 2026";
 
 export const metadata: Metadata = pageMeta({ title: "Privacy policy", path: "/privacy", description: `How ${SITE_NAME} collects, uses and protects the information you share through this website.` });
 
@@ -39,9 +39,8 @@ const sections: LegalSection[] = [
             <strong>Emails you send us.</strong> Whatever you include when you write to {mail(CONTACT_EMAIL)}.
           </li>
           <li>
-            <strong>The leak test and calculator.</strong> Your answers are worked out in your browser and are not
-            sent to us. If you then book a call, a short summary of your leak test answers is added to the booking
-            notes so we can prepare.
+            <strong>The calculator.</strong> The numbers you enter are worked out in your browser and are not sent
+            to us.
           </li>
           <li>
             <strong>Your preferences.</strong> Your market choice (India or Global) and your analytics choice are
