@@ -108,7 +108,7 @@ function LeakCard({ l, band }: { l: Leak; band: string }) {
   const measure = band === "Measurement";
   return (
     <article
-      className="group/card relative isolate overflow-hidden rounded-card p-3 flex flex-col h-full shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_40px_70px_-26px_rgba(0,0,0,0.85)] motion-reduce:transform-none"
+      className="group/card relative isolate overflow-hidden rounded-card p-3 flex flex-col h-full shrink-0 w-[82vw] snap-start sm:w-auto shadow-[0_24px_50px_-24px_rgba(0,0,0,0.6)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_40px_70px_-26px_rgba(0,0,0,0.85)] motion-reduce:transform-none"
       style={
         {
           background: t.card,
@@ -190,7 +190,8 @@ export default function TenLeaks() {
                   </span>
                 </div>
                 {/* Its leaks */}
-                <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-5">
+                {/* Phones: each band is a swipeable row, so ten cards don't stack into one long scroll. Tablet up: grid. */}
+                <div className="lg:col-span-9 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 no-scrollbar -mx-6 px-6 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:overflow-visible xl:grid-cols-3 lg:gap-5">
                   {b.leaks.map((l) => (
                     <LeakCard key={l.n} l={l} band={b.band} />
                   ))}

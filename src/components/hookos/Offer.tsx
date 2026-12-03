@@ -147,9 +147,18 @@ export function WorkGrid() {
           body="Every ad here ran with real budget behind it. Each one started as a hypothesis and a number to beat."
           className="mb-12 sm:mb-16"
         />
-        <div ref={ref} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 items-end">
+        {/* Phones: one swipeable row (mixed reel/square heights leave gaps in a 2-column grid). Tablet up: grid. */}
+        <div
+          ref={ref}
+          className="flex items-end gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 no-scrollbar -mx-6 px-6 pt-4 pb-6 sm:mx-0 sm:px-0 sm:pt-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 lg:grid-cols-6 sm:gap-4"
+        >
           {HOOK_OS_WORK.map((w, i) => (
-            <div key={i} data-work style={{ rotate: `${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg` }}>
+            <div
+              key={i}
+              data-work
+              className={`shrink-0 snap-start sm:w-auto ${w.aspect === "9/16" ? "w-[44vw]" : "w-[62vw]"}`}
+              style={{ rotate: `${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg` }}
+            >
               <button
                 type="button"
                 onClick={() => setOpenAd(i)}
@@ -158,7 +167,7 @@ export function WorkGrid() {
                 className="block w-full text-left cursor-pointer rounded-lg transition-transform duration-300 hover:-translate-y-2 motion-reduce:transform-none"
               >
                 <Polaroid caption={w.label}>
-                  <Media item={w} tone={tones[i]} radius="rounded-md" sizes="(min-width: 1024px) 16vw, 45vw" />
+                  <Media item={w} tone={tones[i]} radius="rounded-md" sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 62vw" />
                 </Polaroid>
               </button>
             </div>

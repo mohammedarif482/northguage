@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { ArrowRight, Menu, X } from "lucide-react";
 import MobileMenu from "./MobileMenu";
 import RegionSwitch from "./RegionSwitch";
 import { FitButton, Fill, SmartLink } from "./ui";
 import { SHOW_SAMPLES, STATS } from "@/lib/content";
+import { track } from "@/lib/track";
 import { shellOf } from "@/lib/dom";
 
 export type PageKey = "main" | "media-buying" | "hook-os" | "other";
@@ -105,17 +105,38 @@ export default function Header({ page }: { page: PageKey }) {
             <SmartLink href={page === "main" ? "#top" : "/"} className="flex items-center min-h-11 group" aria-label="NorthGauge home">
               <div
                 className={`relative transition-all ${
-                  scrolled ? "h-9 w-36 sm:h-10 sm:w-40" : "h-10 w-40 sm:h-12 sm:w-48"
+                  scrolled ? "h-8 w-32 sm:h-10 sm:w-40" : "h-9 w-36 sm:h-12 sm:w-48"
                 } group-hover:scale-105 duration-200`}
               >
-                <Image src="/northgauge-wordmark.svg" alt="NorthGauge" fill priority className="object-contain" />
+                {/* Wordmark in brand orange: the SVG is used as a mask over an orange fill. */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-ng-orange"
+                  style={{
+                    maskImage: "url(/northgauge-wordmark.svg)",
+                    WebkitMaskImage: "url(/northgauge-wordmark.svg)",
+                    maskSize: "contain",
+                    WebkitMaskSize: "contain",
+                    maskRepeat: "no-repeat",
+                    WebkitMaskRepeat: "no-repeat",
+                    maskPosition: "center",
+                    WebkitMaskPosition: "center",
+                  }}
+                />
               </div>
             </SmartLink>
 
-            {/* Right: region switch + primary button */}
-            <div className="flex items-center justify-end gap-3 flex-1">
+            {/* Right: region switch (tablet up; on phones it lives in the menu) + primary button, always visible */}
+            <div className="flex items-center justify-end gap-2 sm:gap-3 flex-1">
               <RegionSwitch className="hidden md:inline-flex" />
-              <RegionSwitch compact className="inline-flex md:hidden" />
+              {/* Phones: a compact one-line pill, so it fits beside the logo and menu even at 360px. */}
+              <SmartLink
+                href={bookHref(page)}
+                onClick={() => track("cta_click", { label: "Am I a fit?", where: "header" })}
+                className="sm:hidden inline-flex items-center whitespace-nowrap rounded-full bg-ng-orange text-ng-offwhite px-4 h-11 text-xs font-bold uppercase tracking-wider shadow-md"
+              >
+                Am I a fit?
+              </SmartLink>
               <span className="hidden sm:inline-flex">
                 <FitButton size="sm" where="header" href={bookHref(page)} />
               </span>

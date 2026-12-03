@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Image from "next/image";
 import { X } from "lucide-react";
 import { useModal } from "@/lib/useModal";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
@@ -48,7 +47,20 @@ export default function MobileMenu({ page, open, onClose }: MobileMenuProps) {
     >
       <div className="flex items-center justify-between px-6 py-5">
         <SmartLink href="/" onClick={onClose} aria-label="NorthGauge home" className="relative h-9 w-36">
-          <Image src="/northgauge-wordmark.svg" alt="NorthGauge" fill className="object-contain object-left" />
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 bg-ng-orange"
+            style={{
+              maskImage: "url(/northgauge-wordmark.svg)",
+              WebkitMaskImage: "url(/northgauge-wordmark.svg)",
+              maskSize: "contain",
+              WebkitMaskSize: "contain",
+              maskRepeat: "no-repeat",
+              WebkitMaskRepeat: "no-repeat",
+              maskPosition: "left",
+              WebkitMaskPosition: "left",
+            }}
+          />
         </SmartLink>
         <button
           type="button"

@@ -64,7 +64,7 @@ export default function Footer({ page, heading }: FooterProps) {
             </p>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-2 gap-8">
+          <div className="lg:col-span-5 grid grid-cols-1 min-[400px]:grid-cols-2 gap-8">
             <div>
               <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange mb-5">Services</div>
               <ul className="space-y-1 text-lg sm:text-xl font-bold">
@@ -82,7 +82,7 @@ export default function Footer({ page, heading }: FooterProps) {
               <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange mb-5">Contact</div>
               <ul className="space-y-1 text-lg sm:text-xl font-bold">
                 <li>
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="inline-block py-2 hover:text-ng-orange transition-colors break-all text-base sm:text-lg">
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="inline-block py-2 hover:text-ng-orange transition-colors whitespace-nowrap text-base sm:text-lg">
                     {CONTACT_EMAIL}
                   </a>
                 </li>

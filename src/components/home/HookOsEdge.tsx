@@ -61,7 +61,7 @@ export default function HookOsEdge() {
   return (
     <section id="hook-os" data-marker className="relative bg-ng-cream text-ng-charcoal py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           <div className="lg:col-span-7">
             <SectionHead
               eyebrow="Our edge · Built by an ISB-backed team"
@@ -74,8 +74,9 @@ export default function HookOsEdge() {
             />
             {/* Filled = book, ghost = learn more (same rule as every other section). */}
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
-              <FitButton tone="orange" where="hook_os_edge" />
-              <GhostButton href="/hook-os">
+              {/* Phones: full-width buttons with the label left and the arrow at the right edge. */}
+              <FitButton tone="orange" where="hook_os_edge" className="justify-between sm:justify-start" />
+              <GhostButton href="/hook-os" className="justify-between sm:justify-start">
                 See how Hook OS works
               </GhostButton>
             </div>

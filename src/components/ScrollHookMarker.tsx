@@ -32,7 +32,6 @@ const LABELS: Record<string, string> = {
   retention: "Retention",
   findings: "Audit findings",
   cases: "Case studies",
-  report: "The report",
 };
 
 const humanise = (id: string) => {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
+import { preconnect } from "react-dom";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { CalendarDays, Mail } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/site";
@@ -55,10 +56,18 @@ export default function FitCheck({
     };
   }, []);
 
-  // Load the Cal.com embed only as the section approaches (keeps it off the critical path).
+  // Open the connection to Cal.com straight away so the embed starts faster.
+  if (calLink) preconnect("https://app.cal.com");
+
+  // Preload the Cal.com embed once the page is idle after first paint, so it's ready before anyone scrolls
+  // there. It still loads at once if the visitor gets close sooner (e.g. jumps straight to #audit).
   useEffect(() => {
     const el = embedRef.current;
     if (!el || !calLink) return;
+    const start = () => setNear(true);
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(start, { timeout: 2500 })
+      : window.setTimeout(start, 1500);
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -69,7 +78,11 @@ export default function FitCheck({
       { rootMargin: "800px 0px" }
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+    };
   }, [calLink]);
 
   useEffect(() => {
@@ -93,6 +106,23 @@ export default function FitCheck({
       cancelled = true;
     };
   }, [near, namespace, source, region]);
+
+  // Cal sizes its iframe to the booker's height. Stop the iframe scrolling on its own: on phones a swipe that
+  // starts on the calendar would otherwise scroll inside the frame (then rubber-band back) instead of the page.
+  useEffect(() => {
+    const el = embedRef.current;
+    if (!near || !el) return;
+    const lock = () =>
+      el.querySelectorAll("iframe").forEach((f) => {
+        if (f.getAttribute("scrolling") === "no") return;
+        f.setAttribute("scrolling", "no");
+        f.style.overflow = "hidden";
+      });
+    lock();
+    const mo = new MutationObserver(lock);
+    mo.observe(el, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, [near]);
 
   return (
     <section
@@ -133,7 +163,7 @@ export default function FitCheck({
                 <Cal
                   namespace={namespace}
                   calLink={calLink}
-                  style={{ width: "100%", height: "100%", minHeight: 560, overflow: "auto" }}
+                  style={{ width: "100%", minHeight: 560 }}
                   config={{
                     layout: "month_view",
                     theme: "light",

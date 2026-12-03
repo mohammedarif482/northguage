@@ -211,15 +211,30 @@ export default function Hero() {
         {/* Ads strip (replaces the hero video) */}
         <div className="relative w-full max-w-4xl mt-14 sm:mt-16">
           <span data-hero-anim data-hero-pop className="ng-sticker absolute -top-4 left-2 sm:left-6 z-20 -rotate-6 bg-ng-orange text-ng-offwhite">
-            ✦ Ads we&rsquo;ve made
+            <span
+              aria-hidden="true"
+              className="inline-block align-[-0.2em] mr-1.5 w-[0.72em] h-[1.25em] bg-current"
+              style={{
+                maskImage: "url(/northgauge-hook.svg)",
+                WebkitMaskImage: "url(/northgauge-hook.svg)",
+                maskSize: "contain",
+                WebkitMaskSize: "contain",
+                maskRepeat: "no-repeat",
+                WebkitMaskRepeat: "no-repeat",
+                maskPosition: "center",
+                WebkitMaskPosition: "center",
+              }}
+            />
+            Ads we&rsquo;ve made
           </span>
-          <div className="flex items-end justify-center gap-2.5 sm:gap-5">
+          {/* Phones: one swipeable row of readable-size ads, edge to edge. Tablet up: one centred row. */}
+          <div className="flex items-end gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-6 px-6 pt-6 pb-4 sm:mx-0 sm:px-0 sm:pt-0 sm:pb-0 sm:overflow-visible sm:justify-center sm:gap-5">
             {HERO_ADS.map((ad, i) => (
               <div
                 key={i}
                 data-hero-anim
                 data-hero-card
-                className={`${ad.aspect === "9/16" ? "w-[21%]" : "w-[26%]"} will-change-transform`}
+                className={`shrink-0 snap-center ${ad.aspect === "9/16" ? "w-[44vw] sm:w-[21%]" : "w-[62vw] sm:w-[26%]"} will-change-transform`}
               >
                 <button
                   type="button"
@@ -229,7 +244,7 @@ export default function Hero() {
                   className="block w-full text-left cursor-pointer rounded-lg transition-transform duration-300 hover:-translate-y-2 motion-reduce:transform-none"
                 >
                   <Polaroid caption={ad.label}>
-                    <Media item={ad} tone={tileTones[i]} radius="rounded-md" sizes="(min-width: 1024px) 240px, 25vw" />
+                    <Media item={ad} tone={tileTones[i]} radius="rounded-md" sizes="(min-width: 1024px) 240px, (min-width: 640px) 25vw, 62vw" />
                   </Polaroid>
                 </button>
               </div>

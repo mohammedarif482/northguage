@@ -55,7 +55,6 @@ export default function Home() {
           </>
         }
         body="A 30-minute working session on your real numbers. You leave with your true break-even and three fixes, even if we never work together."
-        founderVideo={SHOW_SAMPLES}
         note="Takes 60 seconds. If we are a fit, you get the free P&L audit. Reply within one working day. ISB-backed · You own every account."
       />
       <FAQ items={MAIN_FAQ} />

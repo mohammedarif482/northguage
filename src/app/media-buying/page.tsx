@@ -7,7 +7,6 @@ import LogoRows from "@/components/LogoRows";
 import { AuditFindings } from "@/components/media/Findings";
 import { RetentionLoop } from "@/components/media/Channels";
 import ClientWork from "@/components/home/ClientWork";
-import { ReportTable } from "@/components/media/Cases";
 import Guarantee from "@/components/Guarantee";
 import FitSection from "@/components/FitSection";
 import FitCheck from "@/components/FitCheck";
@@ -49,7 +48,7 @@ export default function MediaBuyingPage() {
           </>
         }
         extra={SHOW_SAMPLES ? <FeaturedCase /> : undefined}
-        secondary={SHOW_SAMPLES ? { href: "#cases", label: "See the case studies" } : { href: "#report", label: "See the monthly report" }}
+        secondary={SHOW_SAMPLES ? { href: "#cases", label: "See the case studies" } : { href: "#findings", label: "See what the audit finds" }}
         ticks={[
           "Since 2022",
           "You own the ad accounts",
@@ -63,7 +62,6 @@ export default function MediaBuyingPage() {
       <AuditFindings />
       <RetentionLoop />
       {SHOW_SAMPLES && <ClientWork id="cases" eyebrow="Case studies" images={MB_CASE_IMAGES} />}
-      <ReportTable />
       <Guarantee />
       <FitSection />
       <FitCheck

@@ -56,10 +56,11 @@ export default function HookOsPage() {
         ticks={["Since 2022", "Creative count written into the contract", "Winners go straight into paid", "You own every file"]}
       />
       <FishingLine words={["Mine", "Make", "Test", "Scale", "Every reel is an ad test"]} band="#1F1F1F" ink="#FFFDF2" anchor={0.5} />
+      {/* The work first: real ads straight after the hero, before logos and process. */}
+      {SHOW_SAMPLES && <WorkGrid />}
       <LogoRows />
       <HookLoop />
       <WhatShips />
-      {SHOW_SAMPLES && <WorkGrid />}
       <Guarantee />
       <FitSection />
       <FitCheck
