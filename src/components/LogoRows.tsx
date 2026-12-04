@@ -36,10 +36,11 @@ const PER_ROW = Math.ceil(SHOWN.length / 3);
 const ROWS = [0, 1, 2].map((i) => SHOWN.slice(i * PER_ROW, (i + 1) * PER_ROW));
 
 /** "Brands we've grown since 2022": 3 rows scrolling sideways in alternate directions, pausing on hover. */
-export default function LogoRows({ stats = false }: { stats?: boolean }) {
+/** `compact`: tighter spacing where it follows another cream section with no ribbon crossing into it (Hook OS). */
+export default function LogoRows({ stats = false, compact = false }: { stats?: boolean; compact?: boolean }) {
   const anim = ["animate-marquee-slow", "animate-marquee-rev", "animate-marquee-slower"];
   return (
-    <section id="brands" className="relative bg-ng-cream py-20 sm:py-28 overflow-hidden">
+    <section id="brands" className={`relative bg-ng-cream overflow-hidden ${compact ? "py-0" : "py-20 sm:py-28"}`}>
       <div className="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 sm:mb-14">
         <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl tracking-tight leading-[0.92]">
           Brands we&rsquo;ve grown <span className="text-ng-orange">since 2022</span>

@@ -5,7 +5,7 @@ import PageHero from "@/components/PageHero";
 import LogoRows from "@/components/LogoRows";
 import FishingLine from "@/components/FishingLine";
 import { HookLoop } from "@/components/hookos/Loop";
-import { WhatShips, WorkGrid } from "@/components/hookos/Offer";
+import { WorkGrid } from "@/components/hookos/Offer";
 import Guarantee from "@/components/Guarantee";
 import FitSection from "@/components/FitSection";
 import FitCheck from "@/components/FitCheck";
@@ -58,9 +58,8 @@ export default function HookOsPage() {
       <FishingLine words={["Mine", "Make", "Test", "Scale", "Every reel is an ad test"]} band="#1F1F1F" ink="#FFFDF2" anchor={0.5} />
       {/* The work first: real ads straight after the hero, before logos and process. */}
       {SHOW_SAMPLES && <WorkGrid />}
-      <LogoRows />
+      <LogoRows compact />
       <HookLoop />
-      <WhatShips />
       <Guarantee />
       <FitSection />
       <FitCheck

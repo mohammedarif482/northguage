@@ -27,7 +27,6 @@ const LABELS: Record<string, string> = {
   calculator: "Calculator",
   // Hook OS
   how: "How it runs",
-  ships: "Monthly output",
   // Media buying
   retention: "Retention",
   findings: "Audit findings",

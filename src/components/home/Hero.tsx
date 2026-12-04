@@ -106,7 +106,7 @@ export default function Hero() {
       ref={rootRef}
       id="top"
       data-marker
-      className="relative pt-36 sm:pt-44 pb-32 sm:pb-44 lg:pb-52 bg-ng-cream hairline-b overflow-hidden"
+      className="relative pt-36 sm:pt-44 pb-32 sm:pb-44 lg:pb-52 bg-ng-cream overflow-hidden"
     >
       {/* Orange loops, left and right */}
       <div

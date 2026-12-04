@@ -24,7 +24,7 @@ export default function PageHero({
   useEffect(() => (rootRef.current ? heroEntrance(rootRef.current) : undefined), []);
 
   return (
-    <section ref={rootRef} id="top" data-marker className="relative pt-36 sm:pt-44 pb-28 sm:pb-36 bg-ng-cream hairline-b overflow-hidden">
+    <section ref={rootRef} id="top" data-marker className="relative pt-36 sm:pt-44 pb-28 sm:pb-36 bg-ng-cream overflow-hidden">
       <div
         data-hero-anim
         data-hero-loop

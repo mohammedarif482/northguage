@@ -10,7 +10,7 @@ export default function FAQ({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" data-marker className="py-24 sm:py-36 bg-ng-offwhite hairline-b">
+    <section id="faq" data-marker className="py-24 sm:py-32 bg-ng-offwhite hairline-b">
       <div className="max-w-4xl mx-auto px-6 sm:px-10">
         <div className="pb-10 hairline-b mb-6 sm:mb-10">
           <SectionHead

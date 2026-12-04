@@ -257,7 +257,6 @@ export const MB_CASE_IMAGES: Record<string, readonly [string, string]> = {
 
 /* ---------- Hook OS page ---------- */
 export const HOOK_OS_LOOP_CENTRE = { week: "{{6}}", variantsLive: "{{24}}", winnersScaled: "{{3}}" };
-export const CREATIVE_COUNT = { hookOs: "{{12}}", full: "{{20}}" };
 
 /* ---------- Footer ---------- */
 export const SOCIAL = {

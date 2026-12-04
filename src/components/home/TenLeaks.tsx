@@ -145,7 +145,7 @@ function LeakCard({ l, band }: { l: Leak; band: string }) {
 /** "Ten leaks": grouped by band in normal page flow. No pinning or scroll-jacking, so the page never stops. */
 export default function TenLeaks() {
   return (
-    <section id="leaks" data-marker className="relative bg-ng-charcoal text-ng-offwhite py-20 sm:py-28">
+    <section id="leaks" data-marker className="relative bg-ng-charcoal text-ng-offwhite py-24 sm:py-32">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
           <div className="lg:col-span-7">

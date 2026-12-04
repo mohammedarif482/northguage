@@ -5,7 +5,6 @@ import FishingLine from "@/components/FishingLine";
 import LogoRows from "@/components/LogoRows";
 import VideoTestimonials from "@/components/home/VideoTestimonials";
 import PortfolioDonuts from "@/components/home/PortfolioDonuts";
-import TenLeaks from "@/components/home/TenLeaks";
 import TwoEngines from "@/components/home/TwoEngines";
 import HookOsEdge from "@/components/home/HookOsEdge";
 import ClientWork from "@/components/home/ClientWork";
@@ -38,7 +37,6 @@ export default function Home() {
       <LogoRows stats />
       {SHOW_SAMPLES && <VideoTestimonials />}
       {SHOW_SAMPLES && <PortfolioDonuts />}
-      <TenLeaks />
       <TwoEngines />
       <HookOsEdge />
       <ClientWork />

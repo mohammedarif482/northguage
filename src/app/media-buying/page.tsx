@@ -5,6 +5,7 @@ import PageHero from "@/components/PageHero";
 import FeaturedCase from "@/components/media/FeaturedCase";
 import LogoRows from "@/components/LogoRows";
 import { AuditFindings } from "@/components/media/Findings";
+import TenLeaks from "@/components/home/TenLeaks";
 import { RetentionLoop } from "@/components/media/Channels";
 import ClientWork from "@/components/home/ClientWork";
 import Guarantee from "@/components/Guarantee";
@@ -60,6 +61,7 @@ export default function MediaBuyingPage() {
       <FishingLine words={["Bought by margin", "Kept orders only", "Meta first", "One P&L"]} band="#1F1F1F" ink="#FFFDF2" anchor={0.5} />
       <LogoRows />
       <AuditFindings />
+      <TenLeaks />
       <RetentionLoop />
       {SHOW_SAMPLES && <ClientWork id="cases" eyebrow="Case studies" images={MB_CASE_IMAGES} />}
       <Guarantee />

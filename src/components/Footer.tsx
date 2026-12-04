@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import { getGsap, prefersReducedMotion } from "@/lib/motion";
+import type { ReactNode } from "react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { SOCIAL, SHOW_SAMPLES } from "@/lib/content";
@@ -14,18 +13,6 @@ interface FooterProps {
 }
 
 export default function Footer({ page, heading }: FooterProps) {
-  const lineRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const line = lineRef.current;
-    if (!line || prefersReducedMotion()) return;
-    const { gsap } = getGsap();
-    const tw = gsap.from(line, { scaleY: 0, duration: 0.8, ease: "power2.out", scrollTrigger: { trigger: line, start: "top 95%" } });
-    return () => {
-      tw.scrollTrigger?.kill();
-      tw.revert();
-    };
-  }, []);
-
   const services = [
     { label: "Media buying", href: "/media-buying" },
     { label: "Hook OS", href: "/hook-os" },
@@ -130,9 +117,8 @@ export default function Footer({ page, heading }: FooterProps) {
         </div>
       </div>
 
-      {/* Giant bleeding wordmark. On desktop a line drops onto its hook "g", the same move as the splash. */}
+      {/* Giant bleeding wordmark */}
       <div className="relative z-10 px-4 sm:px-6 mt-4 -mb-[6%]">
-        <div ref={lineRef} aria-hidden="true" className="hidden lg:block absolute left-[calc(1.5rem+(100%-3rem)*0.528)] bottom-[96.6%] -translate-x-1/2 w-[3px] h-20 rounded-full bg-ng-cream origin-top" />
         <div
           role="img"
           aria-label="NorthGauge"

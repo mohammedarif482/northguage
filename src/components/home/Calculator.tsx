@@ -205,8 +205,9 @@ function Calc({ region }: { region: Region }) {
 
 export default function Calculator() {
   const region = useRegion();
+  // No top padding: it follows the fit section on the same off-white, whose bottom padding already makes the gap.
   return (
-    <section id="calculator" data-marker className="relative bg-ng-offwhite py-24 sm:py-32">
+    <section id="calculator" data-marker className="relative bg-ng-offwhite pt-0 pb-24 sm:pb-32">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="Free tool"

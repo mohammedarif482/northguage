@@ -29,8 +29,8 @@ Fit: D2C brands in beauty and personal care, health and nutrition, or fashion, s
 
 ## Pages
 
-- [Home](${SITE_URL}/): ten common leaks in D2C ad spend, client case studies, guarantees and fit criteria and a break-even ROAS calculator.
-- [Media buying](${SITE_URL}/media-buying): what the ad account audit checks, case studies, retention and a sample monthly P&L report (illustrative figures).
+- [Home](${SITE_URL}/): client case studies, guarantees and fit criteria and a break-even ROAS calculator.
+- [Media buying](${SITE_URL}/media-buying): what the ad account audit checks, ten common leaks in D2C ad spend, case studies and retention.
 - [Hook OS](${SITE_URL}/hook-os): the weekly creative loop (Mine, Make, Test, Scale), what is included and what is billed at cost, and the scorecard that decides whether an ad is scaled, iterated or killed.
 
 ## Growth plan
