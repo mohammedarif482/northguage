@@ -6,7 +6,6 @@ import LogoRows from "@/components/LogoRows";
 import FishingLine from "@/components/FishingLine";
 import { HookLoop } from "@/components/hookos/Loop";
 import { WorkGrid } from "@/components/hookos/Offer";
-import Guarantee from "@/components/Guarantee";
 import FitSection from "@/components/FitSection";
 import FitCheck from "@/components/FitCheck";
 import FAQ from "@/components/FAQ";
@@ -60,7 +59,6 @@ export default function HookOsPage() {
       {SHOW_SAMPLES && <WorkGrid />}
       <LogoRows compact />
       <HookLoop />
-      <Guarantee />
       <FitSection />
       <FitCheck
         source="hook-os"

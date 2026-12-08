@@ -8,7 +8,6 @@ import { AuditFindings } from "@/components/media/Findings";
 import TenLeaks from "@/components/home/TenLeaks";
 import { RetentionLoop } from "@/components/media/Channels";
 import ClientWork from "@/components/home/ClientWork";
-import Guarantee from "@/components/Guarantee";
 import FitSection from "@/components/FitSection";
 import FitCheck from "@/components/FitCheck";
 import FAQ from "@/components/FAQ";
@@ -64,8 +63,7 @@ export default function MediaBuyingPage() {
       <TenLeaks />
       <RetentionLoop />
       {SHOW_SAMPLES && <ClientWork id="cases" eyebrow="Case studies" images={MB_CASE_IMAGES} />}
-      <Guarantee />
-      <FitSection />
+      <FitSection tightTop />
       <FitCheck
         source="media-buying"
         calLink={CAL.mediaBuying}

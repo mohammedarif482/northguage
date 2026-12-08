@@ -3,18 +3,19 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { heroEntrance } from "@/lib/hero";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import { HERO_ADS, SHOW_SAMPLES, SPEND_BANDS, STATS } from "@/lib/content";
+import { HERO_ADS, SPEND_BANDS } from "@/lib/content";
 import { useSplashDone } from "../SiteShell";
 import AdLightbox from "../AdLightbox";
 import Media from "../Media";
-import { D, FitButton, IsbBadge, Polaroid, R, SmartLink, Ticks } from "../ui";
+import { FitButton, Polaroid, R, SmartLink } from "../ui";
 
 /** Service stickers tucked against the headline lines, as in v1. `rot` is the resting tilt in degrees. */
 const pills = [
-  // Each pill its own sticker colour (sun, lilac, orange) so they stand apart from the charcoal buttons. hover = a shade deeper.
-  { label: "Ads", href: "/media-buying", pos: "lg:-top-9 lg:right-[-9%]", rot: -3.5, bg: "#FFC83D", hover: "#FFB80F", ink: "#1F1F1F" },
-  { label: "Creative", href: "/hook-os", pos: "lg:top-[44%] lg:left-[-19%]", rot: 3, bg: "#B9A6FF", hover: "#A690FF", ink: "#1F1F1F" },
-  { label: "Retention", href: "/media-buying#retention", pos: "lg:bottom-[-7%] lg:right-[-19%]", rot: -2.5, bg: "#FF4B00", hover: "#E04200", ink: "#FFFDF2" },
+  // One sticker colour for all three (client: the services shouldn't read as different colours). Sun yellow stands
+  // apart from the charcoal buttons and the orange headline line. hover = a shade deeper.
+  { label: "Ads", href: "/media-buying", pos: "lg:top-[4%] lg:right-[6%]", rot: -3.5, bg: "#FFC83D", hover: "#FFB80F", ink: "#1F1F1F" },
+  { label: "Creative", href: "/hook-os", pos: "lg:top-[12%] lg:left-[5%]", rot: 3, bg: "#FFC83D", hover: "#FFB80F", ink: "#1F1F1F" },
+  { label: "Retention", href: "/media-buying#retention", pos: "lg:bottom-[-14%] lg:right-[2%]", rot: -2.5, bg: "#FFC83D", hover: "#FFB80F", ink: "#1F1F1F" },
 ];
 
 const tileTones = ["orange", "charcoal", "sun", "lilac"] as const;
@@ -142,29 +143,30 @@ export default function Hero() {
 
       <div className="max-w-7xl mx-auto px-6 sm:px-10 w-full relative z-10 text-center flex flex-col items-center">
         <p data-hero-anim data-hero-fade className="font-serif italic text-xl sm:text-2xl text-ng-charcoal/80 leading-tight mb-4 sm:mb-6">
-          For D2C brands spending <R india={SPEND_BANDS.india.fitFrom} global={SPEND_BANDS.global.fitFrom} /> a month
+          Built for D2C brands spending <R india="₹8L+" global={SPEND_BANDS.global.fitFrom} /> a month on ads
         </p>
 
         <div className="relative inline-block max-w-full">
           <h1 className="font-display font-extrabold uppercase tracking-tight sm:tracking-tighter leading-[0.88] text-[2.9rem] sm:text-7xl md:text-8xl lg:text-[length:min(8.4rem,13vh)] xl:text-[length:min(9rem,14vh)]">
             <span className="block overflow-hidden pb-1">
-              <span data-hero-anim data-hero-line className="block text-ng-orange will-change-transform">
-                Your growth
-              </span>
-            </span>
-            <span className="block overflow-hidden pb-1 mt-1 sm:mt-2">
-              <span data-hero-anim data-hero-line className="block text-ng-orange will-change-transform">
-                isn&rsquo;t stuck.
-              </span>
-            </span>
-            <span className="block overflow-hidden pb-1 mt-1 sm:mt-2">
               <span data-hero-anim data-hero-line className="block text-ng-charcoal will-change-transform">
-                It&rsquo;s leaking.
+                With us,
+              </span>
+            </span>
+            <span className="block overflow-hidden pb-1 -mt-1 sm:-mt-2">
+              <span data-hero-anim data-hero-line className="block text-ng-charcoal will-change-transform">
+                your revenue
+              </span>
+            </span>
+            <span className="block overflow-hidden pb-1 -mt-1 sm:-mt-2">
+              <span data-hero-anim data-hero-line className="block text-ng-orange will-change-transform">
+                only goes north.
               </span>
             </span>
           </h1>
 
-          {/* Service stickers: Ads · Creative · Retention */}
+          {/* Service stickers: Ads · Creative · Retention. Phones: a row under the headline. Desktop: floating around it,
+              placed in the empty space beside the short first line and under the long last one so they stay on screen. */}
           <div className="flex justify-center gap-2 mt-5 lg:mt-0">
             {pills.map((p) => (
               <SmartLink
@@ -200,12 +202,12 @@ export default function Hero() {
         </div>
 
         <p data-hero-anim data-hero-fade className="mt-6 sm:mt-8 text-base sm:text-lg text-ng-charcoal/80 font-medium leading-relaxed max-w-2xl">
-          Most founders think they need more ad spend. They usually have one leak: the gap between ROAS on the dashboard
-          and margin in the bank. We find yours in a free P&amp;L audit, then run ads, creative and retention to close it.
+          Your growth isn&rsquo;t stuck. It&rsquo;s leaking. We find the leak in a free P&amp;L audit, then plug it with Meta
+          ads, creative and retention.
         </p>
 
         <div data-hero-anim data-hero-fade className="mt-7 flex flex-col sm:flex-row items-center gap-3">
-          <FitButton where="hero" />
+          <FitButton label="See how you can scale" where="hero" />
         </div>
 
         {/* Ads strip (replaces the hero video) */}
@@ -253,44 +255,6 @@ export default function Hero() {
         </div>
 
         {openAd !== null && <AdLightbox ad={HERO_ADS[openAd]} onClose={() => setOpenAd(null)} />}
-
-        {/* Proof row */}
-        <div data-hero-anim data-hero-fade className="w-full mt-14 sm:mt-16 pt-8 border-t border-ng-charcoal/12">
-          <div className="flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-12 gap-y-5">
-            <div className="text-left">
-              <div className="font-display font-extrabold text-3xl sm:text-4xl text-ng-orange leading-none">Since 2022</div>
-              <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 mt-1.5">Growing D2C brands</div>
-            </div>
-            {SHOW_SAMPLES && (
-              <>
-            <div className="text-left">
-              <div className="font-display font-extrabold text-3xl sm:text-4xl text-ng-orange leading-none">
-                <D v={STATS.adSpend} />
-              </div>
-              <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 mt-1.5">Ad spend managed</div>
-            </div>
-            <div className="text-left">
-              <div className="font-display font-extrabold text-3xl sm:text-4xl text-ng-orange leading-none">
-                <D v={STATS.agenciesReplaced} />
-              </div>
-              <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 mt-1.5">Agencies replaced</div>
-            </div>
-              </>
-            )}
-            <IsbBadge className="rotate-2" />
-          </div>
-
-          <Ticks
-            className="mt-8"
-            items={[
-              "You own every ad account",
-              "Named Growth Lead in the contract",
-              "90-day start, then a 30-day exit",
-              "Zero markup on ad spend",
-              { text: "Senior team on your working hours", only: "global" },
-            ]}
-          />
-        </div>
       </div>
     </section>
   );

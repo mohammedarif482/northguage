@@ -24,7 +24,6 @@ const LABELS: Record<string, string> = {
   leaks: "Ten leaks",
   engines: "Two engines",
   "hook-os": "Hook OS",
-  calculator: "Calculator",
   // Hook OS
   how: "How it runs",
   // Media buying

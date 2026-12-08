@@ -1,234 +1,186 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { ArrowUpRight, Check } from "lucide-react";
-import { MB_FEATURED } from "@/lib/content";
-import { prefersReducedMotion } from "@/lib/motion";
+import { ArrowDown } from "lucide-react";
+import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { SectionHead, SmartLink } from "../ui";
+import FixPanels from "./FixPanels";
 
 /**
- * "Start where you're leaking": the visitor picks their leak, and one panel answers with the engine that
- * fixes it plus real proof (Dermatouch's numbers for media buying, real reels for Hook OS).
+ * "Why isn't my revenue growing?": a NorthGauge dial with three readings, one per service. As the section scrolls
+ * in, each reading fills and the needle swings to north. No pinning: it only follows scroll position.
  */
-const engines = [
+const READINGS = [
   {
-    key: "media",
-    leak: "My ROAS drops when I scale",
-    tag: "Engine 01 · Scale",
-    name: "Media buying",
-    body: "Meta first, then Google, quick commerce and DSP, all bought by margin. For brands whose ROAS drops every time they push spend.",
-    points: ["Budget moved by contribution margin", "Reporting on kept orders, after returns", "Flat fee, zero markup on spend"],
-    link: { label: "See media buying", href: "/media-buying" },
+    key: "spend",
+    reading: "Spend efficiency",
+    service: "Media buying",
+    line: "Budget moved by contribution margin, so more spend doesn't mean worse returns.",
+    href: "#fix-scale",
+    colour: "#FF4B00",
+    fill: 0.9,
   },
   {
-    key: "hook",
-    leak: "My ads die by week three",
-    tag: "Engine 02 · Make",
-    name: "Hook OS",
-    body: "Reels, UGC and statics that double as ad tests, built from 35,000+ winning ads. For brands whose ads die by week three.",
-    points: ["Every ad scored on FASCINATE", "Reported on hook rate and cost per purchase", "Winners go straight into paid"],
-    link: { label: "See Hook OS", href: "/hook-os" },
+    key: "creative",
+    reading: "Creative freshness",
+    service: "Hook OS",
+    line: "New ads tested every week, built from 35,000+ winning ads, before fatigue sets in.",
+    href: "#fix-creative",
+    colour: "#1F1F1F",
+    fill: 0.82,
+  },
+  {
+    key: "repeat",
+    reading: "Repeat rate",
+    service: "Retention",
+    line: "Email, SMS and WhatsApp flows that turn a first order into a second and a third.",
+    href: "#fix-repeat",
+    colour: "#B7B2A7",
+    fill: 0.74,
   },
 ] as const;
 
-const REELS = [
-  { src: "/ads/damensch-reel.mp4", brand: "Damensch", alt: "Damensch reel with Rahul Banerjee" },
-  { src: "/ads/insight-reel.mp4", brand: "Insight", alt: "Insight Cosmetics reel with Arushi Pahwa" },
-];
+// Dial geometry (SVG units). Arcs run left → over the top → right; north is straight up from the centre.
+const CX = 200;
+const CY = 205;
+const RADII = [178, 142, 106];
+const STROKE = 22;
+const arc = (r: number) => `M ${CX - r} ${CY} A ${r} ${r} 0 0 1 ${CX + r} ${CY}`;
+const NEEDLE_START = -78; // degrees from north (pointing west-ish)
 
-/** Splits "₹110L" / "1.20x" / "−31%" into prefix, number and suffix so it can count. */
-function parseFigure(s: string) {
-  const m = s.replace("−", "-").match(/^([^\d-]*)(-?[\d.]+)(.*)$/);
-  if (!m) return null;
-  const decimals = (m[2].split(".")[1] ?? "").length;
-  return { prefix: m[1], value: parseFloat(m[2]), suffix: m[3], decimals };
-}
-const fmt = (n: number, decimals: number) => {
-  const v = n.toFixed(decimals);
-  return v.startsWith("-") ? `−${v.slice(1)}` : v;
-};
+function Dial({ active }: { active: number | null }) {
+  const rootRef = useRef<SVGSVGElement>(null);
 
-/** Counts from the "before" figure up to the "after" figure each time it mounts. */
-function CountUp({ from, to }: { from: string; to: string }) {
-  // 0 = showing "before", 1 = showing "after".
-  const [p, setP] = useState(0);
   useEffect(() => {
-    const instant = prefersReducedMotion();
-    let raf = 0;
-    const t0 = performance.now();
-    const step = (now: number) => {
-      const t = instant ? 1 : Math.min(1, (now - t0) / 1400);
-      setP(t);
-      if (t < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [from, to]);
+    const root = rootRef.current;
+    if (!root || prefersReducedMotion()) return;
+    const { gsap } = getGsap();
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: root, start: "top 85%", end: "center 45%", scrub: 0.6 },
+      });
+      // Pivot set once, up front, so the needle always turns about the hub (setting it only on the "to" side
+      // made the start position rotate about the element's corner and drift off the dial).
+      gsap.set("[data-needle]", { svgOrigin: `${CX} ${CY}`, rotation: NEEDLE_START });
+      tl.to("[data-needle]", { rotation: 0, ease: "none" }, 0);
+      root.querySelectorAll<SVGPathElement>("[data-fill]").forEach((p) => {
+        const target = Number(p.dataset.fill);
+        tl.fromTo(p, { strokeDashoffset: 100 }, { strokeDashoffset: 100 - target * 100, ease: "none" }, 0);
+      });
+    }, root);
+    return () => ctx.revert();
+  }, []);
 
-  const a = parseFigure(from);
-  const b = parseFigure(to);
-  if (!a || !b) return <span className="tabular-nums">{to}</span>;
-  const e = 1 - Math.pow(1 - p, 3);
-  return <span className="tabular-nums">{`${b.prefix}${fmt(a.value + (b.value - a.value) * e, b.decimals)}${b.suffix}`}</span>;
-}
-
-/** Media buying proof: Dermatouch, before → after, counting up. */
-function MediaProof() {
   return (
-    <div className="h-full rounded-panel bg-ng-offwhite text-ng-charcoal p-6 sm:p-8 flex flex-col">
-      <div className="flex items-center justify-between gap-4">
-        <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink">Proof · {MB_FEATURED.period}</span>
-        <Image
-          src={MB_FEATURED.logo.src}
-          alt={MB_FEATURED.client}
-          width={MB_FEATURED.logo.width}
-          height={MB_FEATURED.logo.height}
-          className="h-9 sm:h-11 w-auto brightness-0"
+    <svg ref={rootRef} viewBox="0 -24 400 264" className="w-full max-w-xl mx-auto" role="img" aria-label="NorthGauge dial: spend efficiency, creative freshness and repeat rate, needle pointing north to the hook">
+      {/* North marker: the NorthGauge hook, tinted orange via a CSS mask */}
+      <foreignObject x={CX - 10} y="-22" width="20" height="34">
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            background: "#FF4B00",
+            maskImage: "url(/northgauge-hook.svg)",
+            WebkitMaskImage: "url(/northgauge-hook.svg)",
+            maskSize: "contain",
+            WebkitMaskSize: "contain",
+            maskRepeat: "no-repeat",
+            WebkitMaskRepeat: "no-repeat",
+            maskPosition: "center",
+            WebkitMaskPosition: "center",
+          }}
         />
-      </div>
-      <dl className="mt-6 sm:mt-8 flex-1 flex flex-col justify-center divide-y divide-ng-charcoal/10">
-        {MB_FEATURED.stats.map((s) => (
-          <div key={s.label} className="py-4 first:pt-0 last:pb-0 flex items-end justify-between gap-4">
-            <dt>
-              <span className="block text-xs sm:text-sm font-bold uppercase tracking-[0.14em]">{s.label}</span>
-              <span className="mt-1 block text-sm font-semibold text-ng-muted line-through decoration-ng-orange decoration-2">{s.before}</span>
-            </dt>
-            <dd className="font-display font-extrabold text-4xl sm:text-5xl tracking-tight leading-none text-ng-orange">
-              <CountUp from={s.before} to={s.after} />
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
+      </foreignObject>
 
-/** Hook OS proof: two real reels playing in phone frames. */
-function HookProof() {
-  return (
-    <div className="h-full rounded-panel bg-ng-charcoal text-ng-offwhite p-6 sm:p-8 flex flex-col">
-      <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange">Proof · Made in Hook OS</span>
-      <div className="mt-6 flex-1 flex items-center justify-center gap-4 sm:gap-6">
-        {REELS.map((r, i) => (
-          <figure key={r.src} className={`w-[44%] max-w-[190px] ${i === 1 ? "translate-y-5 rotate-[3deg]" : "-rotate-[3deg]"}`}>
-            <div className="rounded-[1.25rem] bg-ng-offwhite p-[3px] shadow-[0_24px_50px_-18px_rgba(0,0,0,0.8)]">
-              <video
-                className="block w-full aspect-[9/16] object-cover rounded-[1.1rem] bg-ng-charcoal"
-                src={r.src}
-                muted
-                loop
-                autoPlay
-                playsInline
-                preload="metadata"
-                aria-label={r.alt}
-              />
-            </div>
-            <figcaption className="mt-3 text-center text-xs font-bold uppercase tracking-[0.18em]">{r.brand}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
+      {READINGS.map((r, i) => {
+        const dim = active !== null && active !== i;
+        return (
+          <g key={r.key} style={{ opacity: dim ? 0.25 : 1, transition: "opacity 300ms" }}>
+            {/* Track */}
+            <path d={arc(RADII[i])} fill="none" stroke="#1F1F1F" strokeOpacity="0.08" strokeWidth={STROKE} strokeLinecap="round" />
+            {/* Reading */}
+            <path
+              data-fill={r.fill}
+              d={arc(RADII[i])}
+              fill="none"
+              stroke={r.colour}
+              strokeWidth={STROKE}
+              strokeLinecap="round"
+              pathLength={100}
+              strokeDasharray="100 100"
+              strokeDashoffset={100 - r.fill * 100}
+            />
+          </g>
+        );
+      })}
+
+      {/* Needle: one tapered shape from the hub to a rounded tip just inside the outer ring. Rotates about the hub. */}
+      <g data-needle transform={`rotate(0 ${CX} ${CY})`}>
+        <path
+          d={`M ${CX - 6} ${CY} L ${CX - 1.6} ${CY - RADII[0] + 14} Q ${CX} ${CY - RADII[0] + 8} ${CX + 1.6} ${CY - RADII[0] + 14} L ${CX + 6} ${CY} Z`}
+          fill="#1F1F1F"
+        />
+      </g>
+      <circle cx={CX} cy={CY} r="15" fill="#1F1F1F" />
+      <circle cx={CX} cy={CY} r="6" fill="#FF4B00" />
+    </svg>
   );
 }
 
 export default function TwoEngines() {
-  const [active, setActive] = useState(0);
-  const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
-  const e = engines[active];
-  const media = e.key === "media";
-
-  // Arrow keys move between the two options, as a tab list should.
-  const onKey = (ev: React.KeyboardEvent) => {
-    if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
-    ev.preventDefault();
-    const next = active === 0 ? 1 : 0;
-    setActive(next);
-    tabsRef.current[next]?.focus();
-  };
+  const [active, setActive] = useState<number | null>(null);
 
   return (
     <section id="engines" data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
-          eyebrow="Two engines, one team"
+          eyebrow="Why isn't my revenue growing?"
           title={
             <>
-              Start where you&rsquo;re leaking.
+              One of three reasons. Let&rsquo;s find yours.
             </>
           }
           align="center"
-          className="mb-8 sm:mb-10"
+          className="mb-10 sm:mb-14"
         />
 
-        {/* The switch: the visitor picks their leak */}
-        <div role="tablist" aria-label="Pick your leak" onKeyDown={onKey} className="mx-auto max-w-3xl grid grid-cols-2 gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-[1.75rem] bg-ng-cream border border-ng-charcoal/10">
-          {engines.map((opt, i) => {
-            const on = i === active;
-            return (
-              <button
-                key={opt.key}
-                ref={(el) => {
-                  tabsRef.current[i] = el;
-                }}
-                type="button"
-                role="tab"
-                id={`engine-tab-${opt.key}`}
-                aria-selected={on}
-                aria-controls="engine-panel"
-                tabIndex={on ? 0 : -1}
-                onClick={() => setActive(i)}
-                className={`rounded-[1.4rem] px-4 sm:px-6 py-3.5 sm:py-4 text-left transition-colors duration-300 ${
-                  on ? (opt.key === "media" ? "bg-ng-charcoal text-ng-offwhite shadow-tile" : "bg-ng-orange text-ng-offwhite shadow-tile") : "text-ng-charcoal hover:bg-ng-offwhite"
-                }`}
-              >
-                <span className={`block text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] ${on ? "opacity-70" : "text-ng-muted"}`}>
-                  {on ? "Your leak" : "Or is it…"}
-                </span>
-                <span className="mt-1 block font-display font-extrabold text-sm sm:text-xl leading-tight">&ldquo;{opt.leak}&rdquo;</span>
-              </button>
-            );
-          })}
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6">
+            <Dial active={active} />
+          </div>
 
-        {/* The answer: re-mounts on switch so it fades in and the proof replays */}
-        <div
-          id="engine-panel"
-          role="tabpanel"
-          aria-labelledby={`engine-tab-${e.key}`}
-          className={`mt-6 sm:mt-8 rounded-card p-4 sm:p-5 shadow-raised transition-colors duration-500 ${media ? "bg-ng-charcoal text-ng-offwhite" : "bg-ng-orange text-ng-offwhite"}`}
-        >
-          <div key={e.key} className="ng-fade-up grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-            <div className="px-3 sm:px-6 pt-5 pb-4 sm:py-8 flex flex-col">
-              <span className={`text-xs font-bold uppercase tracking-[0.18em] ${media ? "text-ng-orange" : "text-ng-offwhite/80"}`}>{e.tag}</span>
-              <h3 className="mt-3 font-display font-extrabold uppercase text-5xl sm:text-7xl tracking-tight leading-[0.88]">{e.name}</h3>
-              <p className={`mt-5 text-base sm:text-lg font-medium leading-relaxed ${media ? "text-ng-offwhite/75" : "text-ng-offwhite/90"}`}>{e.body}</p>
-              <ul className="mt-6 space-y-3">
-                {e.points.map((p) => (
-                  <li key={p} className="flex items-start gap-3 text-sm sm:text-base font-bold">
-                    <span className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${media ? "bg-ng-orange text-ng-offwhite" : "bg-ng-charcoal text-ng-orange"}`}>
-                      <Check className="w-3 h-3" strokeWidth={3.5} />
-                    </span>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto pt-8">
+          <ul className="lg:col-span-6 space-y-3 sm:space-y-4" onMouseLeave={() => setActive(null)}>
+            {READINGS.map((r, i) => (
+              <li key={r.key}>
                 <SmartLink
-                  href={e.link.href}
-                  className={`inline-flex items-center gap-2 rounded-full pl-6 pr-2 py-2 text-xs font-bold uppercase tracking-wider transition-transform hover:-translate-y-0.5 ${
-                    media ? "bg-ng-orange text-ng-offwhite" : "bg-ng-charcoal text-ng-offwhite"
+                  href={r.href}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  onBlur={() => setActive(null)}
+                  className={`group flex items-start gap-4 rounded-card border p-5 sm:p-6 transition-colors ${
+                    active === i ? "bg-ng-cream border-ng-charcoal/20" : "bg-ng-offwhite border-ng-charcoal/10 hover:bg-ng-cream"
                   }`}
                 >
-                  {e.link.label}
-                  <span className={`w-8 h-8 rounded-full flex items-center justify-center ${media ? "bg-ng-charcoal text-ng-orange" : "bg-ng-orange text-ng-offwhite"}`}>
-                    <ArrowUpRight className="w-4 h-4" />
+                  <span className="mt-1.5 w-3.5 h-3.5 rounded-full shrink-0" style={{ background: r.colour }} aria-hidden="true" />
+                  <span className="flex-1">
+                    <span className="block text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink">
+                      Reading 0{i + 1} · {r.reading}
+                    </span>
+                    <span className="mt-1.5 block font-display font-extrabold uppercase text-2xl sm:text-3xl tracking-tight leading-none">{r.service}</span>
+                    <span className="mt-2 block text-sm sm:text-base font-medium text-ng-charcoal/70 leading-relaxed">{r.line}</span>
+                  </span>
+                  <span className="mt-1 w-9 h-9 shrink-0 rounded-full bg-ng-charcoal text-ng-offwhite flex items-center justify-center transition-transform group-hover:translate-y-0.5">
+                    <ArrowDown className="w-4 h-4" />
                   </span>
                 </SmartLink>
-              </div>
-            </div>
-            <div className="min-h-[340px] sm:min-h-[420px]">{media ? <MediaProof /> : <HookProof />}</div>
-          </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* The three fixes, one per reading, all in the same design */}
+        <div className="mt-16 sm:mt-24">
+          <FixPanels />
         </div>
       </div>
     </section>

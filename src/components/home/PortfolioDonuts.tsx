@@ -106,14 +106,14 @@ export default function PortfolioDonuts() {
           eyebrow="Our portfolio"
           title={
             <>
-              Who we grow, and where they are now.
+              From start to scale.
             </>
           }
           className="mb-12 sm:mb-16"
         />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-          <Donut title="Clients by industry" data={INDUSTRY} colours={INDUSTRY_COLOURS} />
-          <Donut title="Clients by stage with us" data={STAGE} preview={STAGE_PREVIEW} colours={stageColours} />
+          <Donut title="What they sell" data={INDUSTRY} colours={INDUSTRY_COLOURS} />
+          <Donut title="Where they started" data={STAGE} preview={STAGE_PREVIEW} colours={stageColours} />
         </div>
       </div>
     </section>

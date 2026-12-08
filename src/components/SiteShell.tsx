@@ -9,6 +9,7 @@ import ScrollHookMarker from "./ScrollHookMarker";
 import AskAI from "./AskAI";
 import Footer from "./Footer";
 import CookieBanner from "./CookieBanner";
+import CalculatorPopup from "./CalculatorPopup";
 
 const SplashContext = createContext(true);
 
@@ -45,6 +46,7 @@ export default function SiteShell({
               <MobileCTA page={page} /> */}
           <AskAI />
           <Footer page={page} heading={footerHeading} />
+          <CalculatorPopup />
           <CookieBanner />
         </div>
       </SmoothScroll>

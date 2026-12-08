@@ -45,10 +45,11 @@ export const SPEND_BANDS = {
 
 /* ---------- Headline numbers (top bar, hero proof row, stats) ---------- */
 export const STATS = {
-  brandsGrown: "{{48}}",
-  adSpend: { india: "₹{{85}} Cr", global: "${{11}}M" } as Dual,
+  brandsGrown: "80+",
+  /** ₹100 Cr ≈ $12M at about ₹84 to the dollar. */
+  adSpend: { india: "₹100 Cr+", global: "$12M+" } as Dual,
   creativesShipped: "{{6,400}}",
-  agenciesReplaced: "{{31}}",
+  agenciesReplaced: "31",
 };
 
 /* ---------- Hook OS proof ---------- */

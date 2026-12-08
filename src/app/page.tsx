@@ -3,14 +3,13 @@ import { faqLd, JsonLd } from "@/lib/seo";
 import Hero from "@/components/home/Hero";
 import FishingLine from "@/components/FishingLine";
 import LogoRows from "@/components/LogoRows";
+import { IsbBacking, Metrics } from "@/components/home/Proof";
 import VideoTestimonials from "@/components/home/VideoTestimonials";
 import PortfolioDonuts from "@/components/home/PortfolioDonuts";
 import TwoEngines from "@/components/home/TwoEngines";
 import HookOsEdge from "@/components/home/HookOsEdge";
 import ClientWork from "@/components/home/ClientWork";
-import Guarantee from "@/components/Guarantee";
 import FitSection from "@/components/FitSection";
-import Calculator from "@/components/home/Calculator";
 import FitCheck from "@/components/FitCheck";
 import FAQ from "@/components/FAQ";
 import { MAIN_FAQ } from "@/components/faqs";
@@ -33,26 +32,26 @@ export default function Home() {
       }
     >
       <Hero />
-      <FishingLine words={["Measure", "Make", "Scale", "Keep", "One team. One P&L."]} band="#1F1F1F" ink="#FFFDF2" anchor={0.5} />
-      <LogoRows stats />
+      <FishingLine words={["Ads", "Creative", "Retention", "One team", "One P&L", "All pointing north"]} band="#1F1F1F" ink="#FFFDF2" anchor={0.5} />
+      <LogoRows />
+      <Metrics />
+      <IsbBacking />
       {SHOW_SAMPLES && <VideoTestimonials />}
       {SHOW_SAMPLES && <PortfolioDonuts />}
       <TwoEngines />
       <HookOsEdge />
       <ClientWork />
-      <Guarantee />
-      <FitSection />
-      <Calculator />
+      <FitSection tightTop />
       <FitCheck
         source="main"
         calLink={CAL.main}
         eyebrow="Free P&L audit"
         heading={
           <>
-            Find the money before you spend more.
+            Ready to scale? Let&rsquo;s see what&rsquo;s stopping you.
           </>
         }
-        body="A 30-minute working session on your real numbers. You leave with your true break-even and three fixes, even if we never work together."
+        body="A 30-minute working session on your real numbers. Discover where your next stage of growth is hiding, even if we never work together."
         note="Takes 60 seconds. If we are a fit, you get the free P&L audit. Reply within one working day. ISB-backed · You own every account."
       />
       <FAQ items={MAIN_FAQ} />

@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { useRegion, type Region } from "@/lib/region";
+import { useRef, useState, type ReactNode } from "react";
+import type { Region } from "@/lib/region";
 import { track } from "@/lib/track";
-import { FitButton, SectionHead } from "../ui";
+import { FitButton } from "../ui";
 
 const DEFAULTS: Record<Region, { aov: number; cogs: number; ship: number; fee: number; ret: number; spend: number; rev: number; spendChips: number[]; revChips: number[] }> = {
   in: { aov: 1600, cogs: 650, ship: 90, fee: 2, ret: 20, spend: 1000000, rev: 3000000, spendChips: [500000, 1000000, 2000000, 5000000], revChips: [1500000, 3000000, 6000000, 15000000] },
@@ -29,7 +29,23 @@ function fmt(v: number, region: Region) {
 
 type Key = "aov" | "cogs" | "ship" | "fee" | "ret" | "spend" | "rev";
 
-function Calc({ region }: { region: Region }) {
+/**
+ * The break-even calculator. `compact` stacks inputs over the result (for the pop-up). `locked` hides the result
+ * behind `lock` (the contact form) until the visitor unlocks it. `onCta` runs when the result's button is clicked.
+ */
+export function Calc({
+  region,
+  compact = false,
+  locked = false,
+  lock,
+  onCta,
+}: {
+  region: Region;
+  compact?: boolean;
+  locked?: boolean;
+  lock?: ReactNode;
+  onCta?: () => void;
+}) {
   const d = DEFAULTS[region];
   const [v, setV] = useState<Record<Key, string>>({
     aov: String(d.aov),
@@ -164,8 +180,8 @@ function Calc({ region }: { region: Region }) {
   );
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-7 rounded-card bg-ng-offwhite border border-ng-charcoal/10 p-6 sm:p-8 space-y-6">
+    <div className={`grid grid-cols-1 gap-6 ${compact ? "" : "lg:grid-cols-12"}`}>
+      <div className={`rounded-card bg-ng-offwhite border border-ng-charcoal/10 p-6 sm:p-8 space-y-6 ${compact ? "" : "lg:col-span-7"}`}>
         {chips("spend", d.spendChips, "Monthly ad spend")}
         {chips("rev", d.revChips, "Monthly website revenue")}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
@@ -177,7 +193,9 @@ function Calc({ region }: { region: Region }) {
         </div>
       </div>
 
-      <div className="lg:col-span-5 rounded-card bg-ng-charcoal text-ng-offwhite p-6 sm:p-8 flex flex-col" aria-live="polite">
+      <div className={`relative overflow-hidden rounded-card bg-ng-charcoal text-ng-offwhite p-6 sm:p-8 flex flex-col ${compact ? "" : "lg:col-span-5"} ${locked ? "min-h-[480px]" : ""}`} aria-live="polite">
+        {locked && <div className="absolute inset-0 z-10 bg-ng-charcoal/70 backdrop-blur-md flex items-center justify-center p-5 sm:p-8">{lock}</div>}
+        <div aria-hidden={locked || undefined} className={`flex flex-col flex-1 ${locked ? "select-none" : ""}`}>
         <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-offwhite/65">Actual profit from your current ads</span>
         <output className={`mt-3 font-display font-extrabold text-6xl sm:text-7xl tracking-tight leading-none tabular-nums ${invalid ? "text-ng-offwhite/40" : bad ? "text-ng-loss" : "text-ng-orange"}`}>
           {invalid ? "—" : fmt(profit, region)}
@@ -196,32 +214,10 @@ function Calc({ region }: { region: Region }) {
         </dl>
         {verdict && <p className="mt-5 text-base font-bold leading-snug">{verdict}</p>}
         <div className="mt-auto pt-6">
-          <FitButton tone="orange" where="calculator" />
+          <FitButton tone="orange" where="calculator" onClick={onCta} />
+        </div>
         </div>
       </div>
     </div>
-  );
-}
-
-export default function Calculator() {
-  const region = useRegion();
-  // No top padding: it follows the fit section on the same off-white, whose bottom padding already makes the gap.
-  return (
-    <section id="calculator" data-marker className="relative bg-ng-offwhite pt-0 pb-24 sm:pb-32">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        <SectionHead
-          eyebrow="Free tool"
-          title={
-            <>
-              Are your ads actually making money?
-            </>
-          }
-          body="Put in one hero product and your real monthly numbers. You get your break-even ROAS, your ROAS now, and what your ads leave in the bank each month."
-          className="mb-12 sm:mb-14"
-        />
-        {/* Chips and defaults reset when the region changes */}
-        <Calc key={region} region={region} />
-      </div>
-    </section>
   );
 }
