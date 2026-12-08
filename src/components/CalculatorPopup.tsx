@@ -104,7 +104,7 @@ export default function CalculatorPopup() {
         {step === "offer" ? (
           <div className="grid grid-cols-1 sm:grid-cols-2">
             {/* Proof: who we've grown */}
-            <div className="bg-ng-cream p-6 sm:p-8 grid grid-cols-2 gap-3 content-center order-2 sm:order-1">
+            <div className="bg-ng-orange p-6 sm:p-8 grid grid-cols-2 gap-3 content-center order-2 sm:order-1">
               {logos.map((l) => (
                 <div key={l.name} className="h-16 sm:h-20 rounded-2xl bg-ng-offwhite flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
