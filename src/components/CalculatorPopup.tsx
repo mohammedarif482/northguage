@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { Lock, X } from "lucide-react";
 import { LOGOS, SPEND_BANDS } from "@/lib/content";
 import { useModal } from "@/lib/useModal";
-import { useRegion } from "@/lib/region";
 import { track } from "@/lib/track";
 import { Calc } from "./home/Calculator";
 
@@ -34,7 +33,6 @@ function writeStore(v: { closedAt?: number; submitted?: boolean }) {
 }
 
 export default function CalculatorPopup() {
-  const region = useRegion();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<"offer" | "calc">("offer");
@@ -143,13 +141,10 @@ export default function CalculatorPopup() {
             </h2>
             <p className="mt-2 mb-5 text-sm font-medium text-ng-charcoal/70">One hero product, your real monthly numbers.</p>
             <Calc
-              key={region}
-              region={region}
               compact
               locked={!unlocked}
               lock={
                 <LeadForm
-                  region={region}
                   page={pathname}
                   onDone={() => {
                     setUnlocked(true);
@@ -167,8 +162,8 @@ export default function CalculatorPopup() {
   );
 }
 
-function LeadForm({ region, page, onDone }: { region: "in" | "gl"; page: string; onDone: () => void }) {
-  const bands = region === "in" ? SPEND_BANDS.india.quiz : SPEND_BANDS.global.quiz;
+function LeadForm({ page, onDone }: { page: string; onDone: () => void }) {
+  const bands = SPEND_BANDS.quiz;
   const [whatsapp, setWhatsapp] = useState("");
   const [band, setBand] = useState("");
   const [busy, setBusy] = useState(false);
@@ -186,7 +181,7 @@ function LeadForm({ region, page, onDone }: { region: "in" | "gl"; page: string;
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ whatsapp, spendBand: band, region, page, company }),
+        body: JSON.stringify({ whatsapp, spendBand: band, page, company }),
       });
       const data = (await res.json()) as { ok?: boolean; error?: string; stored?: boolean };
       if (!res.ok || !data.ok) {
@@ -194,7 +189,7 @@ function LeadForm({ region, page, onDone }: { region: "in" | "gl"; page: string;
         setBusy(false);
         return;
       }
-      track("calc_popup_lead", { band, region, stored: !!data.stored });
+      track("calc_popup_lead", { band, stored: !!data.stored });
       onDone();
     } catch {
       setError("Something went wrong. Try again.");
@@ -214,7 +209,7 @@ function LeadForm({ region, page, onDone }: { region: "in" | "gl"; page: string;
           type="tel"
           inputMode="tel"
           autoComplete="tel"
-          placeholder={region === "in" ? "+91 98765 43210" : "+1 555 123 4567"}
+          placeholder="+91 98765 43210"
           value={whatsapp}
           onChange={(e) => setWhatsapp(e.target.value)}
           className="w-full px-4 py-3 rounded-lg border border-ng-charcoal/20 bg-white text-sm font-semibold focus:border-ng-orange"

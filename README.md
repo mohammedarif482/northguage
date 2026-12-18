@@ -25,8 +25,8 @@ A single-page website built strictly in accordance with the **Northgauge Single-
 
 1. **Sticky Header (`#top`)**: Adaptive header that shrinks upon scroll; includes wordmark SVG, desktop navigation, mobile drawer, and sticky "Book a call" CTA.
 2. **Hero (`#top`)**: Full-screen cream layout with eyebrow (`CREATIVE-LED GROWTH AGENCY`), primary headline, dual action buttons, and large swaying Northgauge hook graphic with floating curiosity cards.
-3. **Logo Strip**: Seamless infinite marquee ticker of client brands across the UK, US, UAE, and Australia.
-4. **Proof Numbers**: Four counters (`45+ Brands Grown`, `4.8x Average ROAS`, `$18M+ Managed Ad Spend`, `62% Repeat Revenue`) that dynamically count up when scrolled into view.
+3. **Logo Strip**: Seamless infinite marquee ticker of client brands in India.
+4. **Proof Numbers**: Four counters (`45+ Brands Grown`, `4.8x Average ROAS`, `₹100 Cr+ Managed Ad Spend`, `62% Repeat Revenue`) that dynamically count up when scrolled into view.
 5. **The Problem**: Centered editorial manifesto addressing agency fragmentation, culminating in the brand punchline: *"Northgauge puts all three on one line."*
 6. **Hook. Reel. Keep. Spine (`#services`)**: Three structural service columns joined by a continuous orange fishing line ending in the hook icon, linking to deep-dive panels.
 7. **Service Panels (`#hook`, `#reel`, `#keep`)**:
@@ -38,7 +38,7 @@ A single-page website built strictly in accordance with the **Northgauge Single-
 9. **Why Northgauge (`#why-us`)**: 2×2 grid of brand pillars with custom icons (*Curiosity first*, *Creative that's measured*, *One team full funnel*, *Senior people on your account*).
 10. **Testimonials**: Interactive founder slider with verified client quotes and tangible outcome metrics.
 11. **FAQ (`#faq`)**: Accordion resolving client qualification, scoping, pricing, time zones, and turnaround times.
-12. **Book an Audit + Footer (`#audit`)**: High-impact full-width Northgauge Orange block with 3 clear steps, dual-mode intake form / live calendar scheduler, UK/EU GDPR cookie consent banner, and footer.
+12. **Book an Audit + Footer (`#audit`)**: High-impact full-width Northgauge Orange block with 3 clear steps, "Book a call" button to the Google Calendar appointment page, cookie consent banner, and footer.
 13. **Delight & Polish**: Scroll-progress hook gliding along the right viewport edge, animated counters, swaying hook physics, and responsive design.
 
 ---

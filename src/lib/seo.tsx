@@ -38,7 +38,7 @@ export const organizationLd = {
   email: CONTACT_EMAIL,
   foundingDate: "2022",
   address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
-  areaServed: ["India", "United States", "United Kingdom", "United Arab Emirates", "Saudi Arabia", "Australia"],
+  areaServed: ["India"],
   ...(Object.values(SOCIAL).some(Boolean) ? { sameAs: Object.values(SOCIAL).filter(Boolean) } : {}),
   knowsAbout: ["Performance marketing", "Media buying", "Meta ads", "Creative strategy", "Retention marketing", "D2C growth"],
 };

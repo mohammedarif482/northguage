@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { MAIN_CASES } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import SwipeHint from "../SwipeHint";
-import { D, Fill, SectionHead } from "../ui";
+import { Fill, SectionHead } from "../ui";
 
 const stickers = ["bg-ng-orange text-ng-offwhite shadow-none", "bg-ng-sun text-ng-charcoal shadow-none", "bg-ng-lilac text-ng-charcoal shadow-none"];
 
@@ -59,7 +59,7 @@ export default function ProofCases() {
                   <div key={k} className="flex items-baseline justify-between gap-4 py-3">
                     <dt className="text-sm font-semibold text-ng-charcoal/70">{k}</dt>
                     <dd className="font-display font-extrabold text-2xl text-ng-orange tabular-nums">
-                      <D v={v} />
+                      <Fill text={v} />
                     </dd>
                   </div>
                 ))}

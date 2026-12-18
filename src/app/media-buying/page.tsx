@@ -13,8 +13,8 @@ import FitCheck from "@/components/FitCheck";
 import FAQ from "@/components/FAQ";
 import FishingLine from "@/components/FishingLine";
 import { MB_FAQ } from "@/components/faqs";
-import { Hi, R } from "@/components/ui";
-import { CAL, MB_CASE_IMAGES, SHOW_SAMPLES, SPEND_BANDS } from "@/lib/content";
+import { Hi } from "@/components/ui";
+import { MB_CASE_IMAGES, SHOW_SAMPLES, SPEND_BANDS } from "@/lib/content";
 
 const MB_DESCRIPTION =
   "Meta-first media buying for D2C brands, judged on contribution margin from kept orders. Flat fee, zero markup on spend, and you own the ad accounts.";
@@ -43,8 +43,8 @@ export default function MediaBuyingPage() {
         lines={[{ text: "Buy media by margin." }, { text: "Not by ROAS.", ink: "charcoal" }]}
         body={
           <>
-            For D2C brands spending <R india={SPEND_BANDS.india.fitFrom} global={SPEND_BANDS.global.fitFrom} /> a month whose ROAS drops every time they push spend.
-            Meta leads, the other channels follow, and every rupee and dollar is judged on contribution margin from kept orders.
+            For D2C brands spending {SPEND_BANDS.fitFrom} a month whose ROAS drops every time they push spend.
+            Meta leads, the other channels follow, and every rupee is judged on contribution margin from kept orders.
           </>
         }
         extra={SHOW_SAMPLES ? <FeaturedCase /> : undefined}
@@ -54,7 +54,6 @@ export default function MediaBuyingPage() {
           "You own the ad accounts",
           "Flat fee, zero markup",
           "30-day exit after 90 days",
-          { text: "Senior lead on your working hours", only: "global" },
         ]}
       />
       <FishingLine words={["Bought by margin", "Kept orders only", "Meta first", "One P&L"]} band="#1F1F1F" ink="#FFFDF2" anchor={0.5} />
@@ -66,7 +65,6 @@ export default function MediaBuyingPage() {
       <FitSection tightTop />
       <FitCheck
         source="media-buying"
-        calLink={CAL.mediaBuying}
         eyebrow="Free ad account audit"
         heading={
           <>

@@ -7,15 +7,11 @@ export const MAIN_FAQ: FaqItem[] = [
   },
   {
     q: "Who do you work with?",
-    a: "D2C brands in India, the US, UK, Middle East and Australia, mainly in beauty and personal care, health and nutrition, and fashion. Abroad that means $50k or more a month on ads; in India, ₹8 lakh or more. Below that, our work is too large a share of your spend to make sense.",
+    a: "D2C brands in India, mainly in beauty and personal care, health and nutrition, and fashion, spending ₹8 lakh or more a month on ads. Below that, our work is too large a share of your spend to make sense.",
   },
   {
     q: "Who backs NorthGauge?",
     a: "We’ve run D2C growth since 2022, and in 2026 went through ISB’s I-Venture Immersive programme. We are backed and funded by the Indian School of Business, which means our numbers, our operations and our team are reviewed by people who invest for a living.",
-  },
-  {
-    q: "You are based in Mumbai. How does that work for brands abroad?",
-    a: "Your Growth Lead is senior, named in the contract and on calls in your working hours. You get the same terms as every client: your accounts, a written creative count, a monthly P&L and a 30-day exit after 90 days.",
   },
   {
     q: "Do you guarantee ROAS?",
@@ -61,10 +57,6 @@ export const MB_FAQ: FaqItem[] = [
     a: "Buying without fresh creative fails by month two. If your team already ships the volume, we build the testing plan and briefs around their work.",
   },
   {
-    q: "Do you buy media for brands outside India?",
-    a: "Yes. We run Meta, Google and TikTok for D2C brands in the US, UK, Middle East and Australia, billed in USD, with a senior Growth Lead on calls in your working hours.",
-  },
-  {
     q: "How fast will we see a difference?",
     a: "The attribution gap and break-even numbers come out of the audit, so you see those before you sign. Foundation work lands in the first two weeks. A fair read on scaling takes about 90 days.",
   },
@@ -90,10 +82,6 @@ export const HOOK_FAQ: FaqItem[] = [
   {
     q: "Can we use Hook OS with our own media buyer?",
     a: "Yes. Hook OS runs alongside your buyer, and we work from their data so the loop still closes. Scope is set after the teardown.",
-  },
-  {
-    q: "Do you make content for brands outside India?",
-    a: "Yes. We brief creators in your market, so accents, settings and references feel local, and we run the weekly loop on your working hours. Creator fees are billed at cost.",
   },
   {
     q: "Who appears in the videos?",

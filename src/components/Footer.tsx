@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { SOCIAL, SHOW_SAMPLES } from "@/lib/content";
-import { FitButton, R, SmartLink } from "./ui";
+import { FitButton, SmartLink } from "./ui";
 import { bookHref, type PageKey } from "./Header";
 
 interface FooterProps {
@@ -96,9 +96,7 @@ export default function Footer({ page, heading }: FooterProps) {
         {/* Legal line */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mt-14 sm:mt-16 pt-6 border-t border-ng-offwhite/10 text-xs font-bold text-ng-offwhite/60">
           <p className="max-w-3xl lg:max-w-xl leading-relaxed">
-            © 2026 NorthGauge · Est. 2022 · Mumbai · Working with D2C brands in India, the US, UK, Middle East and
-            Australia.{" "}
-            <R india="Fees exclude 18% GST." global="International fees are billed in USD." />
+            © 2026 NorthGauge · Est. 2022 · Mumbai · Working with D2C brands across India. Fees exclude 18% GST.
           </p>
           <div className="flex items-center gap-5 shrink-0">
             <SmartLink href="/privacy" className="py-3.5 hover:text-ng-orange transition-colors">

@@ -278,14 +278,6 @@ html:not([data-motion="reduce"]) [data-hero-anim] {
   opacity: 0;
 }
 
-/* ---------- v2: region switch ----------
- * <html class="global"> = Global $ (default). No class = India ₹.
- * Both variants are rendered; CSS shows one. Set before paint by the head script. */
-html.global .r-inr,
-html:not(.global) .r-usd {
-  display: none !important;
-}
-
 /* Content slot still waiting for real data (see src/lib/content.ts) */
 .ng-slot {
   border-bottom: 1.5px dashed currentColor;

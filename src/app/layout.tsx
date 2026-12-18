@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Bricolage_Grotesque, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
-import { REGION_SCRIPT } from "@/lib/region-script";
 import { SHOW_SAMPLES } from "@/lib/content";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 
@@ -70,12 +69,8 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`global ${jakarta.variable} ${bricolage.variable} ${instrumentSerif.variable} scroll-smooth`}
+      className={`${jakarta.variable} ${bricolage.variable} ${instrumentSerif.variable} scroll-smooth`}
     >
-      <head>
-        {/* Region before first paint: Global $ by default, India ₹ via #india or the saved choice. */}
-        <script dangerouslySetInnerHTML={{ __html: REGION_SCRIPT }} />
-      </head>
       <body className="min-h-screen bg-ng-offwhite text-ng-charcoal font-sans antialiased selection:bg-ng-orange selection:text-white">
         <script
           // Runs before paint so returning visitors never see the splash flash.

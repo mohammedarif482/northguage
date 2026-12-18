@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { MB_AUDIT_CASES, SHOW_SAMPLES } from "@/lib/content";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import SwipeHint from "../SwipeHint";
-import { D, R, SectionHead, Watermark } from "../ui";
+import { Fill, SectionHead, Watermark } from "../ui";
 
 /* ---------------- What we find in the audit ---------------- */
 
@@ -18,12 +18,7 @@ const findings = [
   {
     n: "02",
     title: "It counts placed orders",
-    body: (
-      <>
-        <R india="RTO and returns" global="Returns and cancellations" /> never reach the ad dashboard. The ads get credit for sales you never got
-        paid for.
-      </>
-    ),
+    body: "RTO and returns never reach the ad dashboard. The ads get credit for sales you never got paid for.",
     seen: MB_AUDIT_CASES.placedOrders,
   },
   {
@@ -98,7 +93,7 @@ export function AuditFindings() {
                   />
                 </p>
                 <p className="mt-2 text-sm font-bold">
-                  <D v={f.seen.text} />
+                  <Fill text={f.seen.text} />
                 </p>
               </div>
               )}

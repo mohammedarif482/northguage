@@ -1,29 +1,19 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
-import type { Region } from "@/lib/region";
 import { track } from "@/lib/track";
 import { FitButton } from "../ui";
 
-const DEFAULTS: Record<Region, { aov: number; cogs: number; ship: number; fee: number; ret: number; spend: number; rev: number; spendChips: number[]; revChips: number[] }> = {
-  in: { aov: 1600, cogs: 650, ship: 90, fee: 2, ret: 20, spend: 1000000, rev: 3000000, spendChips: [500000, 1000000, 2000000, 5000000], revChips: [1500000, 3000000, 6000000, 15000000] },
-  gl: { aov: 60, cogs: 15, ship: 7, fee: 3, ret: 8, spend: 100000, rev: 300000, spendChips: [50000, 100000, 250000, 500000], revChips: [150000, 300000, 750000, 1500000] },
-};
+const DEFAULTS = { aov: 1600, cogs: 650, ship: 90, fee: 2, ret: 20, spend: 1000000, rev: 3000000, spendChips: [500000, 1000000, 2000000, 5000000], revChips: [1500000, 3000000, 6000000, 15000000] };
 
-function fmt(v: number, region: Region) {
+function fmt(v: number) {
   const neg = v < 0;
   v = Math.abs(v);
   let s: string;
   const trim = (n: number, d: number) => n.toFixed(d).replace(/\.?0+$/, "");
-  if (region === "in") {
-    if (v >= 1e7) s = `₹${trim(v / 1e7, 2)} Cr`;
-    else if (v >= 1e5) s = `₹${trim(v / 1e5, 2)} L`;
-    else s = `₹${Math.round(v).toLocaleString("en-IN")}`;
-  } else {
-    if (v >= 1e6) s = `$${trim(v / 1e6, 2)}M`;
-    else if (v >= 1e4) s = `$${trim(v / 1e3, 1)}k`;
-    else s = `$${Math.round(v).toLocaleString("en-US")}`;
-  }
+  if (v >= 1e7) s = `₹${trim(v / 1e7, 2)} Cr`;
+  else if (v >= 1e5) s = `₹${trim(v / 1e5, 2)} L`;
+  else s = `₹${Math.round(v).toLocaleString("en-IN")}`;
   return (neg ? "−" : "") + s;
 }
 
@@ -34,19 +24,17 @@ type Key = "aov" | "cogs" | "ship" | "fee" | "ret" | "spend" | "rev";
  * behind `lock` (the contact form) until the visitor unlocks it. `onCta` runs when the result's button is clicked.
  */
 export function Calc({
-  region,
   compact = false,
   locked = false,
   lock,
   onCta,
 }: {
-  region: Region;
   compact?: boolean;
   locked?: boolean;
   lock?: ReactNode;
   onCta?: () => void;
 }) {
-  const d = DEFAULTS[region];
+  const d = DEFAULTS;
   const [v, setV] = useState<Record<Key, string>>({
     aov: String(d.aov),
     cogs: String(d.cogs),
@@ -73,7 +61,7 @@ export function Calc({
     setV((p) => ({ ...p, [k]: val }));
     if (!tracked.current) {
       tracked.current = true;
-      track("calculator_used", { region });
+      track("calculator_used");
     }
   };
 
@@ -90,7 +78,6 @@ export function Calc({
   const now = spend > 0 ? rev / spend : 0;
   const profit = rev * mPct - spend;
   const bad = profit < 0;
-  const cur = region === "gl" ? "$" : "₹";
 
   // Shown only when the numbers can't be read; a normal result speaks for itself.
   let verdict = "";
@@ -107,14 +94,14 @@ export function Calc({
   /** Number input with a currency prefix or % suffix, and an inline error. */
   const numInput = (k: Key, label: string, opts: { unit: "money" | "pct"; ariaLabel?: string; hint?: string }) => {
     const err = errorOf(k);
-    const errId = `calc-${region}-${k}-err`;
-    const hintId = `calc-${region}-${k}-hint`;
+    const errId = `calc-${k}-err`;
+    const hintId = `calc-${k}-hint`;
     return (
       <>
         <span className="relative block">
           {opts.unit === "money" && (
             <span aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-ng-charcoal/55">
-              {cur}
+              ₹
             </span>
           )}
           <input
@@ -171,7 +158,7 @@ export function Calc({
               n(k) === c ? "bg-ng-charcoal text-ng-offwhite border-ng-charcoal" : "bg-white border-ng-charcoal/15 hover:border-ng-charcoal/35"
             }`}
           >
-            {fmt(c, region)}
+            {fmt(c)}
           </button>
         ))}
       </div>
@@ -189,7 +176,7 @@ export function Calc({
           {field("cogs", "Product cost per order", "money", "Per order")}
           {field("ship", "Shipping per order", "money", "Per order")}
           {field("fee", "Payment fees", "pct", "Of order value")}
-          {field("ret", region === "in" ? "Returns + RTO" : "Returns", "pct", "Of orders")}
+          {field("ret", "Returns + RTO", "pct", "Of orders")}
         </div>
       </div>
 
@@ -198,7 +185,7 @@ export function Calc({
         <div aria-hidden={locked || undefined} className={`flex flex-col flex-1 ${locked ? "select-none" : ""}`}>
         <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-offwhite/65">Actual profit from your current ads</span>
         <output className={`mt-3 font-display font-extrabold text-6xl sm:text-7xl tracking-tight leading-none tabular-nums ${invalid ? "text-ng-offwhite/40" : bad ? "text-ng-loss" : "text-ng-orange"}`}>
-          {invalid ? "—" : fmt(profit, region)}
+          {invalid ? "—" : fmt(profit)}
         </output>
         <dl className="mt-8 grid grid-cols-3 gap-3 border-y border-ng-offwhite/12 py-5">
           {[

@@ -1,9 +1,9 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
-import { Hi, R, SectionHead, Watermark } from "../ui";
+import type { CSSProperties } from "react";
+import { Hi, SectionHead, Watermark } from "../ui";
 
-type Leak = { n: string; quote: ReactNode; what: string; answer: ReactNode };
+type Leak = { n: string; quote: string; what: string; answer: string };
 
 const BANDS: { band: string; leaks: Leak[] }[] = [
   {
@@ -17,7 +17,7 @@ const BANDS: { band: string; leaks: Leak[] }[] = [
       },
       {
         n: "02",
-        quote: <R india="“Every fourth COD order comes back.”" global="“Returns eat the month.”" />,
+        quote: "“Every fourth COD order comes back.”",
         what: "RTO and returns never reach the ad dashboard, so the ads get credit for sales that cost you double shipping.",
         answer: "We report kept orders only, and push prepaid where COD returns run high.",
       },
@@ -65,11 +65,7 @@ const BANDS: { band: string; leaks: Leak[] }[] = [
         n: "08",
         quote: "“They buy once and vanish.”",
         what: "Nobody owns the second order. COD buyers repeat least, and no flow catches them.",
-        answer: (
-          <>
-            <R india="Email and WhatsApp" global="Email, SMS and WhatsApp" /> flows from day one of retention work.
-          </>
-        ),
+        answer: "Email and WhatsApp flows from day one of retention work.",
       },
     ],
   },
@@ -156,16 +152,13 @@ export default function TenLeaks() {
               title={
                 <>
                   Ten ways a{" "}
-                  <Hi>
-                    <R india="₹10 lakh" global="$100k" />
-                  </Hi>{" "}
-                  ad budget leaks.
+                  <Hi>₹10 lakh</Hi> ad budget leaks.
                 </>
               }
             />
           </div>
           <p className="lg:col-span-5 text-sm sm:text-base font-medium leading-relaxed text-ng-offwhite/70">
-            Since 2022 we&rsquo;ve been inside D2C ad accounts across India and abroad, and the same ten leaks show up
+            Since 2022 we&rsquo;ve been inside D2C ad accounts across India, and the same ten leaks show up
             every time. Ask founders what blocks growth and the top answer isn&rsquo;t funding or product. It&rsquo;s
             rising CAC and ROAS that won&rsquo;t hold. Here is what&rsquo;s behind it, and what we put in writing to close
             each one.

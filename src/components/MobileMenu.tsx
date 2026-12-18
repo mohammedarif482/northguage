@@ -6,7 +6,6 @@ import { useModal } from "@/lib/useModal";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { bookHref, navLinks, type PageKey } from "./Header";
-import RegionSwitch from "./RegionSwitch";
 import { FitButton, SmartLink } from "./ui";
 
 interface MobileMenuProps {
@@ -91,10 +90,6 @@ export default function MobileMenu({ page, open, onClose }: MobileMenuProps) {
             </li>
           ))}
         </ul>
-        <div data-menu-link className="mt-8 flex items-center gap-4">
-          <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/60">Market</span>
-          <RegionSwitch className="inline-flex" />
-        </div>
       </nav>
 
       <div data-menu-foot className="px-6 pb-[calc(env(safe-area-inset-bottom,0px)+24px)] pt-6 space-y-4">

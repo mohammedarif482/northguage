@@ -21,11 +21,11 @@ export function GET() {
 
 Last updated: ${PAGE_UPDATED["/"]}
 
-${SITE_NAME} is a performance, creative and retention team for D2C brands, run as one P&L. Founded in 2022, based in Mumbai, working with brands in India, the US, UK, Middle East and Australia. Backed and funded by the Indian School of Business (ISB) through its I-Venture Immersive programme.
+${SITE_NAME} is a performance, creative and retention team for D2C brands, run as one P&L. Founded in 2022, based in Mumbai, working with brands across India. Backed and funded by the Indian School of Business (ISB) through its I-Venture Immersive programme.
 
 Key terms for every client: you own every ad account and asset; a named Growth Lead in the contract; a flat fee with zero markup on ad spend; a creative count written into the contract (shortfall credited against the next invoice); a 90-day start, then a 30-day exit with no exit fee. ROAS is not guaranteed; work is judged on contribution margin from kept orders.
 
-Fit: D2C brands in beauty and personal care, health and nutrition, or fashion, spending $50k+ a month on ads (₹8 lakh+ in India), willing to share order, margin and returns data.
+Fit: D2C brands in beauty and personal care, health and nutrition, or fashion, spending ₹8 lakh+ a month on ads, willing to share order, margin and returns data.
 
 ## Pages
 

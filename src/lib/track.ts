@@ -9,8 +9,8 @@ type AnalyticsWindow = Window & {
 };
 
 /**
- * Analytics events from the build spec: fit_check_submit, leak_test_complete, calculator_used,
- * region_switch, video_play, cta_click. Forwards to whichever tool is loaded (GA4 dataLayer,
+ * Analytics events from the build spec: leak_test_complete, calculator_used,
+ * video_play, cta_click. Forwards to whichever tool is loaded (GA4 dataLayer,
  * PostHog or Plausible); a no-op until one is added.
  */
 export function track(event: string, props?: Props) {

@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { heroEntrance } from "@/lib/hero";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import { HERO_ADS, SPEND_BANDS } from "@/lib/content";
+import { HERO_ADS } from "@/lib/content";
 import { useSplashDone } from "../SiteShell";
 import AdLightbox from "../AdLightbox";
 import Media from "../Media";
-import { FitButton, Polaroid, R, SmartLink } from "../ui";
+import { FitButton, Polaroid, SmartLink } from "../ui";
 
 /** Service stickers tucked against the headline lines, as in v1. `rot` is the resting tilt in degrees. */
 const pills = [
@@ -143,7 +143,7 @@ export default function Hero() {
 
       <div className="max-w-7xl mx-auto px-6 sm:px-10 w-full relative z-10 text-center flex flex-col items-center">
         <p data-hero-anim data-hero-fade className="font-serif italic text-xl sm:text-2xl text-ng-charcoal/80 leading-tight mb-4 sm:mb-6">
-          Built for D2C brands spending <R india="₹8L+" global={SPEND_BANDS.global.fitFrom} /> a month on ads
+          Built for D2C brands spending ₹8L+ a month on ads
         </p>
 
         <div className="relative inline-block max-w-full">

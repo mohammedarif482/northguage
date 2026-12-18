@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { heroEntrance } from "@/lib/hero";
-import { FitButton, GhostButton, Ticks, type Tick } from "./ui";
+import { FitButton, GhostButton, Ticks } from "./ui";
 
 /** Hero for the Media Buying and Hook OS pages, in the same visual language as the main hero. */
 export default function PageHero({
@@ -18,7 +18,7 @@ export default function PageHero({
   body: ReactNode;
   extra?: ReactNode;
   secondary: { href: string; label: string };
-  ticks: Tick[];
+  ticks: string[];
 }) {
   const rootRef = useRef<HTMLElement>(null);
   useEffect(() => (rootRef.current ? heroEntrance(rootRef.current) : undefined), []);

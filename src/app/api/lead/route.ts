@@ -1,6 +1,6 @@
 /**
- * Lead capture. Forwards each lead as JSON to LEAD_WEBHOOK_URL (a Google Apps Script web app, Zapier, Make,
- * a Slack incoming webhook…). Two sources:
+ * Lead capture. Forwards each lead as JSON to SHEET_WEBHOOK_URL, the Google Apps Script web app that appends a
+ * row to the client's Google Sheet (script and setup: docs/google-sheet-webhook.gs). Two sources:
  *  - calculator_popup: { whatsapp, spendBand }. Calculator inputs are never sent (the privacy policy says they
  *    stay in the browser).
  *  - fit_quiz: { email, zone, score, answers }.
@@ -19,7 +19,6 @@ export async function POST(request: Request) {
   const str = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
   const source = body.source === "fit_quiz" ? "fit_quiz" : "calculator_popup";
   const page = str(body.page, 120);
-  const region = body.region === "in" ? "in" : body.region === "gl" ? "gl" : undefined;
 
   let lead: Record<string, unknown>;
   if (source === "fit_quiz") {
@@ -37,10 +36,10 @@ export async function POST(request: Request) {
     if (digits.length < 8 || digits.length > 15) {
       return Response.json({ ok: false, error: "Enter a valid WhatsApp number" }, { status: 422 });
     }
-    lead = { source, whatsapp, spendBand: str(body.spendBand, 60), region, page };
+    lead = { source, whatsapp, spendBand: str(body.spendBand, 60), page };
   }
 
-  const url = process.env.LEAD_WEBHOOK_URL;
+  const url = process.env.SHEET_WEBHOOK_URL;
   if (!url) {
     // Not wired up yet: don't block the visitor.
     return Response.json({ ok: true, stored: false });
@@ -51,8 +50,13 @@ export async function POST(request: Request) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...lead, at: new Date().toISOString() }),
     });
-    return Response.json({ ok: true, stored: res.ok });
-  } catch {
+    // Apps Script answers 200 with an HTML page when it fails, so only its own { ok: true } counts as stored.
+    const reply = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+    const stored = res.ok && reply?.ok === true;
+    if (!stored) console.error(`Lead not saved to the sheet (${source}): webhook answered ${res.status} without ok: true`);
+    return Response.json({ ok: true, stored });
+  } catch (e) {
+    console.error(`Lead not saved to the sheet (${source}): ${e instanceof Error ? e.message : "request failed"}`);
     return Response.json({ ok: true, stored: false });
   }
 }

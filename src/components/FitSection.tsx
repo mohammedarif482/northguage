@@ -3,22 +3,21 @@
 import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import { Mail, X } from "lucide-react";
-import { useRegion } from "@/lib/region";
 import { useModal } from "@/lib/useModal";
 import { track } from "@/lib/track";
+import { BOOK_CALL_HREF } from "@/lib/content";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { Fill, FitButton, Hi, SectionHead, SmartLink } from "./ui";
 
 /* ---------- The fit quiz: four questions, each swings the needle by 25, 12 or 0 ---------- */
 
-type Region = "in" | "gl";
 type Option = { label: string; points: 25 | 12 | 0 };
-type Question = { q: string; options: (r: Region) => Option[] };
+type Question = { q: string; options: Option[] };
 
 const QUESTIONS: Question[] = [
   {
     q: "What do you sell?",
-    options: () => [
+    options: [
       { label: "A D2C brand on my own site", points: 25 },
       { label: "Marketplaces only", points: 12 },
       { label: "Not launched yet", points: 0 },
@@ -26,22 +25,15 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "Monthly ad spend?",
-    options: (r) =>
-      r === "in"
-        ? [
-            { label: "₹8L+", points: 25 },
-            { label: "₹4L to ₹8L", points: 12 },
-            { label: "Under ₹4L", points: 0 },
-          ]
-        : [
-            { label: "$50k+", points: 25 },
-            { label: "$25k to $50k", points: 12 },
-            { label: "Under $25k", points: 0 },
-          ],
+    options: [
+      { label: "₹8L+", points: 25 },
+      { label: "₹4L to ₹8L", points: 12 },
+      { label: "Under ₹4L", points: 0 },
+    ],
   },
   {
     q: "Will you share orders, margins and returns?",
-    options: () => [
+    options: [
       { label: "Yes", points: 25 },
       { label: "Not sure yet", points: 12 },
       { label: "No", points: 0 },
@@ -49,7 +41,7 @@ const QUESTIONS: Question[] = [
   },
   {
     q: "How do you judge marketing?",
-    options: () => [
+    options: [
       { label: "Sales and profit", points: 25 },
       { label: "Both", points: 12 },
       { label: "Reach and followers", points: 0 },
@@ -140,14 +132,13 @@ function MiniGauge({ points }: { points: number | null }) {
 
 /* ---------- Results ---------- */
 
-function Result({ zone, region }: { zone: ZoneKey; region: Region }) {
-  const under = region === "in" ? "₹8L" : "$50k";
+function Result({ zone }: { zone: ZoneKey }) {
   const res = {
-    fit: { head: "You're in the orange.", line: "Let's find out what's holding your revenue back.", cta: "Get my free P&L audit", href: "#audit", tone: "bg-ng-orange text-ng-offwhite" },
-    close: { head: "You're close.", line: "Book a call and we'll tell you honestly if now is the right time.", cta: "Book a 20-minute call", href: "#audit", tone: "bg-ng-charcoal text-ng-offwhite" },
+    fit: { head: "You're in the orange.", line: "Let's find out what's holding your revenue back.", cta: "Get my free P&L audit", href: BOOK_CALL_HREF, tone: "bg-ng-orange text-ng-offwhite" },
+    close: { head: "You're close.", line: "Book a call and we'll tell you honestly if now is the right time.", cta: "Book a 20-minute call", href: BOOK_CALL_HREF, tone: "bg-ng-charcoal text-ng-offwhite" },
     notYet: {
       head: "Not yet, and that's fine.",
-      line: `Start with [entry product], built for brands under ${under} a month.`,
+      line: "Start with [entry product], built for brands under ₹8L a month.",
       cta: "Get [entry product]",
       // No entry product yet: route to email until it exists.
       href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Entry product")}`,
@@ -270,7 +261,6 @@ function EmailPopup({ zone, score, answers, onClose }: { zone: ZoneKey; score: n
 /** `tightTop`: no top padding, for when the section above is the same off-white (its bottom padding is the gap). */
 export default function FitSection({ tightTop = false }: { tightTop?: boolean }) {
   const titleId = `gauge-${useId().replace(/:/g, "")}`;
-  const region = useRegion() as Region;
   const [answers, setAnswers] = useState<(number | null)[]>([null, null, null, null]);
   const [popup, setPopup] = useState(false);
 
@@ -281,10 +271,10 @@ export default function FitSection({ tightTop = false }: { tightTop?: boolean })
     track("fit_quiz_answer", { q: qi + 1 });
   };
 
-  // Option index → points for the current region.
+  // Option index → points.
   const pointsOf = (qi: number) => {
     const oi = answers[qi];
-    return oi === null ? null : QUESTIONS[qi].options(region)[oi].points;
+    return oi === null ? null : QUESTIONS[qi].options[oi].points;
   };
   const total = QUESTIONS.reduce((sum, _, qi) => sum + (pointsOf(qi) ?? 0), 0);
   const totalZone = zoneOf(total);
@@ -356,7 +346,7 @@ export default function FitSection({ tightTop = false }: { tightTop?: boolean })
                 {q.q}
               </h3>
               <div role="radiogroup" aria-labelledby={`fitq-${qi}`} className="mt-4 flex flex-col gap-2">
-                {q.options(region).map((o, oi) => {
+                {q.options.map((o, oi) => {
                   const on = answers[qi] === oi;
                   return (
                     <button
@@ -381,11 +371,11 @@ export default function FitSection({ tightTop = false }: { tightTop?: boolean })
         {/* Under the cards: the result once all four are answered; until then, a direct route to book */}
         <div className="mt-10 sm:mt-12">
           {done ? (
-            <Result zone={totalZone} region={region} />
+            <Result zone={totalZone} />
           ) : (
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
               <p className="text-lg sm:text-xl font-extrabold">Already sure?</p>
-              <FitButton label="Book a call now if you're a fit" where="fit_section" />
+              <FitButton label="Book a call now if you're a fit" href={BOOK_CALL_HREF} where="fit_section" />
             </div>
           )}
         </div>
@@ -395,7 +385,7 @@ export default function FitSection({ tightTop = false }: { tightTop?: boolean })
         <EmailPopup
           zone={totalZone}
           score={total}
-          answers={QUESTIONS.map((q, qi) => `${q.q} ${answers[qi] === null ? "" : q.options(region)[answers[qi] as number].label}`)}
+          answers={QUESTIONS.map((q, qi) => `${q.q} ${answers[qi] === null ? "" : q.options[answers[qi] as number].label}`)}
           onClose={() => setPopup(false)}
         />
       )}

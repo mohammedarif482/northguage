@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import MobileMenu from "./MobileMenu";
-import RegionSwitch from "./RegionSwitch";
 import { FitButton, Fill, SmartLink } from "./ui";
 import { SHOW_SAMPLES, STATS } from "@/lib/content";
 import { track } from "@/lib/track";
@@ -126,9 +125,8 @@ export default function Header({ page }: { page: PageKey }) {
               </div>
             </SmartLink>
 
-            {/* Right: region switch (tablet up; on phones it lives in the menu) + primary button, always visible */}
+            {/* Right: primary button, always visible */}
             <div className="flex items-center justify-end gap-2 sm:gap-3 flex-1">
-              <RegionSwitch className="hidden md:inline-flex" />
               {/* Phones: a compact one-line pill, so it fits beside the logo and menu even at 360px. */}
               <SmartLink
                 href={bookHref(page)}

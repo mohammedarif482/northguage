@@ -15,39 +15,22 @@
  * the site is noindex and carries a "Draft" tag. Set to false for launch: placeholders hide, indexing turns on. */
 export const SHOW_SAMPLES: boolean = true;
 
-/** India / Global pair. Anything typed as `Dual` changes with the region switch. */
-export type Dual = { india: string; global: string };
+/* ---------- Booking (Google Calendar) ---------- */
+/** The client's Google Calendar appointment page. Set CALENDAR_BOOKING_URL in .env (see .env.example). */
+export const CALENDAR_BOOKING_URL = process.env.CALENDAR_BOOKING_URL || "";
+/** Where "Book a call" buttons go. Until the link is set, the booking section, which shows our email instead. */
+export const BOOK_CALL_HREF = CALENDAR_BOOKING_URL || "#audit";
 
-/* ---------- Booking (Cal.com) ---------- */
-// Cal.com event links, e.g. "northgauge/pl-audit". Set in .env (see .env.example).
-// Media buying and Hook OS fall back to the main link if they have no event of their own.
-/** Cal.com event (user/event, as in cal.com/the-north-gauge/audit). Env vars override per page. */
-const CAL_DEFAULT = process.env.NEXT_PUBLIC_CAL_LINK || "the-north-gauge/audit";
-export const CAL = {
-  main: CAL_DEFAULT,
-  mediaBuying: process.env.NEXT_PUBLIC_CAL_LINK_MEDIA_BUYING || CAL_DEFAULT,
-  hookOs: process.env.NEXT_PUBLIC_CAL_LINK_HOOK_OS || CAL_DEFAULT,
-};
-
-/* ---------- Spend bands: one source for the hero line, the leak test and the fit gauge ---------- */
+/* ---------- Spend bands: one source for the hero line, the media buying page and the calculator pop-up ---------- */
 export const SPEND_BANDS = {
-  india: {
-    fitFrom: "₹8 lakh+",
-    gauge: { notYet: "under ₹5 L", plan: "₹5 to 8 L", fit: "₹8 L+" },
-    quiz: ["Under ₹5 lakh", "₹5 to 8 lakh", "₹8 to 30 lakh", "₹30 lakh+"],
-  },
-  global: {
-    fitFrom: "$50k+",
-    gauge: { notYet: "under $50k", fit: "$50k+" },
-    quiz: ["Under $50k", "$50k to 100k", "$100k to 250k", "$250k+"],
-  },
+  fitFrom: "₹8 lakh+",
+  quiz: ["Under ₹5 lakh", "₹5 to 8 lakh", "₹8 to 30 lakh", "₹30 lakh+"],
 };
 
 /* ---------- Headline numbers (top bar, hero proof row, stats) ---------- */
 export const STATS = {
   brandsGrown: "80+",
-  /** ₹100 Cr ≈ $12M at about ₹84 to the dollar. */
-  adSpend: { india: "₹100 Cr+", global: "$12M+" } as Dual,
+  adSpend: "₹100 Cr+",
   creativesShipped: "{{6,400}}",
   agenciesReplaced: "31",
 };
@@ -182,15 +165,15 @@ export const TESTIMONIALS = TESTIMONIAL_RESULTS.map((result, i) => ({
 }));
 
 /* ---------- Main page proof cards (#work) ---------- */
-export const MAIN_CASES: { category: string; client: string; rows: [string, string | Dual][]; wrong: string; changed: string }[] = [
+export const MAIN_CASES: { category: string; client: string; rows: [string, string][]; wrong: string; changed: string }[] = [
   {
     category: "Beauty",
     client: "[Client name]",
     rows: [
-      ["Ad spend, 12 months", { india: "₹{{2.4}} Cr", global: "${{1.2}}M" }],
-      ["Website revenue", { india: "₹{{8.6}} Cr", global: "${{4.1}}M" }],
+      ["Ad spend, 12 months", "₹{{2.4}} Cr"],
+      ["Website revenue", "₹{{8.6}} Cr"],
       ["New customers", "{{38,400}}"],
-      ["Cost per new customer", { india: "₹{{640}}", global: "${{31}}" }],
+      ["Cost per new customer", "₹{{640}}"],
     ],
     wrong: "[the dip]",
     changed: "[the fix]",
@@ -199,10 +182,10 @@ export const MAIN_CASES: { category: string; client: string; rows: [string, stri
     category: "Health & nutrition",
     client: "[Client name]",
     rows: [
-      ["Ad spend, 12 months", { india: "₹{{3.1}} Cr", global: "${{1.8}}M" }],
-      ["Website revenue", { india: "₹{{11.2}} Cr", global: "${{6.3}}M" }],
+      ["Ad spend, 12 months", "₹{{3.1}} Cr"],
+      ["Website revenue", "₹{{11.2}} Cr"],
       ["Repeat rate, 90 days", "{{41}}%"],
-      ["Cost per new customer", { india: "₹{{910}}", global: "${{44}}" }],
+      ["Cost per new customer", "₹{{910}}"],
     ],
     wrong: "[the dip]",
     changed: "[the fix]",
@@ -211,10 +194,10 @@ export const MAIN_CASES: { category: string; client: string; rows: [string, stri
     category: "Fashion",
     client: "[Client name]",
     rows: [
-      ["Ad spend, 12 months", { india: "₹{{1.9}} Cr", global: "${{950}}k" }],
-      ["Website revenue, net of returns", { india: "₹{{6.4}} Cr", global: "${{3.2}}M" }],
+      ["Ad spend, 12 months", "₹{{1.9}} Cr"],
+      ["Website revenue, net of returns", "₹{{6.4}} Cr"],
       ["Return rate", "{{14}}%"],
-      ["Cost per kept order", { india: "₹{{480}}", global: "${{27}}" }],
+      ["Cost per kept order", "₹{{480}}"],
     ],
     wrong: "[the dip]",
     changed: "[the fix]",
@@ -223,7 +206,7 @@ export const MAIN_CASES: { category: string; client: string; rows: [string, stri
 
 /* ---------- Media buying page ---------- */
 /** Hero strip on the media buying page. `client` must match a case in ClientWork, so "Read the case" opens its tab.
- *  Dermatouch, Sep 2025 to Sep 2026 (the dates on its Ads Manager screenshots). Rupee figures show in both regions. */
+ *  Dermatouch, Sep 2025 to Sep 2026 (the dates on its Ads Manager screenshots). */
 export const MB_FEATURED = {
   client: "Dermatouch",
   logo: { src: "/logos/trimmed/dermatouch.webp", width: 640, height: 244 },
@@ -236,12 +219,12 @@ export const MB_FEATURED = {
 };
 
 /** "Seen at" proof under each audit finding card: client logo (from /public/logos) plus the figure. `small` for logos that fill more of their canvas. */
-export const MB_AUDIT_CASES: Record<"doubleCounts" | "placedOrders" | "fatigue", { client: string; logo: string; text: string | Dual; small?: boolean }> = {
+export const MB_AUDIT_CASES: Record<"doubleCounts" | "placedOrders" | "fatigue", { client: string; logo: string; text: string; small?: boolean }> = {
   doubleCounts: { client: "Powerlook", logo: "/logos/powerlook.webp", text: "{{23}}% of platform-claimed purchases had no matching order" },
   placedOrders: {
     client: "Aramya",
     logo: "/logos/aramya.webp",
-    text: { india: "{{27}}% of orders returned or RTO'd", global: "{{12}}% of orders returned" },
+    text: "{{27}}% of orders returned or RTO'd",
   },
   fatigue: { client: "Nestasia", logo: "/logos/nestasia.webp", small: true, text: "cost per purchase up {{64}}% in {{3}} weeks on one ad" },
 };

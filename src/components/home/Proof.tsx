@@ -1,6 +1,6 @@
 import { ArrowRightLeft, CalendarClock, KeyRound, LineChart, UserRound } from "lucide-react";
 import { STATS } from "@/lib/content";
-import { D } from "../ui";
+import { Fill } from "../ui";
 
 const METRICS = [
   { v: STATS.brandsGrown, l: "D2C and B2B brands grown" },
@@ -27,7 +27,7 @@ export function Metrics() {
           {METRICS.map((m) => (
             <div key={m.l} className="rounded-card bg-ng-offwhite/[0.06] border border-ng-offwhite/10 p-7 sm:p-8">
               <dd className="font-display font-extrabold text-6xl lg:text-7xl text-ng-orange tracking-tight leading-none whitespace-nowrap">
-                <D v={m.v} />
+                <Fill text={m.v} />
               </dd>
               <dt className="mt-4 text-base sm:text-lg font-semibold text-ng-offwhite/80 leading-snug">{m.l}</dt>
             </div>

@@ -1,5 +1,5 @@
 import { LOGOS, SHOW_SAMPLES, STATS, type BrandLogo } from "@/lib/content";
-import { D } from "./ui";
+import { Fill } from "./ui";
 
 function Cell({ brand, duplicate }: { brand: BrandLogo; duplicate: boolean }) {
   const base = "shrink-0 h-[4.5rem] sm:h-[5.5rem] w-40 sm:w-48 mx-1.5 sm:mx-2 rounded-2xl flex items-center justify-center bg-ng-offwhite";
@@ -78,7 +78,7 @@ export default function LogoRows({ stats = false, compact = false }: { stats?: b
             ].map((s, i) => (
               <div key={s.l} className={`px-4 py-2 text-center ${i % 2 === 1 ? "border-l" : ""} ${i === 2 ? "lg:border-l" : ""}`}>
                 <dd className="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl text-ng-orange tracking-tight leading-none whitespace-nowrap">
-                  <D v={s.v} />
+                  <Fill text={s.v} />
                 </dd>
                 <dt className="mt-3 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-ng-charcoal/75">{s.l}</dt>
               </div>
