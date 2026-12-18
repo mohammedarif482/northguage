@@ -157,13 +157,9 @@ export function FitButton({
     light: { btn: "bg-ng-offwhite hover:bg-white text-ng-charcoal", dot: "bg-ng-orange text-ng-offwhite" },
   }[tone];
   const s = BUTTON_SIZES[size];
-  // External links (the Google Calendar booking page) open in a new tab.
-  const external = /^https?:/.test(href);
   return (
     <SmartLink
       href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
       tabIndex={tabIndex}
       onClick={() => {
         track("cta_click", { label, where });

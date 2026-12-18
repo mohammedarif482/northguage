@@ -15,11 +15,16 @@
  * the site is noindex and carries a "Draft" tag. Set to false for launch: placeholders hide, indexing turns on. */
 export const SHOW_SAMPLES: boolean = true;
 
-/* ---------- Booking (Google Calendar) ---------- */
-/** The client's Google Calendar appointment page. Set CALENDAR_BOOKING_URL in .env (see .env.example). */
-export const CALENDAR_BOOKING_URL = process.env.CALENDAR_BOOKING_URL || "";
-/** Where "Book a call" buttons go. Until the link is set, the booking section, which shows our email instead. */
-export const BOOK_CALL_HREF = CALENDAR_BOOKING_URL || "#audit";
+/* ---------- Booking (Cal.com) ---------- */
+// Cal.com event links, e.g. "northgauge/pl-audit". Set in .env (see .env.example).
+// Media buying and Hook OS fall back to the main link if they have no event of their own.
+/** Cal.com event (user/event, as in cal.com/the-north-gauge/audit). Env vars override per page. */
+const CAL_DEFAULT = process.env.NEXT_PUBLIC_CAL_LINK || "the-north-gauge/audit";
+export const CAL = {
+  main: CAL_DEFAULT,
+  mediaBuying: process.env.NEXT_PUBLIC_CAL_LINK_MEDIA_BUYING || CAL_DEFAULT,
+  hookOs: process.env.NEXT_PUBLIC_CAL_LINK_HOOK_OS || CAL_DEFAULT,
+};
 
 /* ---------- Spend bands: one source for the hero line, the media buying page and the calculator pop-up ---------- */
 export const SPEND_BANDS = {

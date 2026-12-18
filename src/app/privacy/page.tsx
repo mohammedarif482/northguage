@@ -31,8 +31,8 @@ const sections: LegalSection[] = [
         <p>We only collect what you choose to give us, plus the basic technical data any website receives.</p>
         <ul>
           <li>
-            <strong>Booking a fit check.</strong> When you book through our scheduling provider (Google Calendar) we
-            receive your name, email and your answers to any questions on the booking form.
+            <strong>Booking a fit check.</strong> When you book through our scheduling provider (Cal.com) we receive
+            your name, email and your answers to the booking questions.
           </li>
           <li>
             <strong>Emails you send us.</strong> Whatever you include when you write to {mail(CONTACT_EMAIL)}.
@@ -87,7 +87,8 @@ const sections: LegalSection[] = [
       <>
         <p>Only with the service providers that help us run the site and reply to you, and only for that purpose:</p>
         <ul>
-          <li>Google, for scheduling (Google Calendar) and storing the details you leave on this site (Google Sheets);</li>
+          <li>Cal.com, for scheduling;</li>
+          <li>Google Sheets, for storing the details you leave in the calculator pop-up and the fit quiz;</li>
           <li>Vercel, for hosting;</li>
           <li>Plausible Analytics, only if you accept analytics;</li>
           <li>our email provider, for messages you send us.</li>

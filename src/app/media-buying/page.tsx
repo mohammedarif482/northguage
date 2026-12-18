@@ -14,7 +14,7 @@ import FAQ from "@/components/FAQ";
 import FishingLine from "@/components/FishingLine";
 import { MB_FAQ } from "@/components/faqs";
 import { Hi } from "@/components/ui";
-import { MB_CASE_IMAGES, SHOW_SAMPLES, SPEND_BANDS } from "@/lib/content";
+import { CAL, MB_CASE_IMAGES, SHOW_SAMPLES, SPEND_BANDS } from "@/lib/content";
 
 const MB_DESCRIPTION =
   "Meta-first media buying for D2C brands, judged on contribution margin from kept orders. Flat fee, zero markup on spend, and you own the ad accounts.";
@@ -65,6 +65,7 @@ export default function MediaBuyingPage() {
       <FitSection tightTop />
       <FitCheck
         source="media-buying"
+        calLink={CAL.mediaBuying}
         eyebrow="Free ad account audit"
         heading={
           <>

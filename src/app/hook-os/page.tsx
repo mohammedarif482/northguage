@@ -11,7 +11,7 @@ import FitCheck from "@/components/FitCheck";
 import FAQ from "@/components/FAQ";
 import { HOOK_FAQ } from "@/components/faqs";
 import { Counter, Hi } from "@/components/ui";
-import { SHOW_SAMPLES } from "@/lib/content";
+import { CAL, SHOW_SAMPLES } from "@/lib/content";
 
 const HOOK_DESCRIPTION =
   "Hook OS makes content that doubles as ad tests for D2C brands: scored on FASCINATE, shipped weekly and reported on hook rate and cost per purchase.";
@@ -62,6 +62,7 @@ export default function HookOsPage() {
       <FitSection />
       <FitCheck
         source="hook-os"
+        calLink={CAL.hookOs}
         tone="orange"
         eyebrow="Free creative teardown"
         heading="Find out why your ads die."

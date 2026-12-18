@@ -8,8 +8,7 @@ const siteUrl =
   "https://northgauge-umber.vercel.app";
 
 const nextConfig: NextConfig = {
-  // CALENDAR_BOOKING_URL is a public link used in client components, so it is inlined at build time.
-  env: { NEXT_PUBLIC_SITE_URL: siteUrl, CALENDAR_BOOKING_URL: process.env.CALENDAR_BOOKING_URL ?? "" },
+  env: { NEXT_PUBLIC_SITE_URL: siteUrl },
   cacheComponents: true,
   partialPrefetching: true,
   // Stock placeholder images (src/lib/content.ts). Remove once real creative is in /public.

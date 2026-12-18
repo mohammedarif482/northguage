@@ -38,7 +38,7 @@ A single-page website built strictly in accordance with the **Northgauge Single-
 9. **Why Northgauge (`#why-us`)**: 2×2 grid of brand pillars with custom icons (*Curiosity first*, *Creative that's measured*, *One team full funnel*, *Senior people on your account*).
 10. **Testimonials**: Interactive founder slider with verified client quotes and tangible outcome metrics.
 11. **FAQ (`#faq`)**: Accordion resolving client qualification, scoping, pricing, time zones, and turnaround times.
-12. **Book an Audit + Footer (`#audit`)**: High-impact full-width Northgauge Orange block with 3 clear steps, "Book a call" button to the Google Calendar appointment page, cookie consent banner, and footer.
+12. **Book an Audit + Footer (`#audit`)**: High-impact full-width Northgauge Orange block with 3 clear steps, inline Cal.com booking, cookie consent banner, and footer.
 13. **Delight & Polish**: Scroll-progress hook gliding along the right viewport edge, animated counters, swaying hook physics, and responsive design.
 
 ---

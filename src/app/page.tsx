@@ -14,7 +14,7 @@ import FitCheck from "@/components/FitCheck";
 import FAQ from "@/components/FAQ";
 import { MAIN_FAQ } from "@/components/faqs";
 import { Hi } from "@/components/ui";
-import { SHOW_SAMPLES } from "@/lib/content";
+import { CAL, SHOW_SAMPLES } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -44,6 +44,7 @@ export default function Home() {
       <FitSection tightTop />
       <FitCheck
         source="main"
+        calLink={CAL.main}
         eyebrow="Free P&L audit"
         heading={
           <>

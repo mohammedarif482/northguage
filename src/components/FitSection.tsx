@@ -5,7 +5,6 @@ import { createPortal } from "react-dom";
 import { Mail, X } from "lucide-react";
 import { useModal } from "@/lib/useModal";
 import { track } from "@/lib/track";
-import { BOOK_CALL_HREF } from "@/lib/content";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { Fill, FitButton, Hi, SectionHead, SmartLink } from "./ui";
 
@@ -134,8 +133,8 @@ function MiniGauge({ points }: { points: number | null }) {
 
 function Result({ zone }: { zone: ZoneKey }) {
   const res = {
-    fit: { head: "You're in the orange.", line: "Let's find out what's holding your revenue back.", cta: "Get my free P&L audit", href: BOOK_CALL_HREF, tone: "bg-ng-orange text-ng-offwhite" },
-    close: { head: "You're close.", line: "Book a call and we'll tell you honestly if now is the right time.", cta: "Book a 20-minute call", href: BOOK_CALL_HREF, tone: "bg-ng-charcoal text-ng-offwhite" },
+    fit: { head: "You're in the orange.", line: "Let's find out what's holding your revenue back.", cta: "Get my free P&L audit", href: "#audit", tone: "bg-ng-orange text-ng-offwhite" },
+    close: { head: "You're close.", line: "Book a call and we'll tell you honestly if now is the right time.", cta: "Book a 30-minute call", href: "#audit", tone: "bg-ng-charcoal text-ng-offwhite" },
     notYet: {
       head: "Not yet, and that's fine.",
       line: "Start with [entry product], built for brands under ₹8L a month.",
@@ -375,7 +374,7 @@ export default function FitSection({ tightTop = false }: { tightTop?: boolean })
           ) : (
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
               <p className="text-lg sm:text-xl font-extrabold">Already sure?</p>
-              <FitButton label="Book a call now if you're a fit" href={BOOK_CALL_HREF} where="fit_section" />
+              <FitButton label="Book a call now if you're a fit" where="fit_section" />
             </div>
           )}
         </div>
