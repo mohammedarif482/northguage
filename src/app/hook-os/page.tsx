@@ -52,7 +52,7 @@ export default function HookOsPage() {
           </div>
         }
         secondary={{ href: "#how", label: "See how it works" }}
-        ticks={["Since 2022", "Creative count written into the contract", "Winners go straight into paid", "You own every file"]}
+        ticks={["Since 2022", "Creative count written into the contract", "Winners go straight into scaling", "You own every file"]}
       />
       <FishingLine words={["Mine", "Make", "Test", "Scale", "Every reel is an ad test"]} band="#1F1F1F" ink="#FFFDF2" anchor={0.5} />
       {/* The work first: real ads straight after the hero, before logos and process. */}

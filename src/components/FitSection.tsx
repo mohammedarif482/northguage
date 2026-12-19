@@ -5,8 +5,7 @@ import { createPortal } from "react-dom";
 import { Mail, X } from "lucide-react";
 import { useModal } from "@/lib/useModal";
 import { track } from "@/lib/track";
-import { CONTACT_EMAIL } from "@/lib/site";
-import { Fill, FitButton, Hi, SectionHead, SmartLink } from "./ui";
+import { FitButton, Hi, SectionHead } from "./ui";
 
 /* ---------- The fit quiz: four questions, each swings the needle by 25, 12 or 0 ---------- */
 
@@ -131,16 +130,16 @@ function MiniGauge({ points }: { points: number | null }) {
 
 /* ---------- Results ---------- */
 
-function Result({ zone }: { zone: ZoneKey }) {
+function Result({ zone, onLeaveEmail }: { zone: ZoneKey; onLeaveEmail: () => void }) {
   const res = {
     fit: { head: "You're in the orange.", line: "Let's find out what's holding your revenue back.", cta: "Get my free P&L audit", href: "#audit", tone: "bg-ng-orange text-ng-offwhite" },
     close: { head: "You're close.", line: "Book a call and we'll tell you honestly if now is the right time.", cta: "Book a 30-minute call", href: "#audit", tone: "bg-ng-charcoal text-ng-offwhite" },
     notYet: {
       head: "Not yet, and that's fine.",
-      line: "Start with [entry product], built for brands under ₹8L a month.",
-      cta: "Get [entry product]",
-      // No entry product yet: route to email until it exists.
-      href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Entry product")}`,
+      line: "You're a little early for us. Leave your email and we'll get in touch when the timing's right.",
+      cta: "Leave my email",
+      // Opens the email popup, which saves the lead to the Sheet.
+      href: "",
       tone: "bg-ng-cream text-ng-charcoal",
     },
   }[zone];
@@ -149,13 +148,13 @@ function Result({ zone }: { zone: ZoneKey }) {
       <div>
         <h3 className="font-display font-extrabold uppercase text-3xl sm:text-5xl tracking-tight leading-[0.92]">{res.head}</h3>
         <p className="mt-3 text-base sm:text-lg font-medium opacity-90 max-w-xl">
-          <Fill text={res.line} />
+          {res.line}
         </p>
       </div>
       {zone === "notYet" ? (
-        <SmartLink href={res.href} className="shrink-0 inline-flex items-center gap-2 rounded-full bg-ng-charcoal text-ng-offwhite px-6 py-4 text-xs font-bold uppercase tracking-wider">
-          <Fill text={res.cta} />
-        </SmartLink>
+        <button type="button" onClick={onLeaveEmail} className="shrink-0 inline-flex items-center gap-2 rounded-full bg-ng-charcoal text-ng-offwhite px-6 py-4 text-xs font-bold uppercase tracking-wider">
+          {res.cta}
+        </button>
       ) : (
         <FitButton tone={zone === "fit" ? "dark" : "orange"} label={res.cta} href={res.href} where={`fit_quiz_${zone}`} className="shrink-0" />
       )}
@@ -163,7 +162,7 @@ function Result({ zone }: { zone: ZoneKey }) {
   );
 }
 
-/** Asks for an email once a visitor lands in Fit or Close. Once per session. */
+/** Asks for an email once the quiz is done. Opens by itself once per session; "Not yet" can also open it from the result. */
 function EmailPopup({ zone, score, answers, onClose }: { zone: ZoneKey; score: number; answers: string[]; onClose: () => void }) {
   const ref = useModal<HTMLDivElement>(true, onClose);
   const [email, setEmail] = useState("");
@@ -213,8 +212,8 @@ function EmailPopup({ zone, score, answers, onClose }: { zone: ZoneKey; score: n
         </span>
         {state === "done" ? (
           <>
-            <h2 id="fit-email-title" className="mt-5 font-display font-extrabold uppercase text-3xl tracking-tight leading-[0.95]">Sent your way.</h2>
-            <p className="mt-3 text-base font-medium text-ng-charcoal/75">We&rsquo;ll be in touch within one working day.</p>
+            <h2 id="fit-email-title" className="mt-5 font-display font-extrabold uppercase text-3xl tracking-tight leading-[0.95]">{zone === "notYet" ? "You're on the list." : "Sent your way."}</h2>
+            <p className="mt-3 text-base font-medium text-ng-charcoal/75">{zone === "notYet" ? "We'll be in touch when the timing's right." : "We'll be in touch within one working day."}</p>
             <button type="button" onClick={onClose} className="mt-6 w-full rounded-full bg-ng-charcoal text-ng-offwhite py-3.5 text-sm font-bold uppercase tracking-wider">
               Done
             </button>
@@ -222,9 +221,9 @@ function EmailPopup({ zone, score, answers, onClose }: { zone: ZoneKey; score: n
         ) : (
           <form onSubmit={submit} noValidate>
             <h2 id="fit-email-title" className="mt-5 font-display font-extrabold uppercase text-3xl tracking-tight leading-[0.95]">
-              {zone === "fit" ? "You're in the orange." : "You're close."}
+              {{ fit: "You're in the orange.", close: "You're close.", notYet: "Not yet, and that's fine." }[zone]}
             </h2>
-            <p className="mt-3 text-base font-medium text-ng-charcoal/75">Where should we send your result and the next step?</p>
+            <p className="mt-3 text-base font-medium text-ng-charcoal/75">{zone === "notYet" ? "Leave your email and we'll get in touch when the timing's right." : "Where should we send your result and the next step?"}</p>
             <label className="mt-5 block">
               <span className="block text-xs font-bold uppercase tracking-wider text-ng-charcoal/70 mb-1.5">Work email</span>
               <input
@@ -242,7 +241,7 @@ function EmailPopup({ zone, score, answers, onClose }: { zone: ZoneKey; score: n
               disabled={state === "busy"}
               className="mt-5 w-full rounded-full bg-ng-orange text-ng-offwhite py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-ng-orange-dark disabled:opacity-60"
             >
-              {state === "busy" ? "One moment…" : "Send it to me"}
+              {state === "busy" ? "One moment…" : zone === "notYet" ? "Keep me posted" : "Send it to me"}
             </button>
             <button type="button" onClick={onClose} className="mt-3 w-full text-sm font-semibold text-ng-charcoal/60 underline underline-offset-4">
               No, thanks
@@ -278,11 +277,10 @@ export default function FitSection({ tightTop = false }: { tightTop?: boolean })
   const total = QUESTIONS.reduce((sum, _, qi) => sum + (pointsOf(qi) ?? 0), 0);
   const totalZone = zoneOf(total);
 
-  // Once all four are answered: record it, and for Fit / Close ask for an email (once per session).
+  // Once all four are answered: record it and ask for an email (once per session).
   useEffect(() => {
     if (!done) return;
     track("fit_quiz_complete", { zone: totalZone, score: total });
-    if (totalZone === "notYet") return;
     let seen = false;
     try {
       seen = sessionStorage.getItem("ng_fit_email") === "1";
@@ -370,7 +368,7 @@ export default function FitSection({ tightTop = false }: { tightTop?: boolean })
         {/* Under the cards: the result once all four are answered; until then, a direct route to book */}
         <div className="mt-10 sm:mt-12">
           {done ? (
-            <Result zone={totalZone} />
+            <Result zone={totalZone} onLeaveEmail={() => setPopup(true)} />
           ) : (
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
               <p className="text-lg sm:text-xl font-extrabold">Already sure?</p>

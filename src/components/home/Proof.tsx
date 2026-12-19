@@ -11,7 +11,7 @@ const METRICS = [
 const CONTRACT = [
   { icon: KeyRound, text: "Your ad accounts stay in your name" },
   { icon: UserRound, text: "One named growth lead, accountable to you" },
-  { icon: CalendarClock, text: "6 months to prove it, then 30 days' notice" },
+  { icon: CalendarClock, text: "90 days to prove it, then 30 days' notice" },
   { icon: ArrowRightLeft, text: "Ad spend goes straight to Meta and Google, never through us" },
   { icon: LineChart, text: "Weekly P&L review with the founders" },
 ];

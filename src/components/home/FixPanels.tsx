@@ -181,7 +181,7 @@ export const FIXES = [
     fix: "Fix 02 · The creative problem",
     title: "Hook OS",
     body: "Your ads die by week three because one or two new ads a month can't outrun fatigue. Hook OS builds every brief from 35,000+ winning ads and tests new hooks every week, so a fresh winner is ready before the last one tires.",
-    bullets: ["New ads tested every week", "Every ad scored on FASCINATE before it goes live", "Winners go straight into paid"],
+    bullets: ["New ads tested every week", "Every ad scored on FASCINATE before it goes live", "Winners go straight into scaling"],
     cta: "Fix my creative problem",
     more: { label: "How Hook OS works", href: "/hook-os" },
     panel: <CreativeProof />,
