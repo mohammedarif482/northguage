@@ -1,5 +1,5 @@
 /** Set in next.config.ts. Never a domain that does not serve this site. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://northgauge-umber.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://thenorthgauge.com").replace(/\/$/, "");
 
 export const SITE_NAME = "NorthGauge";
 export const SITE_TITLE = "NorthGauge | Performance, creative and retention for D2C brands";
