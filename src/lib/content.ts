@@ -123,7 +123,6 @@ export type Creative = { label: string; aspect: "9/16" | "4/5" | "1/1" | "16/9";
  *  `stock(...)` with real client creative before launch: search this file for "stock(". */
 const stock = (id: string, w: number, h: number) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&q=75&auto=format&fit=crop`;
-const tall = (id: string) => stock(id, 540, 960);
 
 // Shown under "Ads we've made": only work NorthGauge made, with the brand's written OK.
 export const HERO_ADS: Creative[] = [
@@ -153,20 +152,21 @@ const TESTIMONIAL_RESULTS = [
   "{{−29% cost per customer in 2 months}}",
   "{{+71% kept revenue in 6 months}}",
 ];
-const TESTIMONIAL_POSTERS = [
-  "1438761681033-6461ffad8d80",
-  "1507003211169-0a1dd7228f2d",
-  "1494790108377-be9c29b29330",
-  "1500648767791-00dcc994a43e",
-  "1534528741775-53994a69daeb",
+// Real founder videos in /public/testimonials (re-encoded H.264 + webp poster).
+const TESTIMONIAL_PEOPLE = [
+  { slug: "aditya-kulkarni", founder: "Aditya Kulkarni", category: "Ayurvedic personal care" },
+  { slug: "pooja-agarwal", founder: "Pooja Agarwal", category: "Women's ethnic wear" },
+  { slug: "meher-kapoor", founder: "Meher Kapoor", category: "Colour cosmetics" },
+  { slug: "rohan-shethi", founder: "Rohan Shethi", category: "Men's casual wear" },
+  { slug: "vikram-nair", founder: "Vikram Nair", category: "Premium bath & body" },
 ];
 export const TESTIMONIALS = TESTIMONIAL_RESULTS.map((result, i) => ({
-  src: "",
-  poster: tall(TESTIMONIAL_POSTERS[i]),
+  src: `/testimonials/${TESTIMONIAL_PEOPLE[i].slug}.mp4`,
+  poster: `/testimonials/${TESTIMONIAL_PEOPLE[i].slug}-poster.webp`,
   result,
-  founder: "[Founder name]",
+  founder: TESTIMONIAL_PEOPLE[i].founder,
   brand: "[Brand]",
-  category: "[Category]",
+  category: TESTIMONIAL_PEOPLE[i].category,
 }));
 
 /* ---------- Main page proof cards (#work) ---------- */
@@ -249,6 +249,6 @@ export const HOOK_OS_LOOP_CENTRE = { week: "{{6}}", variantsLive: "{{24}}", winn
 
 /* ---------- Footer ---------- */
 export const SOCIAL = {
-  instagram: "",
-  linkedin: "",
+  instagram: "https://www.instagram.com/northgauge/",
+  linkedin: "https://www.linkedin.com/company/north-gauge",
 };
