@@ -12,9 +12,9 @@ export const PRIVACY_EMAIL = "privacy@northgauge.com";
 
 /** Last real content change per page (sitemap lastmod, llms.txt). Bump a page's date when its copy changes. */
 export const PAGE_UPDATED = {
-  "/": "2026-12-01",
-  "/media-buying": "2026-12-01",
-  "/hook-os": "2026-12-01",
-  "/privacy": "2026-11-27",
+  "/": "2026-12-19",
+  "/media-buying": "2026-12-19",
+  "/hook-os": "2026-12-19",
+  "/privacy": "2026-12-19",
   "/terms": "2026-11-27",
 } as const;

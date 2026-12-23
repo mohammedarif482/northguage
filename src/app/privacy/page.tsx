@@ -5,7 +5,7 @@ import { CONTACT_EMAIL, PRIVACY_EMAIL, SITE_NAME } from "@/lib/site";
 
 // DRAFT: written from how the site actually works today. Have it reviewed by a lawyer before launch,
 // and update it whenever a new tool (analytics, CRM, chat, ads pixel) is added.
-const UPDATED = "27 November 2026";
+const UPDATED = "19 December 2026";
 
 export const metadata: Metadata = pageMeta({ title: "Privacy policy", path: "/privacy", description: `How ${SITE_NAME} collects, uses and protects the information you share through this website.` });
 
@@ -17,8 +17,8 @@ const sections: LegalSection[] = [
     title: "Who we are",
     body: (
       <p>
-        {SITE_NAME} is a performance, creative and retention agency based in Mumbai, India, working with brands in
-        India, the US, UK, Middle East and Australia. We are responsible for the personal information described in
+        {SITE_NAME} is a performance, creative and retention agency based in Mumbai, working with brands across
+        India. We are responsible for the personal information described in
         this policy. You can reach us at {mail(PRIVACY_EMAIL)} for anything about your data.
       </p>
     ),
@@ -32,20 +32,22 @@ const sections: LegalSection[] = [
         <ul>
           <li>
             <strong>Booking a fit check.</strong> When you book through our scheduling provider (Cal.com) we receive
-            your name, email, website and your answers to the booking questions, such as country, WhatsApp number,
-            monthly ad spend band and what you want help with.
+            your name, email and your answers to the booking questions.
           </li>
           <li>
             <strong>Emails you send us.</strong> Whatever you include when you write to {mail(CONTACT_EMAIL)}.
           </li>
           <li>
-            <strong>The leak test and calculator.</strong> Your answers are worked out in your browser and are not
-            sent to us. If you then book a call, a short summary of your leak test answers is added to the booking
-            notes so we can prepare.
+            <strong>The calculator.</strong> The numbers you enter are worked out in your browser and are not sent
+            to us. If you ask for your result, we receive the WhatsApp number and monthly ad spend band you give us.
           </li>
           <li>
-            <strong>Your preferences.</strong> Your market choice (India or Global) and your analytics choice are
-            saved in your own browser&rsquo;s storage, not on our servers.
+            <strong>The fit quiz.</strong> If you leave your email after the quiz, we receive it with your answers and
+            your score.
+          </li>
+          <li>
+            <strong>Your preferences.</strong> Your analytics choice, and whether you have already seen or closed
+            our pop-ups, are saved in your own browser&rsquo;s storage, not on our servers.
           </li>
           <li>
             <strong>Technical data.</strong> Our hosting provider (Vercel) keeps standard server logs, such as IP
@@ -86,6 +88,7 @@ const sections: LegalSection[] = [
         <p>Only with the service providers that help us run the site and reply to you, and only for that purpose:</p>
         <ul>
           <li>Cal.com, for scheduling;</li>
+          <li>Google Sheets, for storing the details you leave in the calculator pop-up and the fit quiz;</li>
           <li>Vercel, for hosting;</li>
           <li>Plausible Analytics, only if you accept analytics;</li>
           <li>our email provider, for messages you send us.</li>

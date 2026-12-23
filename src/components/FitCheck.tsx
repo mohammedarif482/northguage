@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
+import { preconnect } from "react-dom";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { CalendarDays, Mail } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/site";
-import { onPrefill, readPrefill } from "@/lib/prefill";
-import { useRegion } from "@/lib/region";
 import { track } from "@/lib/track";
 import { FOUNDER_VIDEO } from "@/lib/content";
 import Media from "./Media";
@@ -26,7 +25,7 @@ export type FitCheckProps = {
 
 /**
  * "Fit check" (#audit). The visitor books straight into Cal.com; the booking questions
- * (country, WhatsApp, spend band, focus) are configured on the Cal.com event itself.
+ * (WhatsApp, spend band, focus) are configured on the Cal.com event itself.
  */
 export default function FitCheck({
   source,
@@ -38,27 +37,23 @@ export default function FitCheck({
   founderVideo = false,
   tone = "cream",
 }: FitCheckProps) {
-  const region = useRegion();
   const embedRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
-  const [notes, setNotes] = useState("");
   const namespace = `fit-${source}`;
   const orange = tone === "orange";
 
-  // Calculator answers carry into the booking notes.
-  useEffect(() => {
-    const t = setTimeout(() => setNotes(readPrefill()?.notes ?? ""), 0);
-    const off = onPrefill((p) => setNotes(p.notes ?? ""));
-    return () => {
-      clearTimeout(t);
-      off();
-    };
-  }, []);
+  // Open the connection to Cal.com straight away so the embed starts faster.
+  if (calLink) preconnect("https://app.cal.com");
 
-  // Load the Cal.com embed only as the section approaches (keeps it off the critical path).
+  // Preload the Cal.com embed once the page is idle after first paint, so it's ready before anyone scrolls
+  // there. It still loads at once if the visitor gets close sooner (e.g. jumps straight to #audit).
   useEffect(() => {
     const el = embedRef.current;
     if (!el || !calLink) return;
+    const start = () => setNear(true);
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(start, { timeout: 2500 })
+      : window.setTimeout(start, 1500);
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -69,7 +64,11 @@ export default function FitCheck({
       { rootMargin: "800px 0px" }
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+    };
   }, [calLink]);
 
   useEffect(() => {
@@ -86,13 +85,30 @@ export default function FitCheck({
       });
       cal("on", {
         action: "bookingSuccessful",
-        callback: () => track("fit_check_submit", { source, region }),
+        callback: () => track("fit_check_submit", { source }),
       });
     })();
     return () => {
       cancelled = true;
     };
-  }, [near, namespace, source, region]);
+  }, [near, namespace, source]);
+
+  // Cal sizes its iframe to the booker's height. Stop the iframe scrolling on its own: on phones a swipe that
+  // starts on the calendar would otherwise scroll inside the frame (then rubber-band back) instead of the page.
+  useEffect(() => {
+    const el = embedRef.current;
+    if (!near || !el) return;
+    const lock = () =>
+      el.querySelectorAll("iframe").forEach((f) => {
+        if (f.getAttribute("scrolling") === "no") return;
+        f.setAttribute("scrolling", "no");
+        f.style.overflow = "hidden";
+      });
+    lock();
+    const mo = new MutationObserver(lock);
+    mo.observe(el, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, [near]);
 
   return (
     <section
@@ -133,13 +149,11 @@ export default function FitCheck({
                 <Cal
                   namespace={namespace}
                   calLink={calLink}
-                  style={{ width: "100%", height: "100%", minHeight: 560, overflow: "auto" }}
+                  style={{ width: "100%", minHeight: 560 }}
                   config={{
                     layout: "month_view",
                     theme: "light",
-                    ...(notes ? { notes } : {}),
                     "metadata[source]": source,
-                    "metadata[region]": region,
                   }}
                 />
               )
@@ -151,7 +165,7 @@ export default function FitCheck({
                 </span>
                 <p className="text-lg font-bold max-w-sm">Booking opens here shortly.</p>
                 <a
-                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Fit check")}${notes ? `&body=${encodeURIComponent(notes)}` : ""}`}
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Fit check")}`}
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-ng-charcoal text-ng-offwhite text-xs font-bold uppercase tracking-wider"
                 >
                   <Mail className="w-4 h-4" /> {CONTACT_EMAIL}

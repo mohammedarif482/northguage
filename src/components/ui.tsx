@@ -14,27 +14,7 @@ import {
   TrendingUp,
   UserRound,
 } from "lucide-react";
-import type { Dual } from "@/lib/content";
 import { track } from "@/lib/track";
-
-/* ------------------------------------------------------------------ */
-/* Region: both variants are rendered, CSS shows one (no flash, no hydration mismatch). */
-/* ------------------------------------------------------------------ */
-
-export function R({ india, global }: { india: ReactNode; global: ReactNode }) {
-  return (
-    <>
-      <span className="r-inr">{india}</span>
-      <span className="r-usd">{global}</span>
-    </>
-  );
-}
-
-/** Renders a string or an India/Global pair, with any [slot] highlighted. */
-export function D({ v }: { v: string | Dual }) {
-  if (typeof v === "string") return <Fill text={v} />;
-  return <R india={<Fill text={v.india} />} global={<Fill text={v.global} />} />;
-}
 
 /** Highlights any remaining [square bracket] slot so missing content is obvious before launch. */
 export function Fill({ text }: { text: string }) {
@@ -229,8 +209,6 @@ export function GhostButton({
 /* Ticks: the promises, shown as stamps */
 /* ------------------------------------------------------------------ */
 
-export type Tick = string | { text: string; only: "india" | "global" };
-
 /** Icon for a promise, picked from its wording (order matters: "Senior lead … hours" is about hours). */
 function TickIcon({ text, className }: { text: string; className?: string }) {
   const t = text.toLowerCase();
@@ -246,16 +224,14 @@ function TickIcon({ text, className }: { text: string; className?: string }) {
 }
 
 /** The promise row (ownership, fees, exit terms…): each one an icon chip plus its words, set straight. */
-export function Ticks({ items, dark = false, className = "" }: { items: Tick[]; dark?: boolean; className?: string }) {
+export function Ticks({ items, dark = false, className = "" }: { items: string[]; dark?: boolean; className?: string }) {
   return (
     <ul className={`grid grid-cols-2 gap-x-4 gap-y-3 text-left sm:flex sm:flex-wrap sm:justify-center sm:gap-x-7 sm:gap-y-3 ${className}`}>
-      {items.map((t) => {
-        const text = typeof t === "string" ? t : t.text;
-        const only = typeof t === "string" ? "" : t.only === "india" ? "r-inr" : "r-usd";
+      {items.map((text) => {
         return (
           <li
             key={text}
-            className={`${only} flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.1em] leading-snug ${
+            className={`flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.1em] leading-snug ${
               dark ? "text-ng-offwhite/80" : "text-ng-charcoal/80"
             }`}
           >

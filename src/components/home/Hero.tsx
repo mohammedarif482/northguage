@@ -1,19 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { heroEntrance } from "@/lib/hero";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import { HERO_ADS, SHOW_SAMPLES, SPEND_BANDS, STATS } from "@/lib/content";
+import { HERO_ADS } from "@/lib/content";
 import { useSplashDone } from "../SiteShell";
 import AdLightbox from "../AdLightbox";
 import Media from "../Media";
-import { D, FitButton, IsbBadge, Polaroid, R, SmartLink, Ticks } from "../ui";
+import { FitButton, Polaroid, SmartLink } from "../ui";
 
 /** Service stickers tucked against the headline lines, as in v1. `rot` is the resting tilt in degrees. */
 const pills = [
-  { label: "Ads", href: "/media-buying", pos: "lg:-top-5 lg:right-[-6%]", rot: -3.5 },
-  { label: "Creative", href: "/hook-os", pos: "lg:top-[47%] lg:left-[-8%]", rot: 3 },
-  { label: "Retention", href: "/media-buying#retention", pos: "lg:bottom-[6%] lg:right-[-4%]", rot: -2.5 },
+  // One sticker colour for all three (client: the services shouldn't read as different colours). Sun yellow stands
+  // apart from the charcoal buttons and the orange headline line. hover = a shade deeper.
+  { label: "Ads", href: "/media-buying", pos: "lg:top-[4%] lg:right-[6%]", rot: -3.5, bg: "#FFC83D", hover: "#FFB80F", ink: "#1F1F1F" },
+  { label: "Creative", href: "/hook-os", pos: "lg:top-[12%] lg:left-[5%]", rot: 3, bg: "#FFC83D", hover: "#FFB80F", ink: "#1F1F1F" },
+  { label: "Retention", href: "/media-buying#retention", pos: "lg:bottom-[-14%] lg:right-[2%]", rot: -2.5, bg: "#FFC83D", hover: "#FFB80F", ink: "#1F1F1F" },
 ];
 
 const tileTones = ["orange", "charcoal", "sun", "lilac"] as const;
@@ -54,8 +56,7 @@ export default function Hero() {
           gsap.to(el, {
             scale: 1.14,
             rotation: -base,
-            backgroundColor: "#000000",
-            boxShadow: "0 18px 40px rgba(0, 0, 0, 0.35)",
+            boxShadow: "0 22px 48px rgba(0, 0, 0, 0.4), 0 6px 14px rgba(0, 0, 0, 0.18)",
             duration: 0.35,
             ease: "back.out(2.2)",
             overwrite: "auto",
@@ -77,8 +78,7 @@ export default function Hero() {
             y: 0,
             scale: 1,
             rotation: 0,
-            backgroundColor: "#1F1F1F",
-            boxShadow: "0 10px 25px rgba(0, 0, 0, 0.22)",
+            boxShadow: "0 14px 32px rgba(0, 0, 0, 0.28), 0 4px 10px rgba(0, 0, 0, 0.16)",
             duration: 0.7,
             ease: "elastic.out(1.1, 0.4)",
             onComplete: () => {
@@ -107,7 +107,7 @@ export default function Hero() {
       ref={rootRef}
       id="top"
       data-marker
-      className="relative pt-36 sm:pt-44 pb-32 sm:pb-44 lg:pb-52 bg-ng-cream hairline-b overflow-hidden"
+      className="relative pt-36 sm:pt-44 pb-32 sm:pb-44 lg:pb-52 bg-ng-cream overflow-hidden"
     >
       {/* Orange loops, left and right */}
       <div
@@ -143,29 +143,30 @@ export default function Hero() {
 
       <div className="max-w-7xl mx-auto px-6 sm:px-10 w-full relative z-10 text-center flex flex-col items-center">
         <p data-hero-anim data-hero-fade className="font-serif italic text-xl sm:text-2xl text-ng-charcoal/80 leading-tight mb-4 sm:mb-6">
-          For D2C brands spending <R india={SPEND_BANDS.india.fitFrom} global={SPEND_BANDS.global.fitFrom} /> a month
+          Built for D2C brands spending ₹8L+ a month on ads
         </p>
 
         <div className="relative inline-block max-w-full">
           <h1 className="font-display font-extrabold uppercase tracking-tight sm:tracking-tighter leading-[0.88] text-[2.9rem] sm:text-7xl md:text-8xl lg:text-[length:min(8.4rem,13vh)] xl:text-[length:min(9rem,14vh)]">
             <span className="block overflow-hidden pb-1">
-              <span data-hero-anim data-hero-line className="block text-ng-orange will-change-transform">
-                Your growth
-              </span>
-            </span>
-            <span className="block overflow-hidden pb-1 mt-1 sm:mt-2">
-              <span data-hero-anim data-hero-line className="block text-ng-orange will-change-transform">
-                isn&rsquo;t stuck.
-              </span>
-            </span>
-            <span className="block overflow-hidden pb-1 mt-1 sm:mt-2">
               <span data-hero-anim data-hero-line className="block text-ng-charcoal will-change-transform">
-                It&rsquo;s leaking.
+                With us,
+              </span>
+            </span>
+            <span className="block overflow-hidden pb-1 -mt-1 sm:-mt-2">
+              <span data-hero-anim data-hero-line className="block text-ng-charcoal will-change-transform">
+                your revenue
+              </span>
+            </span>
+            <span className="block overflow-hidden pb-1 -mt-1 sm:-mt-2">
+              <span data-hero-anim data-hero-line className="block text-ng-orange will-change-transform">
+                only goes north.
               </span>
             </span>
           </h1>
 
-          {/* Service stickers: Ads · Creative · Retention */}
+          {/* Service stickers: Ads · Creative · Retention. Phones: a row under the headline. Desktop: floating around it,
+              placed in the empty space beside the short first line and under the long last one so they stay on screen. */}
           <div className="flex justify-center gap-2 mt-5 lg:mt-0">
             {pills.map((p) => (
               <SmartLink
@@ -175,36 +176,67 @@ export default function Hero() {
                 data-hero-pop
                 data-hero-pill
                 data-rot={p.rot}
-                style={{ rotate: `${p.rot}deg` }}
-                className={`hero-sticker-pill static lg:absolute min-h-11 lg:min-h-0 text-xs px-4 lg:text-[13px] lg:px-5 lg:py-[9px] ${p.pos}`}
+                // Colours live in CSS (vars + hover), never in the GSAP tweens, so motion can't repaint them.
+                style={{ rotate: `${p.rot}deg`, color: p.ink, "--pill-bg": p.bg, "--pill-hover": p.hover } as CSSProperties}
+                className={`hero-sticker-pill [background-color:var(--pill-bg)] hover:[background-color:var(--pill-hover)] transition-colors static lg:absolute min-h-11 lg:min-h-0 gap-1.5 text-sm px-4 lg:text-lg lg:px-6 lg:py-3 ${p.pos}`}
               >
                 {p.label}
+                {/* Brand hook in the pill's text colour, via mask (same technique as the 404 and Guarantee marks). */}
+                <span
+                  aria-hidden
+                  className="inline-block shrink-0 bg-current w-[9px] h-4 lg:w-[12px] lg:h-[21px]"
+                  style={{
+                    maskImage: "url(/northgauge-hook.svg)",
+                    WebkitMaskImage: "url(/northgauge-hook.svg)",
+                    maskSize: "contain",
+                    WebkitMaskSize: "contain",
+                    maskRepeat: "no-repeat",
+                    WebkitMaskRepeat: "no-repeat",
+                    maskPosition: "center",
+                    WebkitMaskPosition: "center",
+                  }}
+                />
               </SmartLink>
             ))}
           </div>
         </div>
 
         <p data-hero-anim data-hero-fade className="mt-6 sm:mt-8 text-base sm:text-lg text-ng-charcoal/80 font-medium leading-relaxed max-w-2xl">
-          Most founders think they need more ad spend. They usually have one leak: the gap between ROAS on the dashboard
-          and margin in the bank. We find yours in a free P&amp;L audit, then run ads, creative and retention to close it.
+          Your growth isn&rsquo;t stuck. It&rsquo;s leaking. We find the leak in a free P&amp;L audit, then plug it with Meta
+          ads, creative and retention.
         </p>
 
         <div data-hero-anim data-hero-fade className="mt-7 flex flex-col sm:flex-row items-center gap-3">
-          <FitButton where="hero" />
+          <FitButton label="See how you can scale" where="hero" />
         </div>
 
         {/* Ads strip (replaces the hero video) */}
         <div className="relative w-full max-w-4xl mt-14 sm:mt-16">
           <span data-hero-anim data-hero-pop className="ng-sticker absolute -top-4 left-2 sm:left-6 z-20 -rotate-6 bg-ng-orange text-ng-offwhite">
-            ✦ Ads we&rsquo;ve made
+            <span
+              aria-hidden="true"
+              className="inline-block align-[-0.2em] mr-1.5 w-[0.72em] h-[1.25em] bg-current"
+              style={{
+                maskImage: "url(/northgauge-hook.svg)",
+                WebkitMaskImage: "url(/northgauge-hook.svg)",
+                maskSize: "contain",
+                WebkitMaskSize: "contain",
+                maskRepeat: "no-repeat",
+                WebkitMaskRepeat: "no-repeat",
+                maskPosition: "center",
+                WebkitMaskPosition: "center",
+              }}
+            />
+            Ads we&rsquo;ve made
           </span>
-          <div className="flex items-end justify-center gap-2.5 sm:gap-5">
+          {/* Phones: one swipeable row of readable-size ads, edge to edge. Tablet up: one centred row. */}
+          <div className="flex items-end gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-6 px-6 pt-6 pb-4 sm:mx-0 sm:px-0 sm:pt-0 sm:pb-0 sm:overflow-visible sm:justify-center sm:gap-5">
             {HERO_ADS.map((ad, i) => (
               <div
                 key={i}
                 data-hero-anim
                 data-hero-card
-                className={`${ad.aspect === "9/16" ? "w-[21%]" : "w-[26%]"} will-change-transform`}
+                className={`shrink-0 snap-center ${ad.aspect === "9/16" ? "w-[44vw] sm:w-[21%]" : "w-[62vw] sm:w-[26%]"} will-change-transform`}
               >
                 <button
                   type="button"
@@ -214,7 +246,7 @@ export default function Hero() {
                   className="block w-full text-left cursor-pointer rounded-lg transition-transform duration-300 hover:-translate-y-2 motion-reduce:transform-none"
                 >
                   <Polaroid caption={ad.label}>
-                    <Media item={ad} tone={tileTones[i]} radius="rounded-md" sizes="(min-width: 1024px) 240px, 25vw" />
+                    <Media item={ad} tone={tileTones[i]} radius="rounded-md" sizes="(min-width: 1024px) 240px, (min-width: 640px) 25vw, 62vw" />
                   </Polaroid>
                 </button>
               </div>
@@ -223,44 +255,6 @@ export default function Hero() {
         </div>
 
         {openAd !== null && <AdLightbox ad={HERO_ADS[openAd]} onClose={() => setOpenAd(null)} />}
-
-        {/* Proof row */}
-        <div data-hero-anim data-hero-fade className="w-full mt-14 sm:mt-16 pt-8 border-t border-ng-charcoal/12">
-          <div className="flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-12 gap-y-5">
-            <div className="text-left">
-              <div className="font-display font-extrabold text-3xl sm:text-4xl text-ng-orange leading-none">Since 2022</div>
-              <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 mt-1.5">Growing D2C brands</div>
-            </div>
-            {SHOW_SAMPLES && (
-              <>
-            <div className="text-left">
-              <div className="font-display font-extrabold text-3xl sm:text-4xl text-ng-orange leading-none">
-                <D v={STATS.adSpend} />
-              </div>
-              <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 mt-1.5">Ad spend managed</div>
-            </div>
-            <div className="text-left">
-              <div className="font-display font-extrabold text-3xl sm:text-4xl text-ng-orange leading-none">
-                <D v={STATS.agenciesReplaced} />
-              </div>
-              <div className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/70 mt-1.5">Agencies replaced</div>
-            </div>
-              </>
-            )}
-            <IsbBadge className="rotate-2" />
-          </div>
-
-          <Ticks
-            className="mt-8"
-            items={[
-              "You own every ad account",
-              "Named Growth Lead in the contract",
-              "90-day start, then a 30-day exit",
-              "Zero markup on ad spend",
-              { text: "Senior team on your working hours", only: "global" },
-            ]}
-          />
-        </div>
       </div>
     </section>
   );

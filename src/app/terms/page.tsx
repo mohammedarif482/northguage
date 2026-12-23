@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 // DRAFT: terms of use for the website only. Client engagements are governed by the signed agreement.
 // Have a lawyer confirm the governing law, liability wording and company details before launch.
-const UPDATED = "27 November 2026";
+const UPDATED = "3 December 2026";
 
 export const metadata: Metadata = pageMeta({ title: "Terms and conditions", path: "/terms", description: `The terms for using the ${SITE_NAME} website, its tools and its content.` });
 
@@ -16,7 +16,7 @@ const sections: LegalSection[] = [
     title: "About these terms",
     body: (
       <p>
-        These terms cover your use of this website, including its content, the leak test, the calculator and any
+        These terms cover your use of this website, including its content, the calculator and any
         links to other services. By using the site you agree to them. If you do not agree, please do not use the
         site.
       </p>
@@ -35,12 +35,12 @@ const sections: LegalSection[] = [
   },
   {
     id: "tools-and-results",
-    title: "The leak test, calculator and results",
+    title: "The calculator and results",
     body: (
       <>
         <p>
-          The leak test and the break-even calculator are free tools that give general estimates from the numbers you
-          enter. They are not financial, tax or legal advice, and you should not rely on them alone for business
+          The break-even calculator is a free tool that gives general estimates from the numbers you
+          enter. It is not financial, tax or legal advice, and you should not rely on it alone for business
           decisions.
         </p>
         <p>

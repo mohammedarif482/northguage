@@ -188,8 +188,8 @@ export default function VideoTestimonials() {
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
           eyebrow="In their words"
-          title="Founders who stopped guessing."
-          body="No scripts. Just founders on what changed, and the number that proves it."
+          title="Founders who grew revenue, not just ROAS."
+          body="Hear it from them, not us."
           className="mb-12 sm:mb-16"
         />
         <div

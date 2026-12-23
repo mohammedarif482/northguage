@@ -1,36 +1,40 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { useRegion, type Region } from "@/lib/region";
+import { useRef, useState, type ReactNode } from "react";
 import { track } from "@/lib/track";
-import { FitButton, SectionHead } from "../ui";
+import { FitButton } from "../ui";
 
-const DEFAULTS: Record<Region, { aov: number; cogs: number; ship: number; fee: number; ret: number; spend: number; rev: number; spendChips: number[]; revChips: number[] }> = {
-  in: { aov: 1600, cogs: 650, ship: 90, fee: 2, ret: 20, spend: 1000000, rev: 3000000, spendChips: [500000, 1000000, 2000000, 5000000], revChips: [1500000, 3000000, 6000000, 15000000] },
-  gl: { aov: 60, cogs: 15, ship: 7, fee: 3, ret: 8, spend: 100000, rev: 300000, spendChips: [50000, 100000, 250000, 500000], revChips: [150000, 300000, 750000, 1500000] },
-};
+const DEFAULTS = { aov: 1600, cogs: 650, ship: 90, fee: 2, ret: 20, spend: 1000000, rev: 3000000, spendChips: [500000, 1000000, 2000000, 5000000], revChips: [1500000, 3000000, 6000000, 15000000] };
 
-function fmt(v: number, region: Region) {
+function fmt(v: number) {
   const neg = v < 0;
   v = Math.abs(v);
   let s: string;
   const trim = (n: number, d: number) => n.toFixed(d).replace(/\.?0+$/, "");
-  if (region === "in") {
-    if (v >= 1e7) s = `₹${trim(v / 1e7, 2)} Cr`;
-    else if (v >= 1e5) s = `₹${trim(v / 1e5, 2)} L`;
-    else s = `₹${Math.round(v).toLocaleString("en-IN")}`;
-  } else {
-    if (v >= 1e6) s = `$${trim(v / 1e6, 2)}M`;
-    else if (v >= 1e4) s = `$${trim(v / 1e3, 1)}k`;
-    else s = `$${Math.round(v).toLocaleString("en-US")}`;
-  }
+  if (v >= 1e7) s = `₹${trim(v / 1e7, 2)} Cr`;
+  else if (v >= 1e5) s = `₹${trim(v / 1e5, 2)} L`;
+  else s = `₹${Math.round(v).toLocaleString("en-IN")}`;
   return (neg ? "−" : "") + s;
 }
 
 type Key = "aov" | "cogs" | "ship" | "fee" | "ret" | "spend" | "rev";
 
-function Calc({ region }: { region: Region }) {
-  const d = DEFAULTS[region];
+/**
+ * The break-even calculator. `compact` stacks inputs over the result (for the pop-up). `locked` hides the result
+ * behind `lock` (the contact form) until the visitor unlocks it. `onCta` runs when the result's button is clicked.
+ */
+export function Calc({
+  compact = false,
+  locked = false,
+  lock,
+  onCta,
+}: {
+  compact?: boolean;
+  locked?: boolean;
+  lock?: ReactNode;
+  onCta?: () => void;
+}) {
+  const d = DEFAULTS;
   const [v, setV] = useState<Record<Key, string>>({
     aov: String(d.aov),
     cogs: String(d.cogs),
@@ -57,7 +61,7 @@ function Calc({ region }: { region: Region }) {
     setV((p) => ({ ...p, [k]: val }));
     if (!tracked.current) {
       tracked.current = true;
-      track("calculator_used", { region });
+      track("calculator_used");
     }
   };
 
@@ -74,7 +78,6 @@ function Calc({ region }: { region: Region }) {
   const now = spend > 0 ? rev / spend : 0;
   const profit = rev * mPct - spend;
   const bad = profit < 0;
-  const cur = region === "gl" ? "$" : "₹";
 
   // Shown only when the numbers can't be read; a normal result speaks for itself.
   let verdict = "";
@@ -91,14 +94,14 @@ function Calc({ region }: { region: Region }) {
   /** Number input with a currency prefix or % suffix, and an inline error. */
   const numInput = (k: Key, label: string, opts: { unit: "money" | "pct"; ariaLabel?: string; hint?: string }) => {
     const err = errorOf(k);
-    const errId = `calc-${region}-${k}-err`;
-    const hintId = `calc-${region}-${k}-hint`;
+    const errId = `calc-${k}-err`;
+    const hintId = `calc-${k}-hint`;
     return (
       <>
         <span className="relative block">
           {opts.unit === "money" && (
             <span aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-ng-charcoal/55">
-              {cur}
+              ₹
             </span>
           )}
           <input
@@ -155,7 +158,7 @@ function Calc({ region }: { region: Region }) {
               n(k) === c ? "bg-ng-charcoal text-ng-offwhite border-ng-charcoal" : "bg-white border-ng-charcoal/15 hover:border-ng-charcoal/35"
             }`}
           >
-            {fmt(c, region)}
+            {fmt(c)}
           </button>
         ))}
       </div>
@@ -164,8 +167,8 @@ function Calc({ region }: { region: Region }) {
   );
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div className="lg:col-span-7 rounded-card bg-ng-offwhite border border-ng-charcoal/10 p-6 sm:p-8 space-y-6">
+    <div className={`grid grid-cols-1 gap-6 ${compact ? "" : "lg:grid-cols-12"}`}>
+      <div className={`rounded-card bg-ng-offwhite border border-ng-charcoal/10 p-6 sm:p-8 space-y-6 ${compact ? "" : "lg:col-span-7"}`}>
         {chips("spend", d.spendChips, "Monthly ad spend")}
         {chips("rev", d.revChips, "Monthly website revenue")}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
@@ -173,14 +176,16 @@ function Calc({ region }: { region: Region }) {
           {field("cogs", "Product cost per order", "money", "Per order")}
           {field("ship", "Shipping per order", "money", "Per order")}
           {field("fee", "Payment fees", "pct", "Of order value")}
-          {field("ret", region === "in" ? "Returns + RTO" : "Returns", "pct", "Of orders")}
+          {field("ret", "Returns + RTO", "pct", "Of orders")}
         </div>
       </div>
 
-      <div className="lg:col-span-5 rounded-card bg-ng-charcoal text-ng-offwhite p-6 sm:p-8 flex flex-col" aria-live="polite">
+      <div className={`relative overflow-hidden rounded-card bg-ng-charcoal text-ng-offwhite p-6 sm:p-8 flex flex-col ${compact ? "" : "lg:col-span-5"} ${locked ? "min-h-[480px]" : ""}`} aria-live="polite">
+        {locked && <div className="absolute inset-0 z-10 bg-ng-charcoal/70 backdrop-blur-md flex items-center justify-center p-5 sm:p-8">{lock}</div>}
+        <div aria-hidden={locked || undefined} className={`flex flex-col flex-1 ${locked ? "select-none" : ""}`}>
         <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-offwhite/65">Actual profit from your current ads</span>
         <output className={`mt-3 font-display font-extrabold text-6xl sm:text-7xl tracking-tight leading-none tabular-nums ${invalid ? "text-ng-offwhite/40" : bad ? "text-ng-loss" : "text-ng-orange"}`}>
-          {invalid ? "—" : fmt(profit, region)}
+          {invalid ? "—" : fmt(profit)}
         </output>
         <dl className="mt-8 grid grid-cols-3 gap-3 border-y border-ng-offwhite/12 py-5">
           {[
@@ -196,31 +201,10 @@ function Calc({ region }: { region: Region }) {
         </dl>
         {verdict && <p className="mt-5 text-base font-bold leading-snug">{verdict}</p>}
         <div className="mt-auto pt-6">
-          <FitButton tone="orange" where="calculator" />
+          <FitButton tone="orange" where="calculator" onClick={onCta} />
+        </div>
         </div>
       </div>
     </div>
-  );
-}
-
-export default function Calculator() {
-  const region = useRegion();
-  return (
-    <section id="calculator" data-marker className="relative bg-ng-offwhite py-24 sm:py-32">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        <SectionHead
-          eyebrow="Free tool"
-          title={
-            <>
-              Are your ads actually making money?
-            </>
-          }
-          body="Put in one hero product and your real monthly numbers. You get your break-even ROAS, your ROAS now, and what your ads leave in the bank each month."
-          className="mb-12 sm:mb-14"
-        />
-        {/* Chips and defaults reset when the region changes */}
-        <Calc key={region} region={region} />
-      </div>
-    </section>
   );
 }

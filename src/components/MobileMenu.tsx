@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import Image from "next/image";
 import { X } from "lucide-react";
 import { useModal } from "@/lib/useModal";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { bookHref, navLinks, type PageKey } from "./Header";
-import RegionSwitch from "./RegionSwitch";
 import { FitButton, SmartLink } from "./ui";
 
 interface MobileMenuProps {
@@ -48,7 +46,20 @@ export default function MobileMenu({ page, open, onClose }: MobileMenuProps) {
     >
       <div className="flex items-center justify-between px-6 py-5">
         <SmartLink href="/" onClick={onClose} aria-label="NorthGauge home" className="relative h-9 w-36">
-          <Image src="/northgauge-wordmark.svg" alt="NorthGauge" fill className="object-contain object-left" />
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 bg-ng-orange"
+            style={{
+              maskImage: "url(/northgauge-wordmark.svg)",
+              WebkitMaskImage: "url(/northgauge-wordmark.svg)",
+              maskSize: "contain",
+              WebkitMaskSize: "contain",
+              maskRepeat: "no-repeat",
+              WebkitMaskRepeat: "no-repeat",
+              maskPosition: "left",
+              WebkitMaskPosition: "left",
+            }}
+          />
         </SmartLink>
         <button
           type="button"
@@ -79,10 +90,6 @@ export default function MobileMenu({ page, open, onClose }: MobileMenuProps) {
             </li>
           ))}
         </ul>
-        <div data-menu-link className="mt-8 flex items-center gap-4">
-          <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-charcoal/60">Market</span>
-          <RegionSwitch className="inline-flex" />
-        </div>
       </nav>
 
       <div data-menu-foot className="px-6 pb-[calc(env(safe-area-inset-bottom,0px)+24px)] pt-6 space-y-4">

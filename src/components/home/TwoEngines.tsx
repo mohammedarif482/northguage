@@ -1,170 +1,186 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDown } from "lucide-react";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
-import { GhostButton, SectionHead } from "../ui";
+import { SectionHead, SmartLink } from "../ui";
+import FixPanels from "./FixPanels";
 
-const engines = [
+/**
+ * "Why isn't my revenue growing?": a NorthGauge dial with three readings, one per service. As the section scrolls
+ * in, each reading fills and the needle swings to north. No pinning: it only follows scroll position.
+ */
+const READINGS = [
   {
-    tag: "Engine 01 · Scale",
-    name: "Media buying",
-    body: "Meta first, then Google, quick commerce and DSP, all bought by margin. For brands whose ROAS drops every time they push spend.",
-    points: ["Budget moved by contribution margin", "Reporting on kept orders, after returns", "Flat fee, zero markup on spend"],
-    link: { label: "See media buying", href: "/media-buying" },
-    graphic: "bars" as const,
+    key: "spend",
+    reading: "Spend efficiency",
+    service: "Media buying",
+    line: "Budget moved by contribution margin, so more spend doesn't mean worse returns.",
+    href: "#fix-scale",
+    colour: "#FF4B00",
+    fill: 0.9,
   },
   {
-    tag: "Engine 02 · Make",
-    name: "Hook OS",
-    body: "Reels, UGC and statics that double as ad tests, built from 35,000+ winning ads. For brands whose ads die by week three.",
-    points: ["Every ad scored on FASCINATE", "Reported on hook rate and cost per purchase", "Winners go straight into paid"],
-    link: { label: "See Hook OS", href: "/hook-os" },
-    graphic: "fan" as const,
+    key: "creative",
+    reading: "Creative freshness",
+    service: "Hook OS",
+    line: "New ads tested every week, built from 35,000+ winning ads, before fatigue sets in.",
+    href: "#fix-creative",
+    colour: "#1F1F1F",
+    fill: 0.82,
   },
-];
+  {
+    key: "repeat",
+    reading: "Repeat rate",
+    service: "Retention",
+    line: "Email, SMS and WhatsApp flows that turn a first order into a second and a third.",
+    href: "#fix-repeat",
+    colour: "#B7B2A7",
+    fill: 0.74,
+  },
+] as const;
 
-function Bars() {
-  return (
-    <svg viewBox="0 0 300 150" className="w-full h-full" aria-hidden="true">
-      {[60, 84, 106, 124, 142].map((h, i) => (
-        <rect key={i} data-bar x={20 + i * 54} y={150 - h} width="34" height={h} rx="6" fill={i === 4 ? "#FFFDF2" : "#1F1F1F"} />
-      ))}
-      <line x1="10" y1="80" x2="290" y2="80" stroke="#FFFDF2" strokeWidth="3" strokeDasharray="8 6" />
-    </svg>
-  );
-}
+// Dial geometry (SVG units). Arcs run left → over the top → right; north is straight up from the centre.
+const CX = 200;
+const CY = 205;
+const RADII = [178, 142, 106];
+const STROKE = 22;
+const arc = (r: number) => `M ${CX - r} ${CY} A ${r} ${r} 0 0 1 ${CX + r} ${CY}`;
+const NEEDLE_START = -78; // degrees from north (pointing west-ish)
 
-function Fan() {
-  const fills = ["#1F1F1F", "#4A4740", "#B7B2A7", "#FFFDF2"];
-  return (
-    <svg viewBox="0 0 300 150" className="w-full h-full" aria-hidden="true">
-      {fills.map((f, i) => (
-        <rect
-          key={i}
-          data-fan={i}
-          x="128"
-          y="30"
-          width="44"
-          height="64"
-          rx="7"
-          fill={f}
-          transform={`rotate(${(i - 1.5) * 16} 150 130)`}
-        />
-      ))}
-      <text x="150" y="138" textAnchor="middle" fontWeight="800" fontSize="16" fill="#1F1F1F" letterSpacing="3" style={{ fontFamily: "var(--font-sans)" }}>
-        HOOK OS
-      </text>
-    </svg>
-  );
-}
-
-export default function TwoEngines() {
-  const rootRef = useRef<HTMLDivElement>(null);
+function Dial({ active }: { active: number | null }) {
+  const rootRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root || prefersReducedMotion()) return;
     const { gsap } = getGsap();
     const ctx = gsap.context(() => {
-      // Orange panel rises from behind each card on scroll.
-      gsap.utils.toArray<HTMLElement>("[data-engine]").forEach((wrap) => {
-        const panel = wrap.querySelector("[data-panel]");
-        gsap.fromTo(
-          panel,
-          { yPercent: 55 },
-          { yPercent: 0, ease: "none", scrollTrigger: { trigger: wrap, start: "top 90%", end: "top 35%", scrub: 0.8 } }
-        );
-        const bars = wrap.querySelectorAll("[data-bar]");
-        if (bars.length)
-          gsap.from(bars, {
-            scaleY: 0,
-            transformOrigin: "50% 100%",
-            stagger: 0.08,
-            duration: 0.7,
-            ease: "back.out(1.6)",
-            scrollTrigger: { trigger: wrap, start: "top 70%" },
-          });
-        const fans = wrap.querySelectorAll("[data-fan]");
-        if (fans.length)
-          gsap.from(fans, {
-            rotation: 0,
-            svgOrigin: "150 130",
-            stagger: 0.06,
-            duration: 0.9,
-            ease: "back.out(1.8)",
-            scrollTrigger: { trigger: wrap, start: "top 70%" },
-          });
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: root, start: "top 85%", end: "center 45%", scrub: 0.6 },
+      });
+      // Pivot set once, up front, so the needle always turns about the hub (setting it only on the "to" side
+      // made the start position rotate about the element's corner and drift off the dial).
+      gsap.set("[data-needle]", { svgOrigin: `${CX} ${CY}`, rotation: NEEDLE_START });
+      tl.to("[data-needle]", { rotation: 0, ease: "none" }, 0);
+      root.querySelectorAll<SVGPathElement>("[data-fill]").forEach((p) => {
+        const target = Number(p.dataset.fill);
+        tl.fromTo(p, { strokeDashoffset: 100 }, { strokeDashoffset: 100 - target * 100, ease: "none" }, 0);
       });
     }, root);
-
-    // Cards tilt towards the cursor.
-    const cleanups = Array.from(root.querySelectorAll<HTMLElement>("[data-engine]")).map((wrap) => {
-      const card = wrap.querySelector<HTMLElement>("[data-card]");
-      if (!card) return () => {};
-      const move = (e: MouseEvent) => {
-        const r = wrap.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        gsap.to(card, { rotationY: x * 10, rotationX: -y * 8, z: 20, duration: 0.4, ease: "power2.out" });
-      };
-      const leave = () => gsap.to(card, { rotationY: 0, rotationX: 0, z: 0, duration: 0.7, ease: "elastic.out(1, 0.5)" });
-      wrap.addEventListener("mousemove", move);
-      wrap.addEventListener("mouseleave", leave);
-      return () => {
-        wrap.removeEventListener("mousemove", move);
-        wrap.removeEventListener("mouseleave", leave);
-      };
-    });
-
-    return () => {
-      cleanups.forEach((c) => c());
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
+
+  return (
+    <svg ref={rootRef} viewBox="0 -24 400 264" className="w-full max-w-xl mx-auto" role="img" aria-label="NorthGauge dial: spend efficiency, creative freshness and repeat rate, needle pointing north to the hook">
+      {/* North marker: the NorthGauge hook, tinted orange via a CSS mask */}
+      <foreignObject x={CX - 10} y="-22" width="20" height="34">
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            background: "#FF4B00",
+            maskImage: "url(/northgauge-hook.svg)",
+            WebkitMaskImage: "url(/northgauge-hook.svg)",
+            maskSize: "contain",
+            WebkitMaskSize: "contain",
+            maskRepeat: "no-repeat",
+            WebkitMaskRepeat: "no-repeat",
+            maskPosition: "center",
+            WebkitMaskPosition: "center",
+          }}
+        />
+      </foreignObject>
+
+      {READINGS.map((r, i) => {
+        const dim = active !== null && active !== i;
+        return (
+          <g key={r.key} style={{ opacity: dim ? 0.25 : 1, transition: "opacity 300ms" }}>
+            {/* Track */}
+            <path d={arc(RADII[i])} fill="none" stroke="#1F1F1F" strokeOpacity="0.08" strokeWidth={STROKE} strokeLinecap="round" />
+            {/* Reading */}
+            <path
+              data-fill={r.fill}
+              d={arc(RADII[i])}
+              fill="none"
+              stroke={r.colour}
+              strokeWidth={STROKE}
+              strokeLinecap="round"
+              pathLength={100}
+              strokeDasharray="100 100"
+              strokeDashoffset={100 - r.fill * 100}
+            />
+          </g>
+        );
+      })}
+
+      {/* Needle: one tapered shape from the hub to a rounded tip just inside the outer ring. Rotates about the hub. */}
+      <g data-needle transform={`rotate(0 ${CX} ${CY})`}>
+        <path
+          d={`M ${CX - 6} ${CY} L ${CX - 1.6} ${CY - RADII[0] + 14} Q ${CX} ${CY - RADII[0] + 8} ${CX + 1.6} ${CY - RADII[0] + 14} L ${CX + 6} ${CY} Z`}
+          fill="#1F1F1F"
+        />
+      </g>
+      <circle cx={CX} cy={CY} r="15" fill="#1F1F1F" />
+      <circle cx={CX} cy={CY} r="6" fill="#FF4B00" />
+    </svg>
+  );
+}
+
+export default function TwoEngines() {
+  const [active, setActive] = useState<number | null>(null);
 
   return (
     <section id="engines" data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
-          eyebrow="Two engines, one team"
+          eyebrow="Why isn't my revenue growing?"
           title={
             <>
-              Start where you&rsquo;re leaking.
+              One of three reasons. Let&rsquo;s find yours.
             </>
           }
           align="center"
           className="mb-10 sm:mb-14"
         />
 
-        <div ref={rootRef} className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-          {engines.map((e) => (
-            <div key={e.name} data-engine className="relative pt-36 sm:pt-44" style={{ perspective: 1200 }}>
-              {/* Orange panel behind the card */}
-              <div data-panel className="absolute inset-x-6 top-0 bottom-24 rounded-card bg-ng-orange overflow-hidden">
-                <div className="h-36 sm:h-44 px-8 pt-6">{e.graphic === "bars" ? <Bars /> : <Fan />}</div>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6">
+            <Dial active={active} />
+          </div>
 
-              <article
-                data-card
-                className="relative rounded-card bg-ng-offwhite border border-ng-charcoal/10 p-7 sm:p-10 shadow-raised will-change-transform"
-                style={{ transformStyle: "preserve-3d" }}
-              >
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink">{e.tag}</span>
-                <h3 className="mt-3 font-display font-extrabold uppercase text-5xl sm:text-6xl tracking-tight leading-[0.88]">{e.name}</h3>
-                <p className="mt-5 text-base sm:text-lg font-medium text-ng-charcoal/75 leading-relaxed">{e.body}</p>
-                <ul className="mt-6 border-t border-ng-charcoal/12">
-                  {e.points.map((p) => (
-                    <li key={p} className="py-2.5 border-b border-ng-charcoal/12 text-sm sm:text-base font-bold">
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-                <GhostButton href={e.link.href} className="mt-8">
-                  {e.link.label}
-                </GhostButton>
-              </article>
-            </div>
-          ))}
+          <ul className="lg:col-span-6 space-y-3 sm:space-y-4" onMouseLeave={() => setActive(null)}>
+            {READINGS.map((r, i) => (
+              <li key={r.key}>
+                <SmartLink
+                  href={r.href}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  onBlur={() => setActive(null)}
+                  className={`group flex items-start gap-4 rounded-card border p-5 sm:p-6 transition-colors ${
+                    active === i ? "bg-ng-cream border-ng-charcoal/20" : "bg-ng-offwhite border-ng-charcoal/10 hover:bg-ng-cream"
+                  }`}
+                >
+                  <span className="mt-1.5 w-3.5 h-3.5 rounded-full shrink-0" style={{ background: r.colour }} aria-hidden="true" />
+                  <span className="flex-1">
+                    <span className="block text-xs font-bold uppercase tracking-[0.18em] text-ng-orange-ink">
+                      Reading 0{i + 1} · {r.reading}
+                    </span>
+                    <span className="mt-1.5 block font-display font-extrabold uppercase text-2xl sm:text-3xl tracking-tight leading-none">{r.service}</span>
+                    <span className="mt-2 block text-sm sm:text-base font-medium text-ng-charcoal/70 leading-relaxed">{r.line}</span>
+                  </span>
+                  <span className="mt-1 w-9 h-9 shrink-0 rounded-full bg-ng-charcoal text-ng-offwhite flex items-center justify-center transition-transform group-hover:translate-y-0.5">
+                    <ArrowDown className="w-4 h-4" />
+                  </span>
+                </SmartLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* The three fixes, one per reading, all in the same design */}
+        <div className="mt-16 sm:mt-24">
+          <FixPanels />
         </div>
       </div>
     </section>

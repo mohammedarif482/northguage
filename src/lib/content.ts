@@ -15,9 +15,6 @@
  * the site is noindex and carries a "Draft" tag. Set to false for launch: placeholders hide, indexing turns on. */
 export const SHOW_SAMPLES: boolean = true;
 
-/** India / Global pair. Anything typed as `Dual` changes with the region switch. */
-export type Dual = { india: string; global: string };
-
 /* ---------- Booking (Cal.com) ---------- */
 // Cal.com event links, e.g. "northgauge/pl-audit". Set in .env (see .env.example).
 // Media buying and Hook OS fall back to the main link if they have no event of their own.
@@ -29,26 +26,18 @@ export const CAL = {
   hookOs: process.env.NEXT_PUBLIC_CAL_LINK_HOOK_OS || CAL_DEFAULT,
 };
 
-/* ---------- Spend bands: one source for the hero line, the leak test and the fit gauge ---------- */
+/* ---------- Spend bands: one source for the hero line, the media buying page and the calculator pop-up ---------- */
 export const SPEND_BANDS = {
-  india: {
-    fitFrom: "₹8 lakh+",
-    gauge: { notYet: "under ₹5 L", plan: "₹5 to 8 L", fit: "₹8 L+" },
-    quiz: ["Under ₹5 lakh", "₹5 to 8 lakh", "₹8 to 30 lakh", "₹30 lakh+"],
-  },
-  global: {
-    fitFrom: "$50k+",
-    gauge: { notYet: "under $50k", fit: "$50k+" },
-    quiz: ["Under $50k", "$50k to 100k", "$100k to 250k", "$250k+"],
-  },
+  fitFrom: "₹8 lakh+",
+  quiz: ["Under ₹5 lakh", "₹5 to 8 lakh", "₹8 to 30 lakh", "₹30 lakh+"],
 };
 
 /* ---------- Headline numbers (top bar, hero proof row, stats) ---------- */
 export const STATS = {
-  brandsGrown: "{{48}}",
-  adSpend: { india: "₹{{85}} Cr", global: "${{11}}M" } as Dual,
+  brandsGrown: "80+",
+  adSpend: "₹100 Cr+",
   creativesShipped: "{{6,400}}",
-  agenciesReplaced: "{{31}}",
+  agenciesReplaced: "31",
 };
 
 /* ---------- Hook OS proof ---------- */
@@ -134,7 +123,6 @@ export type Creative = { label: string; aspect: "9/16" | "4/5" | "1/1" | "16/9";
  *  `stock(...)` with real client creative before launch: search this file for "stock(". */
 const stock = (id: string, w: number, h: number) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&q=75&auto=format&fit=crop`;
-const tall = (id: string) => stock(id, 540, 960);
 
 // Shown under "Ads we've made": only work NorthGauge made, with the brand's written OK.
 export const HERO_ADS: Creative[] = [
@@ -164,32 +152,33 @@ const TESTIMONIAL_RESULTS = [
   "{{−29% cost per customer in 2 months}}",
   "{{+71% kept revenue in 6 months}}",
 ];
-const TESTIMONIAL_POSTERS = [
-  "1438761681033-6461ffad8d80",
-  "1507003211169-0a1dd7228f2d",
-  "1494790108377-be9c29b29330",
-  "1500648767791-00dcc994a43e",
-  "1534528741775-53994a69daeb",
+// Real founder videos in /public/testimonials (re-encoded H.264 + webp poster).
+const TESTIMONIAL_PEOPLE = [
+  { slug: "aditya-kulkarni", founder: "Aditya Kulkarni", category: "Ayurvedic personal care" },
+  { slug: "pooja-agarwal", founder: "Pooja Agarwal", category: "Women's ethnic wear" },
+  { slug: "meher-kapoor", founder: "Meher Kapoor", category: "Colour cosmetics" },
+  { slug: "rohan-shethi", founder: "Rohan Shethi", category: "Men's casual wear" },
+  { slug: "vikram-nair", founder: "Vikram Nair", category: "Premium bath & body" },
 ];
 export const TESTIMONIALS = TESTIMONIAL_RESULTS.map((result, i) => ({
-  src: "",
-  poster: tall(TESTIMONIAL_POSTERS[i]),
+  src: `/testimonials/${TESTIMONIAL_PEOPLE[i].slug}.mp4`,
+  poster: `/testimonials/${TESTIMONIAL_PEOPLE[i].slug}-poster.webp`,
   result,
-  founder: "[Founder name]",
+  founder: TESTIMONIAL_PEOPLE[i].founder,
   brand: "[Brand]",
-  category: "[Category]",
+  category: TESTIMONIAL_PEOPLE[i].category,
 }));
 
 /* ---------- Main page proof cards (#work) ---------- */
-export const MAIN_CASES: { category: string; client: string; rows: [string, string | Dual][]; wrong: string; changed: string }[] = [
+export const MAIN_CASES: { category: string; client: string; rows: [string, string][]; wrong: string; changed: string }[] = [
   {
     category: "Beauty",
     client: "[Client name]",
     rows: [
-      ["Ad spend, 12 months", { india: "₹{{2.4}} Cr", global: "${{1.2}}M" }],
-      ["Website revenue", { india: "₹{{8.6}} Cr", global: "${{4.1}}M" }],
+      ["Ad spend, 12 months", "₹{{2.4}} Cr"],
+      ["Website revenue", "₹{{8.6}} Cr"],
       ["New customers", "{{38,400}}"],
-      ["Cost per new customer", { india: "₹{{640}}", global: "${{31}}" }],
+      ["Cost per new customer", "₹{{640}}"],
     ],
     wrong: "[the dip]",
     changed: "[the fix]",
@@ -198,10 +187,10 @@ export const MAIN_CASES: { category: string; client: string; rows: [string, stri
     category: "Health & nutrition",
     client: "[Client name]",
     rows: [
-      ["Ad spend, 12 months", { india: "₹{{3.1}} Cr", global: "${{1.8}}M" }],
-      ["Website revenue", { india: "₹{{11.2}} Cr", global: "${{6.3}}M" }],
+      ["Ad spend, 12 months", "₹{{3.1}} Cr"],
+      ["Website revenue", "₹{{11.2}} Cr"],
       ["Repeat rate, 90 days", "{{41}}%"],
-      ["Cost per new customer", { india: "₹{{910}}", global: "${{44}}" }],
+      ["Cost per new customer", "₹{{910}}"],
     ],
     wrong: "[the dip]",
     changed: "[the fix]",
@@ -210,10 +199,10 @@ export const MAIN_CASES: { category: string; client: string; rows: [string, stri
     category: "Fashion",
     client: "[Client name]",
     rows: [
-      ["Ad spend, 12 months", { india: "₹{{1.9}} Cr", global: "${{950}}k" }],
-      ["Website revenue, net of returns", { india: "₹{{6.4}} Cr", global: "${{3.2}}M" }],
+      ["Ad spend, 12 months", "₹{{1.9}} Cr"],
+      ["Website revenue, net of returns", "₹{{6.4}} Cr"],
       ["Return rate", "{{14}}%"],
-      ["Cost per kept order", { india: "₹{{480}}", global: "${{27}}" }],
+      ["Cost per kept order", "₹{{480}}"],
     ],
     wrong: "[the dip]",
     changed: "[the fix]",
@@ -222,7 +211,7 @@ export const MAIN_CASES: { category: string; client: string; rows: [string, stri
 
 /* ---------- Media buying page ---------- */
 /** Hero strip on the media buying page. `client` must match a case in ClientWork, so "Read the case" opens its tab.
- *  Dermatouch, Sep 2025 to Sep 2026 (the dates on its Ads Manager screenshots). Rupee figures show in both regions. */
+ *  Dermatouch, Sep 2025 to Sep 2026 (the dates on its Ads Manager screenshots). */
 export const MB_FEATURED = {
   client: "Dermatouch",
   logo: { src: "/logos/trimmed/dermatouch.webp", width: 640, height: 244 },
@@ -235,12 +224,12 @@ export const MB_FEATURED = {
 };
 
 /** "Seen at" proof under each audit finding card: client logo (from /public/logos) plus the figure. `small` for logos that fill more of their canvas. */
-export const MB_AUDIT_CASES: Record<"doubleCounts" | "placedOrders" | "fatigue", { client: string; logo: string; text: string | Dual; small?: boolean }> = {
+export const MB_AUDIT_CASES: Record<"doubleCounts" | "placedOrders" | "fatigue", { client: string; logo: string; text: string; small?: boolean }> = {
   doubleCounts: { client: "Powerlook", logo: "/logos/powerlook.webp", text: "{{23}}% of platform-claimed purchases had no matching order" },
   placedOrders: {
     client: "Aramya",
     logo: "/logos/aramya.webp",
-    text: { india: "{{27}}% of orders returned or RTO'd", global: "{{12}}% of orders returned" },
+    text: "{{27}}% of orders returned or RTO'd",
   },
   fatigue: { client: "Nestasia", logo: "/logos/nestasia.webp", small: true, text: "cost per purchase up {{64}}% in {{3}} weeks on one ad" },
 };
@@ -257,10 +246,9 @@ export const MB_CASE_IMAGES: Record<string, readonly [string, string]> = {
 
 /* ---------- Hook OS page ---------- */
 export const HOOK_OS_LOOP_CENTRE = { week: "{{6}}", variantsLive: "{{24}}", winnersScaled: "{{3}}" };
-export const CREATIVE_COUNT = { hookOs: "{{12}}", full: "{{20}}" };
 
 /* ---------- Footer ---------- */
 export const SOCIAL = {
-  instagram: "",
-  linkedin: "",
+  instagram: "https://www.instagram.com/northgauge/",
+  linkedin: "https://www.linkedin.com/company/north-gauge",
 };

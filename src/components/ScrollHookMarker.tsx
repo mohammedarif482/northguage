@@ -24,15 +24,12 @@ const LABELS: Record<string, string> = {
   leaks: "Ten leaks",
   engines: "Two engines",
   "hook-os": "Hook OS",
-  calculator: "Calculator",
   // Hook OS
   how: "How it runs",
-  ships: "Monthly output",
   // Media buying
   retention: "Retention",
   findings: "Audit findings",
   cases: "Case studies",
-  report: "The report",
 };
 
 const humanise = (id: string) => {

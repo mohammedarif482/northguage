@@ -5,16 +5,15 @@ import PageHero from "@/components/PageHero";
 import FeaturedCase from "@/components/media/FeaturedCase";
 import LogoRows from "@/components/LogoRows";
 import { AuditFindings } from "@/components/media/Findings";
+import TenLeaks from "@/components/home/TenLeaks";
 import { RetentionLoop } from "@/components/media/Channels";
 import ClientWork from "@/components/home/ClientWork";
-import { ReportTable } from "@/components/media/Cases";
-import Guarantee from "@/components/Guarantee";
 import FitSection from "@/components/FitSection";
 import FitCheck from "@/components/FitCheck";
 import FAQ from "@/components/FAQ";
 import FishingLine from "@/components/FishingLine";
 import { MB_FAQ } from "@/components/faqs";
-import { Hi, R } from "@/components/ui";
+import { Hi } from "@/components/ui";
 import { CAL, MB_CASE_IMAGES, SHOW_SAMPLES, SPEND_BANDS } from "@/lib/content";
 
 const MB_DESCRIPTION =
@@ -44,28 +43,26 @@ export default function MediaBuyingPage() {
         lines={[{ text: "Buy media by margin." }, { text: "Not by ROAS.", ink: "charcoal" }]}
         body={
           <>
-            For D2C brands spending <R india={SPEND_BANDS.india.fitFrom} global={SPEND_BANDS.global.fitFrom} /> a month whose ROAS drops every time they push spend.
-            Meta leads, the other channels follow, and every rupee and dollar is judged on contribution margin from kept orders.
+            For D2C brands spending {SPEND_BANDS.fitFrom} a month whose ROAS drops every time they push spend.
+            Meta leads, the other channels follow, and every rupee is judged on contribution margin from kept orders.
           </>
         }
         extra={SHOW_SAMPLES ? <FeaturedCase /> : undefined}
-        secondary={SHOW_SAMPLES ? { href: "#cases", label: "See the case studies" } : { href: "#report", label: "See the monthly report" }}
+        secondary={SHOW_SAMPLES ? { href: "#cases", label: "See the case studies" } : { href: "#findings", label: "See what the audit finds" }}
         ticks={[
           "Since 2022",
           "You own the ad accounts",
           "Flat fee, zero markup",
           "30-day exit after 90 days",
-          { text: "Senior lead on your working hours", only: "global" },
         ]}
       />
       <FishingLine words={["Bought by margin", "Kept orders only", "Meta first", "One P&L"]} band="#1F1F1F" ink="#FFFDF2" anchor={0.5} />
       <LogoRows />
       <AuditFindings />
+      <TenLeaks />
       <RetentionLoop />
       {SHOW_SAMPLES && <ClientWork id="cases" eyebrow="Case studies" images={MB_CASE_IMAGES} />}
-      <ReportTable />
-      <Guarantee />
-      <FitSection />
+      <FitSection tightTop />
       <FitCheck
         source="media-buying"
         calLink={CAL.mediaBuying}

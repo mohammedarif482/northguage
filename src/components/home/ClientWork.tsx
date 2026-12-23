@@ -8,7 +8,7 @@ import { SectionHead } from "../ui";
 import { OPEN_CASE } from "../media/FeaturedCase";
 
 /** Case studies for three clients: figures, phases and quotes as supplied by NorthGauge, Dec 2026. Amounts are in rupees (L = lakh). */
-const METRICS = ["Ad spend", "Blended ROAS", "Kept-order revenue", "Contribution margin", "Cost per new customer"] as const;
+const METRICS = ["Monthly ad spend", "Return on ad spend", "Revenue after returns", "Profit margin after ads", "Cost to get a new customer (CAC)"] as const;
 
 const Slot = ({ children }: { children: string }) => <span className="ng-slot">{children}</span>;
 
@@ -31,18 +31,19 @@ const CLIENTS: Client[] = [
     category: "Supplements",
     sticker: "bg-ng-orange text-ng-offwhite shadow-none",
     rows: {
-      "Ad spend": ["₹29L", "₹71L"],
-      "Blended ROAS": ["1.41x", "2.9x"],
-      "Kept-order revenue": ["₹37.6L", "₹193.5L"],
-      "Contribution margin": ["-4%", "24%"],
-      "Cost per new customer": ["₹708", "₹378"],
+      "Monthly ad spend": ["₹29L", "₹71L"],
+      "Return on ad spend": ["1.41x", "2.9x"],
+      "Revenue after returns": ["₹37.6L", "₹1.94 Cr"],
+      "Profit margin after ads": ["−4%", "+24%"],
+      "Cost to get a new customer (CAC)": ["₹708", "₹378"],
     },
-    quote: { text: "We have been able to keep our investors and our new customers happier than ever before!", by: "Rohit Bharadwaj, Growth Lead" },
+    quote: { text: "Our investors and our new customers are both happier than ever.", by: "Rohit Bharadwaj, Growth Lead, Cureveda" },
     phases: [
-      ["Foundation", "Fixed tracking and cut every campaign that was losing money."],
-      ["Prove", "Tested angles and creatives on small budgets until the winners were clear."],
-      ["Scale", "Moved budget behind proven winners without letting efficiency slip."],
-      ["Expand", "Opened new audiences, formats and offers to grow beyond the core buyer."],
+      ["Fix", "Fixed tracking and switched off every campaign losing money."],
+      // Client copy said "Needle OS" here and in Scale; the product is Hook OS (to confirm).
+      ["Test", "Mined reviews, surveys and support chats for the exact words customers used, then ran them through Hook OS to build new ad angles."],
+      ["Scale", "Scaled the winners while Hook OS fed in fresh creative every week, keeping CAC steady as spend more than doubled."],
+      ["Subscribe", "Launched subscribe-and-save with WhatsApp refill reminders, turning one-time buyers into monthly revenue."],
     ],
   },
   {
@@ -51,11 +52,11 @@ const CLIENTS: Client[] = [
     category: "Skincare",
     sticker: "bg-ng-sun text-ng-charcoal shadow-none",
     rows: {
-      "Ad spend": ["₹110L", "₹230L"],
-      "Blended ROAS": ["1.20x", "2.56x"],
-      "Kept-order revenue": ["₹121.4L", "₹565.3L"],
-      "Contribution margin": ["-31%", "19%"],
-      "Cost per new customer": ["₹445", "₹270"],
+      "Monthly ad spend": ["₹110L", "₹230L"],
+      "Return on ad spend": ["1.20x", "2.56x"],
+      "Revenue after returns": ["₹121.4L", "₹565.3L"],
+      "Profit margin after ads": ["-31%", "19%"],
+      "Cost to get a new customer (CAC)": ["₹445", "₹270"],
     },
     quote: { text: "It feels less like working with an agency and more like having a growth team in-house.", by: "Hrishant Aswani, VP Marketing" },
     phases: [
@@ -71,11 +72,11 @@ const CLIENTS: Client[] = [
     category: "Jewellery",
     sticker: "bg-ng-lilac text-ng-charcoal shadow-none",
     rows: {
-      "Ad spend": ["₹16L", "₹44L"],
-      "Blended ROAS": ["1.69x", "3.52x"],
-      "Kept-order revenue": ["₹23.8L", "₹144.1L"],
-      "Contribution margin": ["-12%", "28%"],
-      "Cost per new customer": ["₹1,614", "₹776"],
+      "Monthly ad spend": ["₹16L", "₹44L"],
+      "Return on ad spend": ["1.69x", "3.52x"],
+      "Revenue after returns": ["₹23.8L", "₹144.1L"],
+      "Profit margin after ads": ["-12%", "28%"],
+      "Cost to get a new customer (CAC)": ["₹1,614", "₹776"],
     },
     quote: { text: "They understand our customer as well as we do, sometimes better.", by: "Riddhiman Dawar, Sales & Marketing" },
     phases: [
@@ -120,9 +121,9 @@ export default function ClientWork({ id = "work", eyebrow, images }: { id?: stri
     <section id={id} data-marker className="relative bg-ng-offwhite py-24 sm:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
         <SectionHead
-          eyebrow={eyebrow ?? (SHOW_SAMPLES ? "Proof, in P&L format" : "The work")}
-          title={SHOW_SAMPLES ? "Results, reported in full. Including the difficult months." : "What we changed, phase by phase."}
-          body={SHOW_SAMPLES ? "Every case shows the same five numbers, before and after, and what we changed in each phase." : "Three categories, the same four phases, and different work in each."}
+          eyebrow={eyebrow ?? (SHOW_SAMPLES ? "Proof in P&L" : "The work")}
+          title={SHOW_SAMPLES ? "What results can I expect?" : "What we changed, phase by phase."}
+          body={SHOW_SAMPLES ? "Numbers founders actually care about: ad spend, ROAS, revenue, margin and CAC, before and after, with exactly what we changed." : "Three categories, the same four phases, and different work in each."}
           className="mb-10 sm:mb-12"
         />
         <div className="mb-5 flex items-center gap-3">
