@@ -13,7 +13,7 @@
 
 /** Draft mode, for client review. true = placeholder figures, case studies, testimonials and stock work are shown,
  * the site is noindex and carries a "Draft" tag. Set to false for launch: placeholders hide, indexing turns on. */
-export const SHOW_SAMPLES: boolean = true;
+export const SHOW_SAMPLES: boolean = false;
 
 /* ---------- Booking (Cal.com) ---------- */
 // Cal.com event links, e.g. "northgauge/pl-audit". Set in .env (see .env.example).
