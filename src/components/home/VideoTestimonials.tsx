@@ -92,9 +92,9 @@ function Tile({ item, onOpen }: { item: T; onOpen: () => void }) {
         )}
 
         {/* Tag chip */}
-        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ng-offwhite px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-ng-charcoal">
-          <span className="w-1.5 h-1.5 rounded-full bg-ng-orange" aria-hidden="true" />
-          <Fill text={item.category} />
+        <span className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] inline-flex items-center gap-1.5 rounded-2xl bg-ng-offwhite px-2.5 py-1 text-[11px] leading-snug font-extrabold uppercase tracking-[0.1em] text-ng-charcoal">
+          <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-ng-orange" aria-hidden="true" />
+          <span><Fill text={item.category} /></span>
         </span>
 
         {/* Info panel inset at the bottom */}
