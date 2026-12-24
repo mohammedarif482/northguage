@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // The address canonicals, sitemap and share images use: the explicit setting, else the live domain.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://thenorthgauge.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thenorthgauge.com";
 
 const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_SITE_URL: siteUrl },
