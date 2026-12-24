@@ -6,15 +6,15 @@ export const SITE_TITLE = "NorthGauge | Performance, creative and retention for 
 export const SITE_DESCRIPTION =
   "NorthGauge runs ads, creative and retention for D2C brands as one P&L. Start with a free P&L audit that finds the gap between ROAS and margin.";
 
-export const CONTACT_EMAIL = "hello@northgauge.com";
+export const CONTACT_EMAIL = "thenorthgauge@gmail.com";
 /** Data requests (privacy policy). Make sure this inbox is monitored before launch. */
-export const PRIVACY_EMAIL = "privacy@northgauge.com";
+export const PRIVACY_EMAIL = "thenorthgauge@gmail.com";
 
 /** Last real content change per page (sitemap lastmod, llms.txt). Bump a page's date when its copy changes. */
 export const PAGE_UPDATED = {
   "/": "2026-12-19",
   "/media-buying": "2026-12-19",
   "/hook-os": "2026-12-19",
-  "/privacy": "2026-12-19",
-  "/terms": "2026-11-27",
+  "/privacy": "2026-12-25",
+  "/terms": "2026-12-25",
 } as const;
