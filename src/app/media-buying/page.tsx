@@ -61,7 +61,7 @@ export default function MediaBuyingPage() {
       <AuditFindings />
       <TenLeaks />
       <RetentionLoop />
-      {SHOW_SAMPLES && <ClientWork id="cases" eyebrow="Case studies" images={MB_CASE_IMAGES} />}
+      <ClientWork id="cases" eyebrow="Case studies" images={MB_CASE_IMAGES} />
       <FitSection tightTop />
       <FitCheck
         source="media-buying"

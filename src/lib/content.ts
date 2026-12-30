@@ -236,12 +236,11 @@ export const MB_AUDIT_CASES: Record<"doubleCounts" | "placedOrders" | "fatigue",
 
 export const MB_RETENTION_CASE = "Seen at [Client]: repeat rate at 90 days {{14}}% → {{29}}% after flows went live";
 
-/** [before, after] Ads Manager images. DRAFT ONLY: some have garbled text and totals that don't add up.
- *  Replace with unedited exports before launch, then drop the "Illustrative" label in ClientWork. */
+/** [before, after] recreated dashboard images, live with a "Recreated for illustration" label in ClientWork.
+ *  Zavya is left out: its images have garbled text. Replace all with unedited Ads Manager exports, then drop the label. */
 export const MB_CASE_IMAGES: Record<string, readonly [string, string]> = {
   Cureveda: ["/cases/cureveda-before.png", "/cases/cureveda-after.png"],
   Dermatouch: ["/cases/dermatouch-before.png", "/cases/dermatouch-after.png"],
-  Zavya: ["/cases/zavya-before.png", "/cases/zavya-after.png"],
 };
 
 /* ---------- Hook OS page ---------- */
