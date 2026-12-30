@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Play, X } from "lucide-react";
-import { TESTIMONIALS } from "@/lib/content";
+import { SHOW_SAMPLES, TESTIMONIALS } from "@/lib/content";
 import { useModal } from "@/lib/useModal";
 import { track } from "@/lib/track";
 import { getGsap, prefersReducedMotion } from "@/lib/motion";
@@ -12,6 +12,9 @@ import { Fill, SectionHead } from "../ui";
 
 type T = (typeof TESTIMONIALS)[number];
 
+/** Result lines and brand names are still samples: shown only in draft mode. Live cards show name and category. */
+const who = (item: T) => (SHOW_SAMPLES ? `${item.founder}, ${item.brand}` : item.founder);
+
 function Lightbox({ item, onClose }: { item: T; onClose: () => void }) {
   const ref = useModal<HTMLDivElement>(true, onClose);
   return (
@@ -19,7 +22,7 @@ function Lightbox({ item, onClose }: { item: T; onClose: () => void }) {
       ref={ref}
       role="dialog"
       aria-modal="true"
-      aria-label={`${item.founder}, ${item.brand}`}
+      aria-label={who(item)}
       tabIndex={-1}
       data-lenis-prevent
       className="fixed inset-0 z-[80] bg-ng-charcoal/95 flex items-center justify-center p-4 outline-hidden"
@@ -68,7 +71,7 @@ function Tile({ item, onOpen }: { item: T; onOpen: () => void }) {
       <button
         type="button"
         onClick={playable ? onOpen : undefined}
-        aria-label={playable ? `Play ${item.founder}, ${item.brand} with sound` : `${item.founder}, ${item.brand}: ${item.result}`}
+        aria-label={playable ? `Play ${who(item)} with sound` : `${who(item)}: ${item.result}`}
         className="relative block w-full aspect-[9/16] rounded-card overflow-hidden bg-ng-charcoal text-left transition-[filter,opacity,transform] duration-300 lg:group-hover/row:blur-[3px] lg:group-hover/row:opacity-60 lg:hover:!blur-none lg:hover:!opacity-100 lg:hover:-translate-y-1.5"
       >
         {playable ? (
@@ -89,20 +92,26 @@ function Tile({ item, onOpen }: { item: T; onOpen: () => void }) {
         )}
 
         {/* Tag chip */}
-        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ng-offwhite px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-ng-charcoal">
-          <span className="w-1.5 h-1.5 rounded-full bg-ng-orange" aria-hidden="true" />
-          <Fill text={item.category} />
+        <span className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] inline-flex items-center gap-1.5 rounded-2xl bg-ng-offwhite px-2.5 py-1 text-[11px] leading-snug font-extrabold uppercase tracking-[0.1em] text-ng-charcoal">
+          <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-ng-orange" aria-hidden="true" />
+          <span><Fill text={item.category} /></span>
         </span>
 
         {/* Info panel inset at the bottom */}
         <figcaption className="absolute left-2.5 right-2.5 bottom-2.5 rounded-panel bg-ng-offwhite px-4 py-3.5 flex items-end justify-between gap-3">
           <span className="min-w-0">
-            <span className="block text-base font-extrabold leading-snug text-ng-charcoal">
-              <Fill text={item.result} />
-            </span>
-            <span className="mt-1 block truncate text-xs font-semibold text-ng-charcoal/55">
-              <Fill text={item.founder} /> · <Fill text={item.brand} />
-            </span>
+            {SHOW_SAMPLES ? (
+              <>
+                <span className="block text-base font-extrabold leading-snug text-ng-charcoal">
+                  <Fill text={item.result} />
+                </span>
+                <span className="mt-1 block truncate text-xs font-semibold text-ng-charcoal/55">
+                  <Fill text={item.founder} /> · <Fill text={item.brand} />
+                </span>
+              </>
+            ) : (
+              <span className="block text-base font-extrabold leading-snug text-ng-charcoal">{item.founder}</span>
+            )}
           </span>
           {playable && (
             <span className="w-8 h-8 shrink-0 rounded-full bg-ng-orange text-white flex items-center justify-center">

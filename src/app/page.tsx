@@ -36,7 +36,7 @@ export default function Home() {
       <LogoRows />
       <Metrics />
       <IsbBacking />
-      {SHOW_SAMPLES && <VideoTestimonials />}
+      <VideoTestimonials />
       {SHOW_SAMPLES && <PortfolioDonuts />}
       <TwoEngines />
       <HookOsEdge />

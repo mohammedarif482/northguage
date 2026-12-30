@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { CONTACT_EMAIL } from "@/lib/site";
-import { SOCIAL, SHOW_SAMPLES } from "@/lib/content";
+import { SOCIAL } from "@/lib/content";
 import { FitButton, SmartLink } from "./ui";
 import { bookHref, type PageKey } from "./Header";
 
@@ -16,7 +16,7 @@ export default function Footer({ page, heading }: FooterProps) {
   const services = [
     { label: "Media buying", href: "/media-buying" },
     { label: "Hook OS", href: "/hook-os" },
-    { label: "Results", href: page === "main" ? "#work" : SHOW_SAMPLES && page === "media-buying" ? "#cases" : "/#work" },
+    { label: "Results", href: page === "main" ? "#work" : page === "media-buying" ? "#cases" : "/#work" },
   ];
   const socials = [
     { label: "Instagram", href: SOCIAL.instagram },

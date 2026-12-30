@@ -89,7 +89,7 @@ const CLIENTS: Client[] = [
 ];
 
 /** Shared by the home page (#work) and the media buying page (#cases). */
-export default function ClientWork({ id = "work", eyebrow, images }: { id?: string; eyebrow?: string; /** Before and after screenshots per client name. Draft only. */ images?: Record<string, readonly [string, string]> }) {
+export default function ClientWork({ id = "work", eyebrow, images }: { id?: string; eyebrow?: string; /** Before and after dashboard images per client name. Shown live, always with the "recreated" label. */ images?: Record<string, readonly [string, string]> }) {
   const [active, setActive] = useState(0);
   /** Screenshot showing: 0 before, 1 after. Shared, so it holds while moving between clients. */
   const [shot, setShot] = useState<0 | 1>(1);
@@ -166,7 +166,7 @@ export default function ClientWork({ id = "work", eyebrow, images }: { id?: stri
         {/* Panels share one grid cell, so the section keeps its height when the tab changes. */}
         <div className="grid">
           {CLIENTS.map((c, i) => {
-            const shots = SHOW_SAMPLES ? images?.[c.name] : undefined;
+            const shots = images?.[c.name];
             const side = SHOW_SAMPLES || !!c.rows;
             return (
               <div
@@ -214,7 +214,7 @@ export default function ClientWork({ id = "work", eyebrow, images }: { id?: stri
                 {shots && (
                   <div className="overflow-hidden lg:col-span-7 self-start rounded-2xl border border-ng-charcoal/10 bg-white">
                     <div className="flex items-center justify-between gap-2 p-2">
-                      <div role="group" aria-label={`${c.name} screenshot`} className="flex rounded-full bg-ng-cream p-1">
+                      <div role="group" aria-label={`${c.name} recreated dashboard`} className="flex rounded-full bg-ng-cream p-1">
                         {(["Before", "After"] as const).map((when, k) => (
                           <button
                             key={when}
@@ -227,13 +227,14 @@ export default function ClientWork({ id = "work", eyebrow, images }: { id?: stri
                           </button>
                         ))}
                       </div>
-                      <span className="pr-2 text-xs font-bold uppercase tracking-normal sm:tracking-[0.12em] text-ng-charcoal/65">Illustrative</span>
+                      <span className="pr-2 text-right text-xs font-bold leading-snug text-ng-charcoal/80">Recreated for illustration, not an actual screenshot</span>
                     </div>
-                    <a href={shots[shot]} target="_blank" rel="noopener" aria-label={`${c.name}, ${shot ? "after" : "before"}: open the illustrative screenshot full size`} className="relative block aspect-[2.1/1] lg:aspect-[2.5/1]">
+                    {/* No link to the full-size file: opened on its own, the image would lose the label above. */}
+                    <div role="img" aria-label={`${c.name}, ${shot ? "after" : "before"}: recreated ads dashboard, for illustration`} className="relative block aspect-[2.1/1] lg:aspect-[2.5/1]">
                       {shots.map((src, k) => (
                         <Image key={src} src={src} alt="" fill sizes="(min-width: 1024px) 650px, 100vw" className={`object-contain transition-opacity duration-300 ${shot === k ? "opacity-100" : "opacity-0"}`} />
                       ))}
-                    </a>
+                    </div>
                   </div>
                 )}
                   <div className={`flex flex-col ${side ? (shots ? "lg:col-span-12" : "lg:col-span-7") : ""}`}>
